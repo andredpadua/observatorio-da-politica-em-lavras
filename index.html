@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatório da Política em Lavras</title>
+<!-- previa-link: imagem e textos da prévia ao compartilhar o link (capa enviada pelo André); não remover -->
+<meta name="description" content="Acompanhamento diário da política de Lavras (MG): Câmara e como vota cada vereador, Prefeitura, compras e dinheiro público, demandas dos bairros e agenda, sempre com o documento de origem.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Observatório da Política em Lavras">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://andredpadua.github.io/observatorio-da-politica-em-lavras/">
+<meta property="og:title" content="Observatório da Política em Lavras">
+<meta property="og:description" content="Câmara, Prefeitura, dinheiro público e demandas dos bairros de Lavras, todo dia e sempre com fonte. Por @andredpadua.">
+<meta property="og:image" content="https://andredpadua.github.io/observatorio-da-politica-em-lavras/og-image.jpg">
+<meta property="og:image:secure_url" content="https://andredpadua.github.io/observatorio-da-politica-em-lavras/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Observatório da Política em Lavras, @andredpadua: ilustração neon de Lavras com a igreja, palmeiras, morros e cafezal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Observatório da Política em Lavras">
+<meta name="twitter:description" content="Câmara, Prefeitura, dinheiro público e demandas dos bairros de Lavras, todo dia e sempre com fonte. Por @andredpadua.">
+<meta name="twitter:image" content="https://andredpadua.github.io/observatorio-da-politica-em-lavras/og-image.jpg">
+<!-- /previa-link -->
+<!-- app-instalavel: ícone, manifest e service worker do app de tela inicial; não remover -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#123636">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Política Lavras">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>if("serviceWorker"in navigator&&location.hostname.endsWith("github.io"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<!-- /app-instalavel -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#17110d);--ink:light-dark(#1d1510,#f3e9de);--soft:light-dark(#6b5a4c,#bfae9c);--rust:light-dark(#a8401f,#e8845a);--teal:light-dark(#0d6b73,#5cc3c9);--navy:light-dark(#173b5c,#8fb8dd);--card:light-dark(#fff,#221912);--line:light-dark(#e6d9c9,#3a2b20);--alt:light-dark(#f2e6d6,#1f1610);--ok:light-dark(#2f7a3a,#7fcf8a);--warn:light-dark(#9a6a00,#e8b84a);--bad:light-dark(#a8401f,#e8845a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.scroll{overflow-x:auto}
+/* masthead */
+.mast{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+.mast .wrap{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-block:8px}
+.mast strong{font-size:17px;font-weight:800;margin-right:auto}
+.mast .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.mast .tabs a{flex:none;white-space:nowrap}
+.mast .tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;text-decoration:none;font-weight:600;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent)}
+.mast .tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabbar{position:relative;max-width:100%;min-width:0}
+.tabbar .seta{position:absolute;top:0;bottom:0;width:52px;display:flex;align-items:center;border:0;padding:0;cursor:pointer;color:var(--bg);font:700 26px/1 sans-serif;z-index:1}
+.tabbar .seta span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--ink);border:1px solid color-mix(in srgb,var(--bg) 45%,transparent)}
+.tabbar .seta:hover span{background:var(--bg);color:var(--ink)}
+.tabbar .esq{left:0;justify-content:flex-start;background:linear-gradient(90deg,var(--ink) 55%,transparent)}
+.tabbar .dir{right:0;justify-content:flex-end;background:linear-gradient(270deg,var(--ink) 55%,transparent)}
+.tabbar .seta[hidden]{display:none}
+.secnav{background:var(--alt);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:4px;padding-block:6px}
+.secnav button{flex:none;font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent}
+.secnav button:hover{text-decoration-color:currentColor}
+/* hero */
+.hero{color:#fff8f0}
+#divida .hero{background:#173b5c}
+#mineracao .hero{background:#a8401f}
+#cleitinho .hero{background:#4b2c6b}
+#bolso .hero{background:#25603a}
+#seguranca .hero{background:#2b3a47}
+#corrupcao .hero{background:#74440c}
+#impostos .hero{background:#3c4a1e}
+#lavras .hero{background:#1d4f4f}
+#destaques .hero{background:#7a1f2b}
+#jnb .hero{background:#14452f}
+.jnb-links,.jnb-uf,.jnb-posts{list-style:none;margin:0;padding:0;display:grid;gap:10px}.jnb-uf,.jnb-posts{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;align-items:start}.jnb-links a,.jnb-at{display:flex;flex-direction:column;padding:10px 14px;border-radius:8px;text-decoration:none;line-height:1.3}.jnb-links a{background:rgba(255,255,255,.1);color:#fff8f0}.jnb-links a:hover{background:rgba(255,255,255,.2)}.jnb-at{background:var(--card);border:1px solid var(--line);margin-bottom:8px}.jnb-at:hover{border-color:#14452f}.jnb-links b,.jnb-at b{font-weight:800}.jnb-links span,.jnb-at span{font-size:14px;opacity:.85}.jnb-nac{background:var(--alt)}#jnb .instagram-media{min-width:0!important;width:100%!important;max-width:540px;margin:0!important;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}#jnb iframe.instagram-media{padding:0;border-radius:8px}
+.rank{counter-reset:r;display:grid;gap:18px}
+.rank article{position:relative;padding-left:64px}
+.rank article::before{counter-increment:r;content:counter(r);position:absolute;left:18px;top:16px;font-size:30px;font-weight:700;color:#7a1f2b;line-height:1}
+@media (prefers-color-scheme:dark){.rank article::before{color:#e89aa5}}
+.rank .tag{text-decoration:none;color:var(--ink)!important;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:2px 10px;align-self:flex-start}
+.rank .vai{font-weight:600;font-size:15px}
+.pautas{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pautas a{color:inherit;text-decoration:none}.pautas a:hover,.pautas a:focus-visible{text-decoration:underline}
+.foto{margin:-20px -20px 4px;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px 6px 0 0;background:var(--alt)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto figcaption{position:absolute;right:0;bottom:0;max-width:100%;font-size:11px;line-height:1.3;padding:3px 8px;background:rgba(0,0,0,.6);color:#fff;border-top-left-radius:4px}
+.rank article{display:grid;grid-template-columns:1fr;gap:8px}
+.rank .foto{margin:0;border-radius:4px}
+.rank .tag,.rank .vai{justify-self:start}
+@media (min-width:760px){.rank article.com-foto{grid-template-columns:1fr 300px;column-gap:24px}.rank article.com-foto>*{grid-column:1}.rank article.com-foto>.foto{grid-column:2;grid-row:1/span 7;align-self:start}}
+#cleitinho article .tag{color:light-dark(#4b2c6b,#c7a6ec)}
+#bolso article .tag{color:var(--ok)}
+#seguranca article .tag{color:var(--navy)}
+#corrupcao article .tag{color:var(--warn)}
+#impostos article .tag{color:light-dark(#4d5f22,#c3d68a)}
+#lavras article .tag{color:var(--teal)}
+#impostos .kpi b{color:light-dark(#4d5f22,#c3d68a)}
+#cleitinho .kpi b{color:light-dark(#4b2c6b,#c7a6ec)}#bolso .kpi b{color:var(--ok)}#seguranca .kpi b{color:var(--navy)}
+.status{display:grid;gap:12px}
+.status .big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
+.status dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.status dt{opacity:.8}.status dd{margin:0;font-weight:600}
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.tally span{background:rgba(255,255,255,.14);border-radius:12px;padding:3px 10px;font-size:14px}
+.fig ul.ag li{border-color:rgba(255,255,255,.25)}
+.fig .ag .d small{color:#fff8f0;opacity:.8}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);align-items:center}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:15px;opacity:.9;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px}
+.lead{font-size:18px;margin:0 0 20px;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px}
+.meta b{font-size:28px;display:block;line-height:1.1}
+.fig{background:rgba(255,255,255,.08);border-radius:8px;padding:16px}
+.fig h2{font-size:17px;margin:0 0 10px;font-weight:600}
+.fig .src{color:#fff8f0;opacity:.8}
+svg.pit{width:100%;height:auto;display:block;border-radius:6px}
+/* bars */
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;border-radius:2px;background:#f6b37a}
+.bar i.hi{background:#ffd166}
+.bar span:last-child{text-align:right;font-weight:600}
+/* sections */
+h2.sec{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 22px;max-width:72ch}
+section.s:nth-of-type(even){background:var(--alt)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button.chip{flex:none;font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}
+article .tag{font-size:13px;font-weight:600;color:var(--rust)}
+#divida article .tag{color:var(--navy)}
+article h3{font-size:20px;line-height:1.2;margin:0}
+article p{margin:0}
+article .ang{font-size:15px;color:var(--teal);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+article .selo{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+article.apura .docs{font-size:14px;color:var(--soft);margin:0}
+.src{font-size:14px;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 32px}
+.kpi b{display:block;font-size:clamp(32px,4.2vw,46px);line-height:1;font-weight:800;color:var(--rust)}
+#divida .kpi b{color:var(--navy)}
+.kpi span{display:block;font-weight:600;margin:8px 0 4px}
+.kpi p{margin:0 0 6px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 40px;margin-top:36px}
+.two h3{font-size:20px;margin:0 0 4px}
+.cmp{display:grid;gap:10px;margin-top:12px}
+.cmp div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:15px}
+.cmp i{display:block;height:26px;border-radius:3px;background:var(--navy)}
+.cmp i.r{background:var(--rust)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:12px}
+.steps div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:14px}
+.steps i{display:block;background:var(--navy);border-radius:3px 3px 0 0}
+.steps i.e{background:repeating-linear-gradient(135deg,var(--navy) 0 6px,transparent 6px 10px);border:2px solid var(--navy)}
+.steps b{display:block}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.tl .y{font-weight:800;font-size:20px;color:var(--navy)}
+.tl .v{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:2px}
+.tl .v i{display:block;height:12px;background:var(--navy);border-radius:2px;flex:none}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td b{font-weight:700}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;border:1px solid currentColor;white-space:nowrap}
+.st.ok{color:var(--ok)}.st.pend{color:var(--warn)}.st.fora{color:var(--bad)}
+.st.and{color:var(--teal)}.st.mud{color:var(--warn)}.st.nao{color:var(--bad)}.st.ini{color:var(--soft)}
+.st.tram,.st.vista{color:var(--warn)}.st.apr,.st.vetd{color:var(--ok)}.st.arq{color:var(--bad)}
+.st.inv{color:var(--soft)}.st.op{color:var(--navy)}.st.den{color:var(--warn)}.st.reu{color:var(--bad)}.st.cond{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.st.abs{color:var(--ok)}
+.v-sim{color:var(--ok);font-weight:700}.v-nao{color:var(--bad);font-weight:700}
+/* cards list */
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.items > div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.items h3{font-size:18px;line-height:1.25;margin:4px 0 6px}
+.items p{margin:0 0 8px;font-size:15px}
+.items .when{font-size:14px;font-weight:600;color:var(--soft)}
+/* agenda */
+.ag{list-style:none;margin:0;padding:0}
+.ag li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.ag .d{font-weight:800;font-size:18px;line-height:1.2}
+.ag .d small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
+.ag li.past{opacity:.6}
+.ag p{margin:0}
+@media(max-width:560px){.ag li,.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* map */
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:800px){.map{grid-template-columns:minmax(0,1fr)}}
+.map figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+.map figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.map svg{width:100%;height:auto;display:block}
+.map .uf{fill:light-dark(#f2e1cc,#3a2a1e);stroke:var(--soft);stroke-width:2}
+.map .box{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:8 6}
+.map circle{fill:var(--rust);stroke:var(--card);cursor:pointer}
+.map circle.c{fill:var(--card);stroke:var(--rust)}
+.map circle.on{fill:var(--teal);stroke:var(--ink)}
+.map text{fill:var(--ink);font-weight:800;pointer-events:none}
+.map text.w{fill:#fff}
+#mun tr.on td{background:color-mix(in srgb,var(--teal) 14%,transparent)}
+#mun .cb{display:flex;align-items:center;gap:8px}
+#mun .cb i{display:block;height:10px;background:var(--rust);border-radius:2px;flex:none}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rust);color:#fff;font-weight:800;font-size:13px;margin-right:6px}
+.num.c{background:var(--card);color:var(--rust);border:2px solid var(--rust)}
+/* archive & about */
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=search]{width:100%;max-width:560px;font:16px "Libre Franklin",sans-serif;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+#res .row{padding:12px 0;border-bottom:1px solid var(--line)}
+#res .row a{font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+.cols h3{font-size:19px;margin:0 0 6px}
+.cols p{margin:0}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+.redes{background:#4a2c6d;color:#faf5ee}.redes h2{margin:0 0 4px;font-size:clamp(20px,2.4vw,26px);font-weight:800}.redes p{margin:0 0 14px;opacity:.9}.redes ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.redes a{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 18px;border-radius:26px;border:1px solid color-mix(in srgb,#faf5ee 45%,transparent);text-decoration:none;line-height:1.25}.redes a:hover{background:#faf5ee;color:#4a2c6d}.redes a b{font-weight:800}.redes a span{font-size:14px;opacity:.85}
+main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
+.vids .sec{color:#fff8f0}.vids .sub{color:#e9dccf}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.vcard{display:block;color:inherit;text-decoration:none;border-radius:8px;overflow:hidden;background:#2a201a;border:1px solid #3a2e26}
+.vcard:hover .vt{text-decoration:underline}
+.vcard:focus-visible{outline:3px solid #ffb4a8;outline-offset:3px}
+.vthumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vthumb .ph{position:absolute;inset:auto 0 0 0;padding:10px 14px;font-size:13px;font-weight:600;color:#fff;opacity:.85}
+.vthumb svg{position:relative;width:64px;height:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.vbody{padding:14px 16px 16px}
+.vt{font-weight:700;font-size:17px;line-height:1.3;margin:0 0 6px}
+.vwhy{font-size:14px;color:#e9dccf;margin:0 0 8px}
+.vgo{font-size:14px;font-weight:700;color:#ffb4a8}
+.vframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmore{margin-top:22px}.vmore a{color:#ffb4a8;font-weight:700}
+.canal{background:#fff8f0;color:#1d1510;border-bottom:1px solid var(--line)}
+:root[data-theme=dark] .canal{background:#2a1d14;color:#f3e9de}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .canal{background:#2a1d14;color:#f3e9de}}
+.canal .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center}
+@media(max-width:640px){.canal .wrap{grid-template-columns:auto minmax(0,1fr)}.canal .go{grid-column:1/-1}}
+.canal svg{width:56px;height:56px;display:block}
+.canal h2{font-size:22px;line-height:1.15;margin:0 0 4px}
+.canal p{margin:0;font-size:16px;max-width:70ch}
+.canal .go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;background:#c4302b;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.canal .go:hover{background:#a52520}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<style>
+/* Lavras */
+#hoje .hero{background:#7a1f2b}#apuracao .hero{background:#1d4f4f}#camara .hero{background:#4b2c6b}#prefeitura .hero{background:#173b5c}#dinheiro .hero{background:#3c4a1e}#demandas .hero{background:#74440c}#agenda .hero{background:#2b3a47}
+.div article .tag{color:var(--teal)}
+.fig .pautas li{border-top:1px solid rgba(255,255,255,.18);padding-top:6px}
+.bar.wide{grid-template-columns:9.5em minmax(0,1fr) 5.6em}
+.votos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px}
+.voto .placar{font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+.voto .lado{font-size:15px}.voto .lado small{color:var(--soft)}
+.vers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.ver{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.ver img{width:64px;height:80px;object-fit:cover;border-radius:4px;background:var(--alt)}
+.ver h3{font-size:18px;margin:0}.ver h3 a{text-decoration:none}.ver h3 a:hover{text-decoration:underline}
+.ver p{margin:2px 0}.ver .al{font-size:15px;margin-top:6px}
+.albar{display:block;height:8px;background:var(--alt);border-radius:4px;overflow:hidden;margin-top:4px}.albar i{display:block;height:100%;background:#4b2c6b}
+@media (prefers-color-scheme:dark){.albar i{background:#c7a6ec}}
+</style>
+</head>
+<body>
+<div class="mast"><div class="wrap band" style="padding-block:8px">
+ <strong>Observatório da Política em Lavras</strong>
+ <div class="tabbar"><button type="button" class="seta esq" aria-label="Ver abas à esquerda" hidden><span aria-hidden="true">‹</span></button><nav class="tabs" aria-label="Seções"><a href="#hoje" id="t-hoje">Principais do dia</a><a href="#apuracao" id="t-apuracao">Apuração própria</a><a href="#camara" id="t-camara">Câmara</a><a href="#prefeitura" id="t-prefeitura">Prefeitura</a><a href="#dinheiro" id="t-dinheiro">Para onde vai o dinheiro</a><a href="#demandas" id="t-demandas">O que a cidade cobra</a><a href="#agenda" id="t-agenda">Agenda</a></nav><button type="button" class="seta dir" aria-label="Ver abas à direita" hidden><span aria-hidden="true">›</span></button></div>
+</div></div>
+<script>/* setas da barra de abas */(()=>{const B=document.querySelector(".tabbar"),T=B.querySelector(".tabs"),E=B.querySelector(".esq"),D=B.querySelector(".dir");
+const up=()=>{const m=T.scrollWidth-T.clientWidth;E.hidden=T.scrollLeft<=4;D.hidden=T.scrollLeft>=m-4};
+const go=d=>T.scrollBy({left:d*Math.max(160,T.clientWidth*.7),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+E.addEventListener("click",()=>go(-1));D.addEventListener("click",()=>go(1));
+T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);addEventListener("load",up);new ResizeObserver(up).observe(T);up();})();</script>
+
+<!-- ============ ABERTURA: CANAL ============ -->
+<aside class="canal band" style="padding-block:18px" aria-label="Canal no YouTube"><div class="wrap">
+ <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="8" width="52" height="40" rx="11" fill="#c4302b"/><path d="M23 19 L38 28 L23 37Z" fill="#fff"/></svg>
+ <div>
+  <h2>Canal André Pádua no YouTube</h2>
+  <p>Vídeo-ensaios sobre política brasileira e mineira. O que acontece em Lavras, da Câmara ao bolso de quem mora aqui, vira análise no canal <b>@andredpadua</b>.</p>
+ </div>
+ <a class="go" href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Assistir no YouTube</a>
+</div></aside>
+
+<!-- ============ PRINCIPAIS DO DIA ============ -->
+<div id="hoje" class="div">
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="h-kick">Principais do dia</p>
+   <h1 id="h-head">Principais do dia</h1>
+   <p class="lead" id="h-lead"></p>
+  </div>
+  <div class="fig"><h2>Lavras agora</h2><ul class="pautas" id="h-pautas"></ul></div>
+ </div></header>
+ <main>
+  <section class="s band" id="h-noticias"><div class="wrap">
+   <h2 class="sec">As notícias de hoje</h2>
+   <p class="sub" id="h-sub"></p>
+   <div class="chips" id="h-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="rank" id="h-list"></div>
+  </div></section>
+  <section class="s band" id="h-apura"><div class="wrap">
+   <h2 class="sec">Da nossa apuração</h2>
+   <p class="sub">Notícias escritas pelo Observatório a partir de documentos oficiais. A lista completa está em <a href="#apuracao">Apuração própria</a>.</p>
+   <div class="grid" id="h-apuralist"></div>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ APURAÇÃO PRÓPRIA ============ -->
+<div id="apuracao" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick">Apuração própria</p>
+   <h1>O que os documentos mostram</h1>
+   <p class="lead" id="a-lead"></p>
+  </div>
+  <div class="fig"><h2>Onde a gente procura</h2><ul class="pautas">
+   <li><a href="https://sapl.lavras.mg.leg.br/" target="_blank" rel="noopener"><b>Câmara:</b> projetos, pautas, votos e requerimentos (sistema SAPL)</a></li>
+   <li><a href="https://www.lavras.mg.gov.br/" target="_blank" rel="noopener"><b>Prefeitura:</b> atos e Diário Oficial do município</a></li>
+   <li><a href="https://pncp.gov.br/app/editais?q=&amp;orgaos=18244376000107" target="_blank" rel="noopener"><b>Compras:</b> licitações e contratos no Portal Nacional de Contratações Públicas</a></li>
+   <li><a href="https://www.tce.mg.gov.br/" target="_blank" rel="noopener"><b>Fiscalização:</b> Tribunal de Contas (TCE-MG) e Ministério Público (MP-MG)</a></li>
+  </ul></div>
+ </div></header>
+ <main>
+  <section class="s band"><div class="wrap">
+   <h2 class="sec">Apuração própria</h2>
+   <p class="sub" id="a-sub"></p>
+   <div class="chips" id="a-eixos" role="group" aria-label="Filtrar por eixo"></div>
+   <div class="grid" id="a-list"></div>
+   <p class="src" id="a-semfato" style="margin-top:18px"></p>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ CÂMARA ============ -->
+<div id="camara" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick">Câmara Municipal de Lavras</p>
+   <h1>O que os vereadores decidem, e como votam</h1>
+   <p class="lead" id="c-lead"></p>
+  </div>
+  <div class="fig"><h2>Projetos que acompanhamos</h2><div class="tally" id="c-tally"></div><p class="src" style="margin:12px 0 0" id="c-quem"></p></div>
+ </div></header>
+ <nav class="secnav" aria-label="Seções da Câmara"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="c-pauta">Projetos em pauta</button><button type="button" data-go="c-votos">Como votaram</button><button type="button" data-go="c-vereadores">Os vereadores</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="c-pauta"><div class="wrap">
+   <h2 class="sec">Projetos em pauta</h2>
+   <p class="sub">Projetos que mexem com a vida da cidade, quem propôs e em que pé estão. Dados do sistema da Câmara (SAPL) e da imprensa local.</p>
+   <div class="scroll"><table class="stack" id="c-pautatab"></table></div>
+  </div></section>
+  <section class="s band" id="c-votos"><div class="wrap">
+   <h2 class="sec">Como votou cada vereador</h2>
+   <p class="sub" id="c-votossub"></p>
+   <div class="votos" id="c-votlist"></div>
+  </div></section>
+  <section class="s band" id="c-vereadores"><div class="wrap">
+   <h2 class="sec">Os vereadores</h2>
+   <p class="sub" id="c-versub"></p>
+   <div class="vers" id="c-verlist"></div>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ PREFEITURA ============ -->
+<div id="prefeitura" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick">Prefeitura de Lavras</p>
+   <h1>O que a Prefeitura faz, anuncia e disputa</h1>
+   <p class="lead" id="p-lead"></p>
+  </div>
+  <div class="fig"><h2>Quem manda</h2><p id="p-quem" style="margin:0"></p></div>
+ </div></header>
+ <main>
+  <section class="s band"><div class="wrap">
+   <h2 class="sec">Atos e anúncios</h2>
+   <p class="sub">Do mais recente para o mais antigo. Cada um com a fonte.</p>
+   <div class="items" id="p-list"></div>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ PARA ONDE VAI O DINHEIRO ============ -->
+<div id="dinheiro" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick">Para onde vai o dinheiro de Lavras</p>
+   <h1 id="m-head">Compras e contratos da Prefeitura</h1>
+   <p class="lead" id="m-lead"></p>
+  </div>
+  <div class="fig"><h2>Onde o dinheiro se concentra</h2><div class="bars" id="m-bars"></div><p class="src" style="margin:12px 0 0" id="m-barsrc"></p></div>
+ </div></header>
+ <main>
+  <section class="s band" id="m-kpis"><div class="wrap">
+   <h2 class="sec">Em números</h2>
+   <p class="sub" id="m-kpisub"></p>
+   <div class="kpis" id="m-kpilist"></div>
+  </div></section>
+  <section class="s band" id="m-compras"><div class="wrap">
+   <h2 class="sec">As compras, uma a uma</h2>
+   <p class="sub">Da maior para a menor. “Registro de preço” é um teto: a Prefeitura compra conforme a necessidade e pode gastar menos. Toque no link para ver o edital.</p>
+   <div class="scroll"><table class="stack" id="m-tab"></table></div>
+  </div></section>
+  <section class="s band" id="m-apura"><div class="wrap">
+   <h2 class="sec">Dinheiro público na nossa apuração</h2>
+   <p class="sub">Empréstimos, repasses e gastos que viraram notícia a partir dos documentos.</p>
+   <div class="grid" id="m-apuralist"></div>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ O QUE A CIDADE COBRA ============ -->
+<div id="demandas" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick">O que a cidade cobra</p>
+   <h1>Pedidos dos bairros, e as respostas até agora</h1>
+   <p class="lead">O que moradores, comerciantes e usuários de serviços pediram à Câmara ou à Prefeitura, e o que aconteceu depois.</p>
+  </div>
+  <div class="fig"><h2>Quem está cobrando</h2><ul class="pautas" id="d-quem"></ul></div>
+ </div></header>
+ <main>
+  <section class="s band"><div class="wrap">
+   <h2 class="sec">Demandas da população</h2>
+   <p class="sub">Tem uma demanda do seu bairro? Mande para o @andredpadua nas redes.</p>
+   <div class="items" id="d-list"></div>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ AGENDA ============ -->
+<div id="agenda" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick">Agenda de Lavras</p>
+   <h1 id="g-head">Próximas datas</h1>
+   <p class="lead">Prazos, audiências públicas e sessões com data marcada. Audiência pública é aberta: qualquer morador pode ir e falar.</p>
+  </div>
+  <div class="fig"><h2>A seguir</h2><ul class="ag" id="g-prox"></ul></div>
+ </div></header>
+ <main>
+  <section class="s band"><div class="wrap">
+   <h2 class="sec">Todas as datas</h2>
+   <p class="sub">As que já passaram aparecem esmaecidas, no fim da lista.</p>
+   <ul class="ag" id="g-list"></ul>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ COMUM ============ -->
+<section class="band" id="arquivo" style="background:var(--alt)"><div class="wrap">
+ <h2 class="sec">Arquivo</h2>
+ <p class="sub">Busque em todas as edições, ou abra uma edição anterior.</p>
+ <label for="q">Buscar no arquivo</label>
+ <input type="search" id="q" placeholder="Ex.: IPTU, Copasa, Finisa, ônibus">
+ <div class="chips" id="eds" role="group" aria-label="Edições" style="margin-top:18px"></div>
+ <div id="res"></div>
+</div></section>
+
+<section class="band" id="sobre"><div class="wrap">
+ <h2 class="sec">Sobre o observatório</h2>
+ <div class="cols">
+  <div><h3>O que é</h3><p>Um acompanhamento diário e aberto ao público da política de Lavras: a Câmara e o voto de cada vereador, a Prefeitura, as compras e o dinheiro público, as demandas dos bairros e a agenda da cidade. É o braço local do <a href="https://andredpadua.github.io/observatorio-de-minas-gerais/">Observatório da Política Mineira</a>.</p></div>
+  <div><h3>Como é feito</h3><p>Todas as manhãs, consultamos os sistemas oficiais (Câmara, Prefeitura, Portal Nacional de Contratações Públicas, TCE-MG e MP-MG) e a imprensa local. Os textos são resumidos com auxílio de inteligência artificial, e cada nota traz o link do documento ou da reportagem de origem.</p></div>
+  <div><h3>Opinião separada de fato</h3><p>A linha “Ângulo” e o “Por que importa” são leitura editorial, não parte da notícia. Votos e valores vêm dos registros oficiais; quando um número é cálculo nosso, ele vem marcado. Acusado não é culpado.</p></div>
+  <div><h3>Limites</h3><p>Os resumos podem conter erros. Antes de citar um número ou uma afirmação, confira sempre a fonte original no link indicado. Viu algo errado? Avise o @andredpadua.</p></div>
+ </div>
+</div></section>
+
+<section class="redes band" id="redes" aria-label="Redes sociais"><div class="wrap"><h2>Siga André Pádua</h2><p>Vídeos e análises sobre a política de Lavras e de Minas nas redes: @andredpadua</p><ul>
+<li><a href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener"><b>YouTube</b><span>@andredpadua</span></a></li>
+<li><a href="https://www.instagram.com/andredpadua/" target="_blank" rel="noopener"><b>Instagram</b><span>@andredpadua</span></a></li>
+<li><a href="https://www.tiktok.com/@andredpadua" target="_blank" rel="noopener"><b>TikTok</b><span>@andredpadua</span></a></li>
+<li><a href="https://www.facebook.com/andredpadua" target="_blank" rel="noopener"><b>Facebook</b><span>@andredpadua</span></a></li>
+</ul></div></section>
+<footer class="band"><div class="wrap"><p id="foot">Observatório da Política em Lavras · atualizado diariamente.</p><p style="margin-top:8px">Veja também o <a href="https://andredpadua.github.io/observatorio-de-minas-gerais/">Observatório da Política Mineira</a>.</p><p id="contador" style="margin-top:8px"><img src="https://hits.sh/andredpadua.github.io/observatorio-da-politica-em-lavras.svg?view=today-total&amp;label=visitas%20hoje%20%2F%20total&amp;color=1d4f4f&amp;labelColor=1f1a17" alt="Contador de visitas" height="20" loading="eager" onerror="this.parentNode.remove()"></p></div></footer>
+
+<script>
+/* =====================================================================
+   DADOS. A tarefa diária mexe só nestes objetos.
+   EDICOES: mais recente primeiro (máx. 30). Cada edição: {data, manchete, resumo, itens:[{tag, titulo, resumo, angulo, fonte, url, data, img?, credito?}]}.
+            tag: "Câmara", "Prefeitura", "Dinheiro público", "Serviços e obras", "Demandas da população" ou outra curta.
+   LAVRAS: apuracao, quem, pauta, demandas, prefeitura, agenda (mesmo formato da aba Lavras em Foco do Observatório da Política Mineira).
+   VOTACOES: votações nominais da Câmara em que houve divergência, mais recente primeiro. votos: {nome curto: "Sim"|"Não"|"Abstenção"|"Não votou"} (o presidente fica de fora: só vota em empate).
+             prefeitura: o voto que ficava com a Prefeitura ("Sim" em veto = manter o veto da prefeita).
+   VEREADORES: legislatura 2025-2028, só os que estão no exercício do mandato. COMPRAS: licitações e compras da Prefeitura no PNCP no período COMPRAS_PERIODO.
+   Datas sempre "AAAA-MM-DD".
+   ===================================================================== */
+const EDICOES = [
+ {data: "2026-12-21", manchete: "Ramal ferroviário de Lavras vai a leilão por R$ 300 mil e empréstimo de R$ 55 milhões trava na Câmara", resumo: "O trecho Varginha-Lavras, parado desde 2011, foi arrematado sem concorrência por um consórcio que tem dois anos para decidir se recupera a linha. Na Câmara, um empréstimo de R$ 55 milhões pedido pela Prefeitura para obras contra enchentes espera respostas a 36 perguntas dos vereadores, e a UFLA anunciou 92 vagas novas na educação infantil. Não houve fato novo sobre o IPTU nem sobre a Copasa desde a última edição.", itens: [
+   {"tag": "Serviços e obras", "titulo": "Ramal ferroviário Varginha-Lavras é arrematado por R$ 300 mil", "resumo": "O Consórcio Logístico Integrado Minas Angra, liderado pela Aliseo, deu o único lance pelo lote que inclui o ramal e 626 km de trilhos entre Iguatama e Barra Mansa (RJ), parados desde 2011. O grupo tem dois anos para estudar a viabilidade e decidir se investe; todo o investimento fica por conta dele.", "angulo": "Trilho reativado pode baratear o frete do café e de fertilizantes no Sul de Minas, mas um lance único e baixo mostra o tamanho da dúvida sobre a volta do trem.", "fonte": "O Lavrense", "url": "https://olavrense.com.br/ramal-varginha-lavras-corredor-ferroviario-leilao/", "img": "https://olavrense.com.br/wp-content/uploads/2025/09/trem-capa.webp", "credito": "Seinfra/Divulgação", "data": "2026-12-17"},
+   {"tag": "Câmara", "titulo": "Empréstimo de R$ 55 milhões para obras contra enchentes espera 36 respostas da Prefeitura", "resumo": "A Prefeitura pede autorização para tomar até R$ 55 milhões da Caixa (Finisa), R$ 45 milhões deles para drenagem, em 10 anos e com juros de CDI + 1,25% ao ano. A Comissão de Justiça da Câmara mandou 36 perguntas sobre custo, garantias e obras, e o projeto espera a resposta desde 17/12.", "angulo": "Os alagamentos da Zona Norte justificam a obra; a dúvida dos vereadores é o tamanho da dívida e o que a cidade dá em garantia.", "fonte": "Apuração do Observatório (Câmara de Lavras)", "url": "https://sapl.lavras.mg.leg.br/media/sapl/public/documentoacessorio/2026/8508/requerimento_ccj.pdf", "data": "2026-12-17"},
+   {"tag": "Demandas da população", "titulo": "Vereadores cobram auxílio de R$ 70 prometido a aposentados do Lavrasprev", "resumo": "Lei de setembro criou o Auxílio-Bem-Estar para aposentados e pensionistas do Lavrasprev. Indicação assinada por 12 vereadores pede que a Prefeitura pague de uma vez as parcelas de setembro a dezembro.", "angulo": "Indicação não obriga a Prefeitura, mas expõe um benefício aprovado que, segundo a Câmara, ainda não foi pago.", "fonte": "Apuração do Observatório (Câmara de Lavras)", "url": "https://sapl.lavras.mg.leg.br/materia/1004", "data": "2026-12-15"},
+   {"tag": "Serviços e obras", "titulo": "UFLA abre 92 vagas novas na educação infantil em 2027", "resumo": "O Colégio de Aplicação da universidade terá seis turmas novas, para crianças de 3 e 4 anos, e vai de 12 para 23 professores. O ensino fundamental deve começar em 2028, quando o sorteio passa a ter cotas sociais.", "angulo": "Vagas federais ajudam a cidade, mas a educação infantil é dever do município: o anúncio não diz quanto reduz a fila da rede municipal.", "fonte": "O Lavrense", "url": "https://olavrense.com.br/ufla-vai-dobrar-vagas-educacao-infantil-em-2027/", "img": "https://olavrense.com.br/wp-content/uploads/2026/12/ufla-nedi.jpg", "data": "2026-12-14"}
+  ]},
+ {data: "2026-12-20", manchete: "Câmara de Lavras fecha o ano com IPTU pendente, orçamento aprovado e comércio pedindo socorro", resumo: "A Câmara fechou o ano sem votar a nova Planta Genérica do IPTU, mas aprovou o orçamento de 2027 e derrubou o veto da prefeita à isenção de IPTU no Nova Era. Lojistas do centro relataram a pior fase em dez anos, e a Prefeitura briga com a Copasa pelo valor da indenização do saneamento.", itens: [
+   {"tag": "Câmara", "titulo": "Câmara fecha 2026 com IPTU pendente e orçamento de 2027 aprovado", "resumo": "A nova Planta Genérica de Valores, base do IPTU, saiu da pauta depois de emenda da CCJ, e o projeto dos critérios de avaliação teve pedido de vista. O orçamento passou em 2º turno com emenda de R$ 5 milhões ligada ao piso das auxiliares de creche.", "angulo": "Mexer no IPTU é impopular em qualquer cidade; empurrar a votação também empurra a decisão sobre quem paga mais.", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", "data": "2026-12-19"},
+   {"tag": "Demandas da população", "titulo": "Comerciantes relatam queda de vendas e aluguéis altos", "resumo": "Em audiência pedida pelo vereador João Paulo Felizardo, lojistas falaram na pior fase em dez anos e em aluguéis de até R$ 10 mil por 50 m². A CDL apresentou 11 propostas, e a Prefeitura anunciou o programa Lavras de Oportunidades. Nova reunião em 26 de janeiro.", "angulo": "Comércio de rua contra vendas online: o que a prefeitura pode fazer além de ouvir?", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-comercio-relata-queda-de-vendas.html", "data": "2026-12-15"},
+   {"tag": "Prefeitura", "titulo": "Prefeitura contesta indenização de R$ 150 milhões à Copasa", "resumo": "A Prefeitura diz que deve menos à Copasa pelos investimentos não amortizados, sem divulgar o próprio número. O novo consórcio, liderado pela Sanea, promete R$ 257 milhões em investimentos e tarifa 7,5% menor.", "angulo": "A troca da Copasa por empresa privada só fecha a conta se a indenização não comer a outorga de R$ 121,9 milhões.", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-prefeitura-contesta-indenizacao.html", "data": "2026-12-16"},
+   {"tag": "Câmara", "titulo": "Câmara devolve R$ 3,27 milhões à Prefeitura", "resumo": "A sobra do repasse e os rendimentos de aplicações voltaram ao caixa do município no dia do pagamento do 13º dos servidores. O presidente Bira Rocha diz que a Câmara cortou custos sem cortar investimento.", "angulo": "Devolver sobra é gesto de economia; a pergunta é se o repasse anual à Câmara não está acima do necessário.", "fonte": "Jornal de Lavras", "url": "https://www.jornaldelavras.com.br/index.php?p=10&tc=4&c=39949&catn=1", "data": "2026-12-18"},
+   {"tag": "Serviços e obras", "titulo": "Cratera abre na Rua Benedito Valadares", "resumo": "O asfalto cedeu perto da esquina com a Rua Saturnino de Pádua e prendeu a roda de um carro. A suspeita é de vazamento na rede de esgoto.", "angulo": "Buraco de esgoto em plena transição da Copasa: quem responde pelo conserto?", "fonte": "Jornal de Lavras", "url": "https://www.jornaldelavras.com.br/index.php?p=10&tc=4&c=39926&catn=1", "data": "2026-12-15"},
+   {"tag": "Câmara", "titulo": "Vereadores derrubam veto e garantem isenção de IPTU no Nova Era", "resumo": "Por 15 a 1, a Câmara derrubou o veto da prefeita ao projeto que isenta e perdoa o IPTU de moradores do Nova Era II e III, atingidos por enchente e pela queda de uma ponte.", "angulo": "Placar folgado contra a prefeita mostra que a base do governo na Câmara tem limites quando o tema é o bolso do eleitor.", "fonte": "Câmara de Lavras", "url": "https://www.lavras.mg.leg.br/institucional/noticias/camara-analisa-e-derruba-veto-e-faz-homenagem-a-padre-da-matriz-de-santana", "data": "2026-12-08"}
+  ]}
+];
+
+const LAVRAS = {
+  apuracao: {
+   nota: "Notícias escritas pelo Observatório a partir de documentos oficiais: pautas, projetos e requerimentos da Câmara (sistema SAPL), atos e compras da Prefeitura (Portal Nacional de Contratações Públicas) e processos do TCE-MG e do Ministério Público. Cada uma traz o link do documento original. Atualizada toda manhã.",
+   eixos: ["Câmara", "Prefeitura", "Dinheiro público", "Fiscalização"],
+   semfato: "TCE-MG e Ministério Público: nenhum ato novo sobre a Prefeitura ou a Câmara de Lavras encontrado entre 7 e 21 de dezembro.",
+   itens: [
+    {"eixo": "Dinheiro público", "titulo": "Empréstimo de R$ 55 milhões para obras contra enchentes espera 36 respostas da Prefeitura", "resumo": "A prefeita Jussara Menicucci pediu à Câmara, em regime de urgência, autorização para tomar até R$ 55 milhões da Caixa pelo programa Finisa: R$ 45 milhões para drenagem, com nove bacias de contenção de cheias, e R$ 10 milhões para pavimentação. A proposta da Caixa prevê 10 anos para pagar, um de carência, e juros de CDI + 1,25% ao ano, cerca de 14,9% ao ano com o CDI de novembro (cálculo do Observatório). Em 14/12, a Comissão de Justiça mandou 36 perguntas à Prefeitura, sobre custo total, garantias e obras; desde 17/12, o projeto aguarda a resposta.", "porque": "É dívida que atravessa as próximas gestões e pode ter como garantia os repasses de ICMS e FPM da cidade; do outro lado, os alagamentos da Zona Norte são a justificativa da Prefeitura. A própria comissão notou que a proposta da Caixa anexada valia só até 30 de novembro.", "doc": "Requisição nº 37/2026 da CCJ", "url": "https://sapl.lavras.mg.leg.br/media/sapl/public/documentoacessorio/2026/8508/requerimento_ccj.pdf", "docs": [{"doc": "Projeto (PLC 7/2026), proposta da Caixa e estudo das bacias", "url": "https://sapl.lavras.mg.leg.br/materia/981"}], "data": "2026-12-17"},
+    {"eixo": "Dinheiro público", "titulo": "Saúde concentra as maiores compras abertas pela Prefeitura em dezembro", "resumo": "Em 17/12 a Prefeitura publicou um pregão de até R$ 7,3 milhões em dietas enterais, fórmulas infantis e suplementos para a Secretaria de Saúde, com propostas até 11 de janeiro. Em 8/12 abriu outro, de até R$ 5,56 milhões, em cilindros de oxigênio para pacientes em casa, que fecha em 28/12. São registros de preço: valores máximos, gastos conforme a necessidade.", "porque": "São compras contínuas para pacientes que dependem delas; quantas empresas disputam e o preço que sai do pregão dizem se a cidade vai pagar caro em 2027.", "doc": "Pregão 104/2026 no PNCP", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/242", "docs": [{"doc": "Pregão 121/2026 (oxigênio)", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/239"}], "data": "2026-12-17"},
+    {"eixo": "Câmara", "titulo": "Vereadores cobram auxílio de R$ 70 prometido a aposentados do Lavrasprev", "resumo": "A Lei 4.979, de 10 de setembro, criou o Auxílio-Bem-Estar, de R$ 70 por mês, para aposentados e pensionistas do instituto de previdência dos servidores (Lavrasprev). Numa indicação de Tide (PT), assinada por 12 vereadores, a Câmara pede que a Prefeitura pague de uma vez as quatro parcelas pendentes, de setembro a dezembro, se preciso em folha suplementar.", "porque": "Indicação é só sugestão, e a Prefeitura não é obrigada a seguir. Segundo os vereadores, um benefício criado por lei há três meses ainda não chegou a quem tem direito.", "doc": "Indicação nº 16/2026", "url": "https://sapl.lavras.mg.leg.br/materia/1004", "data": "2026-12-15"},
+    {"eixo": "Câmara", "titulo": "Ano legislativo termina com seis projetos urgentes da Prefeitura sem votação", "resumo": "Na última reunião ordinária de 2026, seguiam pendentes a nova Planta Genérica do IPTU (PL 33) e os critérios de avaliação de imóveis (PL 29), o empréstimo do Finisa (PLC 7), o Fundo Municipal de Habitação de Interesse Social (PL 34), o plano de subvenções a entidades em 2027 (PL 32) e a mudança nas regras de imóveis cedidos por direito real de uso (PLC 6). Todos chegaram em regime de urgência. O orçamento de 2027 foi à segunda votação com as quatro emendas já aprovadas.", "porque": "Urgência pede votação rápida, mas sem acordo nas comissões os projetos ficam parados. Quando eles voltam à pauta passa a depender da nova Mesa, presidida por Gil do Itirapuan a partir de 2 de janeiro.", "doc": "Pauta da 42ª Reunião Ordinária", "url": "https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3382/pauta/informativo_42a_reuniao_ordinaria_14_12_2026.pdf", "data": "2026-12-14"},
+    {"eixo": "Fiscalização", "titulo": "Cinco vereadores pedem relatório das emendas que eles mesmos indicaram", "resumo": "Em dezembro, João da Saúde, Vani Mezenga, Vânia Sales, Alisson Mattioli e Caçapa pediram à Prefeitura relatórios sobre as emendas impositivas de 2025, que deveriam virar obra ou serviço em 2026. Emenda impositiva é a parte do orçamento que cada vereador destina e que a Prefeitura é obrigada a executar, salvo impedimento técnico.", "porque": "Se até os autores precisam pedir relatório, o morador tem ainda menos como saber; a resposta mostra quanto do dinheiro indicado chegou aos bairros.", "doc": "Pauta da 42ª Reunião Ordinária", "url": "https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3382/pauta/informativo_42a_reuniao_ordinaria_14_12_2026.pdf", "docs": [{"doc": "Pauta da 41ª Reunião Ordinária", "url": "https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3381/pauta/informativo_41a_reuniao_ordinaria_07_12_2026.pdf"}], "data": "2026-12-14"}
+   ]
+  },
+  quem: "Prefeita: Jussara Menicucci. Presidente da Câmara em 2026: Bira Rocha; a partir de 2/1/2027: Gil do Itirapuan (PSD).",
+  pauta: [
+   {"projeto": "Orçamento de 2027", "autor": "Prefeitura", "oque": "Lei do orçamento do município. Emenda de Zé Cherem remaneja R$ 5 milhões, ligados no debate ao piso das auxiliares de creche; outras reforçam o Conselho Municipal de Saúde.", "st": "apr", "situacao": "Aprovado em 2º turno em 14/12", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", "atualizado": "2026-12-19"},
+   {"projeto": "Planta Genérica de Valores (PL 33/2026)", "autor": "Prefeitura", "oque": "Atualiza o valor dos imóveis que serve de base para o IPTU.", "st": "tram", "situacao": "Saiu da pauta após emenda da CCJ; aguarda parecer da Comissão de Finanças desde 15/12", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", "atualizado": "2026-12-19"},
+   {"projeto": "Critérios de avaliação de imóveis (PL 29/2026)", "autor": "Prefeitura", "oque": "Regras para calcular o valor dos imóveis no IPTU.", "st": "vista", "situacao": "Pedido de vista em 14/12, com prazo até 21/12", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", "atualizado": "2026-12-19"},
+   {"projeto": "Regularização de construções (PLC 5/2026)", "autor": "Prefeitura, com emendas de Ana Paula (Delegada), Jaqueline Fráguas e Rose Oliveira", "oque": "Regulariza imóveis construídos fora das regras. As emendas isentam de taxas famílias de baixa renda do CadÚnico e permitem parcelar multas em até 24 vezes.", "st": "tram", "situacao": "Em tramitação", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", "atualizado": "2026-12-19"},
+   {"projeto": "Fundo de bolsas de estudo FMIQE (PL 46/2026)", "autor": "João Paulo Felizardo", "oque": "Cria um fundo municipal para bolsas educacionais.", "st": "tram", "situacao": "Em tramitação", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", "atualizado": "2026-12-19"},
+   {"projeto": "Isenção de IPTU no Nova Era II e III (PLL 32/2025)", "autor": "Legislativo", "oque": "Isenta e perdoa o IPTU de moradores atingidos por enchente e pela queda de uma ponte ainda não totalmente refeita.", "st": "vetd", "situacao": "Veto da prefeita derrubado por 15 a 1 em 7/12", "fonte": "Câmara de Lavras", "url": "https://www.lavras.mg.leg.br/institucional/noticias/camara-analisa-e-derruba-veto-e-faz-homenagem-a-padre-da-matriz-de-santana", "atualizado": "2026-12-08"},
+   {"projeto": "Empréstimo de R$ 55 milhões da Caixa, programa Finisa (PLC 7/2026)", "autor": "Prefeitura", "oque": "Autoriza tomar até R$ 55 milhões para drenagem (R$ 45 milhões) e pavimentação (R$ 10 milhões), em até 10 anos, com juros de CDI + 1,25% ao ano.", "st": "tram", "situacao": "Urgência. A CCJ enviou 36 perguntas à Prefeitura em 14/12; aguarda resposta desde 17/12", "fonte": "Câmara de Lavras (SAPL)", "url": "https://sapl.lavras.mg.leg.br/materia/981", "atualizado": "2026-12-17"},
+   {"projeto": "Fundo Municipal de Habitação de Interesse Social (PL 34/2026)", "autor": "Prefeitura", "oque": "Cria um fundo para financiar moradia popular.", "st": "tram", "situacao": "Urgência; aguardava parecer das comissões na última reunião de 2026", "fonte": "Câmara de Lavras (SAPL)", "url": "https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3382/pauta/informativo_42a_reuniao_ordinaria_14_12_2026.pdf", "atualizado": "2026-12-14"},
+   {"projeto": "Subvenções a entidades em 2027 (PL 32/2026)", "autor": "Prefeitura", "oque": "Define quanto a Prefeitura repassa a entidades e associações no ano que vem.", "st": "tram", "situacao": "Urgência; aguardava parecer das comissões, com emenda da CCJ, na última reunião de 2026", "fonte": "Câmara de Lavras (SAPL)", "url": "https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3382/pauta/informativo_42a_reuniao_ordinaria_14_12_2026.pdf", "atualizado": "2026-12-14"},
+   {"projeto": "Passagem Integração no ônibus (PLL 03/2026)", "autor": "Jaqueline Fráguas, com emenda de Zé Cherem", "oque": "Permitiria trocar de linha em até 120 minutos pagando uma só passagem.", "st": "arq", "situacao": "Veto da prefeita mantido: 8 votos para derrubar, mas eram precisos 9. Projeto arquivado; a tarifa segue em R$ 5,00", "fonte": "Câmara de Lavras", "url": "https://www.lavras.mg.leg.br/institucional/noticias/mesmo-com-maioria-dos-vereadores-contra-veto-da-prefeita-prevalece-e-derruba-projeto-de-integracao-no-transporte-coletivo", "atualizado": "2026-11-24"}
+  ],
+  demandas: [
+   {"titulo": "Comércio do centro pede plano contra a queda nas vendas", "texto": "Em audiência pedida por João Paulo Felizardo, lojistas relataram a pior fase em dez anos, com aluguéis de R$ 8 mil a R$ 10 mil por 50 m² no centro. A CDL levou 11 propostas. A Prefeitura anunciou o programa Lavras de Oportunidades, com um centro de compras para ambulantes em 2027. Nova audiência em 26/1.", "quem": "Comerciantes e CDL", "quando": "2026-12-15", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-comercio-relata-queda-de-vendas.html"},
+   {"titulo": "Moradores do Nova Era querem isenção do IPTU", "texto": "Bairros atingidos por enchente e pela queda de uma ponte pediram alívio no imposto. A prefeita vetou; a Câmara derrubou o veto por 15 a 1.", "quem": "Moradores do Nova Era II e III", "quando": "2026-12-07", "fonte": "Câmara de Lavras", "url": "https://www.lavras.mg.leg.br/institucional/noticias/camara-analisa-e-derruba-veto-e-faz-homenagem-a-padre-da-matriz-de-santana"},
+   {"titulo": "Integração no transporte coletivo", "texto": "A proposta de pagar uma só passagem para trocar de linha teve maioria na Câmara, mas não os 9 votos para derrubar o veto da prefeita. Para voltar, precisa de um novo projeto.", "quem": "Usuários de ônibus", "quando": "2026-11-24", "fonte": "Câmara de Lavras", "url": "https://www.lavras.mg.leg.br/institucional/noticias/mesmo-com-maioria-dos-vereadores-contra-veto-da-prefeita-prevalece-e-derruba-projeto-de-integracao-no-transporte-coletivo"},
+   {"titulo": "Cratera na Rua Benedito Valadares", "texto": "O asfalto cedeu perto da esquina com a Rua Saturnino de Pádua e prendeu a roda de um carro. A suspeita é de vazamento na rede de esgoto. A reportagem não traz resposta da Prefeitura ou da Copasa.", "quem": "Moradores e motoristas do centro", "quando": "2026-12-15", "fonte": "Jornal de Lavras", "url": "https://www.jornaldelavras.com.br/index.php?p=10&tc=4&c=39926&catn=1"},
+   {"titulo": "Melhorias no Bairro Niterói e na “pontinha”", "texto": "A prefeita e uma vereadora de Ribeirão Vermelho pediram ao DER, por ofício, obras de infraestrutura e segurança viária na divisa entre as cidades. Não há prazo nem resposta do DER.", "quem": "Moradores do Bairro Niterói", "quando": "2026-12-15", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-e-ribeirao-vermelho-jussara-e.html"}
+  ],
+  prefeitura: {
+   nota: "Atos, anúncios e disputas da Prefeitura Municipal de Lavras, comandada pela prefeita Jussara Menicucci.",
+   lista: [
+    {"titulo": "Nova empresa de água e esgoto: Consórcio Lavras Saneamento", "texto": "Único concorrente, o consórcio liderado pela Sanea promete R$ 257 milhões em investimentos em 35 anos, tarifa 7,5% menor que a da Copasa e pagará R$ 121,9 milhões de outorga à cidade. A Copasa segue operando até a transição.", "quando": "2026-11-16", "fonte": "O Fator", "url": "https://ofator.com.br/informacao/comissao-da-prefeitura-de-lavras-da-aval-para-contratacao-de-nova-concessionaria-de-saneamento/"},
+    {"titulo": "Prefeitura contesta indenização de R$ 150 milhões à Copasa", "texto": "A Prefeitura diz que o valor devido à Copasa pelos investimentos não amortizados é menor, mas não divulgou o próprio cálculo. Por ordem do STF, o TJMG terá de decidir de novo levando a indenização em conta.", "quando": "2026-12-16", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-prefeitura-contesta-indenizacao.html"},
+    {"titulo": "Câmara devolve R$ 3,27 milhões ao caixa da Prefeitura", "texto": "Sobra do repasse anual e rendimentos de aplicações voltaram ao Executivo no dia do pagamento do 13º dos servidores. A Câmara não disse onde o dinheiro deve ser usado.", "quando": "2026-12-18", "fonte": "Câmara de Lavras", "url": "https://www.lavras.mg.leg.br/institucional/noticias/camara-de-lavras-devolve-mais-de-r-3-2-milhoes-ao-municipio"},
+    {"titulo": "Selo Prata por políticas para a primeira infância", "texto": "O Ministério Público de Minas premiou Lavras pelo plano municipal para crianças de zero a seis anos. 284 cidades mineiras foram reconhecidas.", "quando": "2026-12-09", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-recebe-selo-prata-por-politicas.html"}
+   ]
+  },
+  agenda: [
+   {"data": "2026-12-21", "rotulo": "21 dez 2026", "evento": "Vence o pedido de vista do projeto que muda os critérios de avaliação de imóveis para o IPTU (PL 29/2026).", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html"},
+   {"data": "2027-01-02", "rotulo": "2 jan 2027", "evento": "Posse da nova Mesa Diretora da Câmara, presidida por Gil do Itirapuan (PSD).", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/vereador-gil-do-itirapuan-assume.html"},
+   {"data": "2027-01-26", "rotulo": "26 jan 2027", "evento": "Nova audiência pública sobre o comércio, às 18h30, na Câmara, para apresentar um plano de ação com metas.", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-comercio-relata-queda-de-vendas.html"}
+  ]
+ };
+
+const VOTACOES = [
+  {"data": "2026-12-07", "tipo": "Veto", "titulo": "Isenção do IPTU no Nova Era II e III", "oque": "Projeto assinado por sete vereadores perdoa e isenta o IPTU dos imóveis do Nova Era II e III, bairros atingidos por enchente e pela queda de uma ponte. A prefeita vetou.", "resultado": "Veto derrubado", "placar": "15 a 1", "prefeitura": "Sim", "url": "https://sapl.lavras.mg.leg.br/materia/949", "votos": {"Alisson Mattioli": "Não", "Delegada Ana Paula": "Não", "Tide": "Não", "Zeca do Salão": "Não", "Gil do Itirapuan": "Não", "Jaqueline Fráguas": "Não", "João da Saúde": "Não", "João Paulo Felizardo": "Não", "Zé Cherem": "Não", "Vani Mezenga": "Não", "Jussânia Silva": "Não", "Caçapa": "Não", "Rose Oliveira": "Não", "Sebastião da Copasa": "Sim", "Bira Rocha": "Não", "Vânia Sales": "Não"}},
+  {"data": "2026-11-30", "tipo": "Veto", "titulo": "Proibição de propaganda de bets em bens públicos", "oque": "Projeto de Zé Cherem proíbe publicidade de casas de apostas em prédios e mobiliário urbano do município e por concessionárias de serviço público. A prefeita vetou.", "resultado": "Veto derrubado", "placar": "13 a 1, com 1 abstenção", "prefeitura": "Sim", "url": "https://sapl.lavras.mg.leg.br/materia/952", "votos": {"Alisson Mattioli": "Não", "Delegada Ana Paula": "Não", "Tide": "Não", "Zeca do Salão": "Não", "Gil do Itirapuan": "Não", "Jaqueline Fráguas": "Não", "João da Saúde": "Não", "Zé Cherem": "Não", "Vani Mezenga": "Não", "Jussânia Silva": "Não", "Caçapa": "Não", "Mayron Cardoso": "Sim", "Rose Oliveira": "Não", "Sebastião da Copasa": "Abstenção", "Vânia Sales": "Não"}},
+  {"data": "2026-11-24", "tipo": "Veto", "titulo": "Passagem integrada no ônibus", "oque": "Projeto de Jaqueline Fráguas mexia na lei do subsídio ao transporte coletivo; com emenda de Zé Cherem, permitiria trocar de linha em até 120 minutos pagando uma só passagem. A prefeita vetou.", "resultado": "Veto mantido", "placar": "8 votos para derrubar, mas eram precisos 9; 6 para manter", "prefeitura": "Sim", "url": "https://sapl.lavras.mg.leg.br/materia/944", "votos": {"Alisson Mattioli": "Não", "Delegada Ana Paula": "Não", "Tide": "Não", "Zeca do Salão": "Sim", "Gil do Itirapuan": "Sim", "Jaqueline Fráguas": "Não", "João Paulo Felizardo": "Não", "Zé Cherem": "Não", "Vani Mezenga": "Sim", "Caçapa": "Sim", "Mayron Cardoso": "Sim", "Rose Oliveira": "Não", "Sebastião da Copasa": "Sim", "Vânia Sales": "Não"}},
+  {"data": "2026-10-26", "tipo": "Projeto da Prefeitura", "titulo": "Lei de Diretrizes Orçamentárias de 2027", "oque": "A LDO define as metas e prioridades que guiam o orçamento do ano seguinte.", "resultado": "Aprovado", "placar": "13 a 1", "prefeitura": "Sim", "url": "https://sapl.lavras.mg.leg.br/materia/773", "votos": {"Alisson Mattioli": "Sim", "Tide": "Sim", "Zeca do Salão": "Sim", "Gil do Itirapuan": "Sim", "Jaqueline Fráguas": "Não", "João da Saúde": "Sim", "João Paulo Felizardo": "Sim", "Zé Cherem": "Sim", "Vani Mezenga": "Sim", "Jussânia Silva": "Sim", "Caçapa": "Sim", "Mayron Cardoso": "Sim", "Rose Oliveira": "Sim", "Vânia Sales": "Sim"}},
+  {"data": "2026-09-02", "tipo": "Veto", "titulo": "Regras para fios e cabos nos postes", "oque": "Projeto de Tide e Caçapa organiza e fiscaliza a instalação e a manutenção de fios, cabos e equipamentos nos postes da cidade. A prefeita vetou.", "resultado": "Veto derrubado", "placar": "12 a 1", "prefeitura": "Sim", "url": "https://sapl.lavras.mg.leg.br/materia/777", "votos": {"Alisson Mattioli": "Não", "Delegada Ana Paula": "Não", "Tide": "Não", "Zeca do Salão": "Não", "Mestre Grilo": "Sim", "Gil do Itirapuan": "Não", "João da Saúde": "Não", "João Paulo Felizardo": "Não", "Vani Mezenga": "Não", "Jussânia Silva": "Não", "Caçapa": "Não", "Mayron Cardoso": "Não", "Rose Oliveira": "Não", "Vânia Sales": "Não votou"}},
+  {"data": "2026-08-31", "tipo": "Veto", "titulo": "Retomada de casas abandonadas do Minha Casa Minha Vida", "oque": "Projeto da Delegada Ana Paula e de Jaqueline Fráguas cria regras para o município retomar casas da Faixa 1 abandonadas ou ocupadas de forma irregular. A prefeita vetou.", "resultado": "Veto derrubado", "placar": "9 a 6, o mínimo necessário", "prefeitura": "Sim", "url": "https://sapl.lavras.mg.leg.br/materia/780", "votos": {"Alisson Mattioli": "Não", "Delegada Ana Paula": "Não", "Tide": "Não", "Zeca do Salão": "Sim", "Mestre Grilo": "Sim", "Gil do Itirapuan": "Sim", "Jaqueline Fráguas": "Não", "João Paulo Felizardo": "Não", "Zé Cherem": "Sim", "Vani Mezenga": "Não", "Jussânia Silva": "Não", "Caçapa": "Sim", "Mayron Cardoso": "Sim", "Rose Oliveira": "Não", "Vânia Sales": "Não"}},
+  {"data": "2026-06-29", "tipo": "Projeto da Prefeitura", "titulo": "Venda ou troca do prédio da Prefeitura para uma nova sede", "oque": "Autoriza a Prefeitura a vender ou, se não conseguir, trocar o imóvel da sede atual para construir uma nova sede administrativa.", "resultado": "Aprovado", "placar": "11 a 4", "prefeitura": "Sim", "url": "https://sapl.lavras.mg.leg.br/materia/535", "votos": {"Alisson Mattioli": "Sim", "Tide": "Não", "Zeca do Salão": "Sim", "Mestre Grilo": "Sim", "Gil do Itirapuan": "Sim", "Jaqueline Fráguas": "Não", "João da Saúde": "Sim", "João Paulo Felizardo": "Sim", "Zé Cherem": "Não", "Vani Mezenga": "Sim", "Jussânia Silva": "Sim", "Caçapa": "Sim", "Mayron Cardoso": "Sim", "Rose Oliveira": "Não", "Vânia Sales": "Sim"}}
+ ];
+
+const VEREADORES = [
+  {"nome": "Alisson Mattioli", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/28/alisson_mattioli.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/28", "obs": ""},
+  {"nome": "Bira Rocha", "partido": "DC", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/18/foto_bira.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/18", "obs": "Presidente da Câmara em 2026"},
+  {"nome": "Caçapa", "partido": "DC", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/38/cacapa_foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/38", "obs": ""},
+  {"nome": "Delegada Ana Paula", "partido": "MDB", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/20/ana_paula.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/20", "obs": ""},
+  {"nome": "Gil do Itirapuan", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/29/gil_foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/29", "obs": "Presidente da Câmara a partir de 2/1/2027"},
+  {"nome": "Jaqueline Fráguas", "partido": "Republicanos", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/8/foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/8", "obs": ""},
+  {"nome": "João Paulo Felizardo", "partido": "Republicanos", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/1/joao_paulo.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/1", "obs": ""},
+  {"nome": "João da Saúde", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/35/foto_joao_da_saude.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/35", "obs": ""},
+  {"nome": "Jussânia Silva", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/41/jussania_foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/41", "obs": ""},
+  {"nome": "Mayron Cardoso", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/37/foto_mayron.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/37", "obs": ""},
+  {"nome": "Rose Oliveira", "partido": "PT", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/21/foto_rose.jpeg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/21", "obs": ""},
+  {"nome": "Sebastião da Copasa", "partido": "PSD", "foto": "", "url": "https://sapl.lavras.mg.leg.br/parlamentar/42", "obs": "Suplente em exercício"},
+  {"nome": "Tide", "partido": "PT", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/36/foto_aristides.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/36", "obs": ""},
+  {"nome": "Vani Mezenga", "partido": "PL", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/39/foto_vanil.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/39", "obs": ""},
+  {"nome": "Vânia Sales", "partido": "DC", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/40/vania_foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/40", "obs": ""},
+  {"nome": "Zeca do Salão", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/25/zeca_do_salao.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/25", "obs": "Suplente em exercício"},
+  {"nome": "Zé Cherem", "partido": "PSB", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/34/foto_ze_cherem.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/34", "obs": ""}
+ ];
+
+const COMPRAS_PERIODO = {de: "2026-11-01", ate: "2026-12-21"};
+const COMPRAS = [
+  {"oque": "Dietas enterais, fórmulas infantis e suplementos", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 7305384.0, "data": "2026-12-17", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/242", "obs": "Propostas até 11/01/2027."},
+  {"oque": "Cilindros de oxigênio para pacientes em casa", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 5556152.0, "data": "2026-12-08", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/239", "obs": "Propostas até 28/12/2026."},
+  {"oque": "Material médico-hospitalar", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 5062051.83, "data": "2026-11-27", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/232", "obs": ""},
+  {"oque": "Material de limpeza e higiene para a Saúde e outras secretarias", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 4791775.08, "data": "2026-11-10", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/210", "obs": ""},
+  {"oque": "Carnes e embutidos", "area": "Alimentação", "mod": "Pregão eletrônico", "valor": 3340528.98, "data": "2026-11-18", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/224", "obs": ""},
+  {"oque": "Sistema ProMobili da Prodabel, empresa de informática da Prefeitura de Belo Horizonte", "area": "Trânsito e transporte", "mod": "Dispensa", "valor": 2488080.0, "data": "2026-12-03", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/236", "obs": ""},
+  {"oque": "Estruturas temporárias para eventos (palcos, tendas e outros)", "area": "Eventos", "mod": "Pregão eletrônico", "valor": 2102010.67, "data": "2026-11-11", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/213", "obs": "Licitação suspensa."},
+  {"oque": "Refeições e hospedagem em quartos compartilhados", "area": "Alimentação", "mod": "Pregão eletrônico", "valor": 925860.0, "data": "2026-11-16", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/220", "obs": ""},
+  {"oque": "Aluguel de micro-ônibus, ônibus e vans", "area": "Trânsito e transporte", "mod": "Pregão eletrônico", "valor": 869270.0, "data": "2026-12-17", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/243", "obs": "Propostas até 06/01/2027."},
+  {"oque": "Cirurgião vascular de sobreaviso na UPA 24 horas", "area": "Saúde", "mod": "Credenciamento", "valor": 570453.84, "data": "2026-12-05", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/238", "obs": ""},
+  {"oque": "Gás de cozinha (botijões P13 e P45)", "area": "Outros", "mod": "Pregão eletrônico", "valor": 520644.1, "data": "2026-11-05", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/209", "obs": ""},
+  {"oque": "Minivans de sete lugares para a Saúde", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 463299.99, "data": "2026-12-01", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/235", "obs": ""},
+  {"oque": "Reagentes e aparelho emprestado para hemograma", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 350400.0, "data": "2026-11-12", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/214", "obs": ""},
+  {"oque": "Fitas de glicose e lancetas", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 316657.4, "data": "2026-12-17", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/241", "obs": "Propostas até 07/01/2027."},
+  {"oque": "Aluguel emergencial de 3 ambulâncias de remoção", "area": "Saúde", "mod": "Dispensa", "valor": 245127.6, "data": "2026-11-19", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/225", "obs": ""},
+  {"oque": "Drone agrícola para a Patrulha Agrícola Municipal", "area": "Agricultura", "mod": "Pregão eletrônico", "valor": 217717.81, "data": "2026-12-04", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/237", "obs": "Propostas até 21/12/2026."},
+  {"oque": "Medicamentos", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 139587.0, "data": "2026-11-30", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/233", "obs": ""},
+  {"oque": "Material hospitalar (itens que fracassaram em pregão anterior)", "area": "Saúde", "mod": "Dispensa", "valor": 136472.15, "data": "2026-11-13", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/217", "obs": ""},
+  {"oque": "Soro glicosado e glicofisiológico", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 135090.0, "data": "2026-12-14", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/240", "obs": "Propostas até 05/01/2027."},
+  {"oque": "Fórmula pediátrica para cumprir ordem judicial", "area": "Saúde", "mod": "Pregão eletrônico", "valor": 96570.0, "data": "2026-11-27", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/231", "obs": ""},
+  {"oque": "Massa asfáltica (CBUQ) para tapa-buraco", "area": "Obras", "mod": "Pregão eletrônico", "valor": 69750.0, "data": "2026-12-18", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/244", "obs": "Propostas até 08/01/2027."},
+  {"oque": "Aluguel de imóvel para o Centro para Desenvolvimento do Potencial e Talento (Cedet)", "area": "Educação", "mod": "Inexigibilidade", "valor": 39672.0, "data": "2026-12-01", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/234", "obs": ""},
+  {"oque": "Carimbos e refis de tinta", "area": "Outros", "mod": "Pregão eletrônico", "valor": 37859.48, "data": "2026-11-27", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/230", "obs": ""},
+  {"oque": "Telefonia móvel e internet com chip", "area": "Outros", "mod": "Pregão eletrônico", "valor": 25261.2, "data": "2026-11-25", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/227", "obs": ""},
+  {"oque": "Auditoria para certificação do Lavrasprev", "area": "Previdência", "mod": "Dispensa", "valor": 22106.75, "data": "2026-11-13", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/218", "obs": ""},
+  {"oque": "Glicose 50% em ampolas", "area": "Saúde", "mod": "Dispensa", "valor": 15600.0, "data": "2026-11-11", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/211", "obs": ""},
+  {"oque": "Material para armadilhas de mosquito da dengue (ovitrampas)", "area": "Saúde", "mod": "Dispensa", "valor": 12894.5, "data": "2026-11-26", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/228", "obs": ""},
+  {"oque": "Travesseiros", "area": "Outros", "mod": "Pregão eletrônico", "valor": 9686.5, "data": "2026-11-24", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/226", "obs": ""},
+  {"oque": "Mesa de pingue-pongue e de totó para o Ceacad", "area": "Educação", "mod": "Dispensa", "valor": 3551.9, "data": "2026-11-12", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/216", "obs": ""}
+ ];
+
+/* VIDEOS: vídeos do canal @andredpadua ligados a Lavras (id do YouTube conferido no canal, título exato e por que se liga). */
+const VIDEOS = [
+  {"id": "NGfdTNyapaI", "titulo": "A desindustrialização de Minas Gerais", "porque": "O comércio de Lavras sente a perda de empregos e de renda que o vídeo explica no estado."},
+  {"id": "P16mS-pBg5g", "titulo": "208 bilhões: o que Cleitinho vai encontrar na mesa", "porque": "A crise do estado chega às prefeituras pelos repasses de ICMS e IPVA."}
+ ];
+
+
+{
+ const $ = id => document.getElementById(id);
+ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const dia = s => { const [y,m,d] = String(s).split("-").map(Number); return new Date(y, (m||1)-1, d||1); };
+ const longa = s => dia(s).toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+ const curta = s => /^\d{4}-\d{2}-\d{2}$/.test(s) ? dia(s).toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit", year:"2-digit"}) : String(s);
+ const url = u => /^https?:\/\//.test(u||"") ? u : "";
+ const a = (u, t) => url(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+ const src = (f, u) => f ? `<span class="src">Fonte: ${a(u, f)}</span>` : "";
+ const reais = v => v >= 1e6 ? "R$ " + (v/1e6).toLocaleString("pt-BR", {maximumFractionDigits:1}) + " mi" : "R$ " + Math.round(v).toLocaleString("pt-BR");
+ const hoje = new Date(); hoje.setHours(0,0,0,0);
+ const fim = s => { const p = String(s).split("-").map(Number); return p.length===3 ? new Date(p[0],p[1]-1,p[2]) : p.length===2 ? new Date(p[0],p[1],0) : new Date(p[0],11,31); };
+ const foto = i => url(i.img) ? `<figure class="foto"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="const a=this.closest('article');a&&a.classList.remove('com-foto');this.parentNode.remove()"><figcaption>Foto: ${esc(i.credito || "reprodução de " + i.fonte)}</figcaption></figure>` : "";
+ const ABAS = ["hoje","apuracao","camara","prefeitura","dinheiro","demandas","agenda"];
+ const INICIO = "hoje"; /* aba que abre quando o link não tem # */
+ let ed = 0, tag = "Todas", eixo = "Todos";
+
+ /* ---------- principais do dia ---------- */
+ function principais(){
+  const E = EDICOES[ed];
+  $("h-kick").textContent = "Principais do dia · " + (ed ? "edição de " : "edição de hoje, ") + longa(E.data);
+  $("h-head").textContent = E.manchete;
+  $("h-lead").textContent = E.resumo;
+  const tags = [...new Set(E.itens.map(i => i.tag))];
+  if (tag !== "Todas" && !tags.includes(tag)) tag = "Todas";
+  $("h-sub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "Selecionadas e resumidas esta manhã, em ordem de importância, com link para a fonte original.";
+  $("h-tags").innerHTML = ["Todas", ...tags].map(t => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}</button>`).join("");
+  $("h-list").innerHTML = E.itens.filter(i => tag==="Todas" || i.tag===tag).map(i => `<article class="${url(i.img) ? "com-foto" : ""}">
+   ${foto(i)}
+   <span class="tag">${esc(i.tag)}</span>
+   <h3>${a(i.url, i.titulo)}</h3>
+   <p>${esc(i.resumo)}</p>
+   <span class="src">${esc(i.fonte)} · ${esc(curta(i.data))}</span>
+   ${i.angulo ? `<p class="ang">Ângulo: ${esc(i.angulo)}</p>` : ""}
+  </article>`).join("");
+  $("h-apuralist").innerHTML = apuraCards(LAVRAS.apuracao.itens.slice(0, 3));
+  const P = LAVRAS.pauta, tram = P.filter(x => ["tram","vista"].includes(x.st)).length;
+  const prox = LAVRAS.agenda.filter(x => fim(x.data) >= hoje).sort((x, y) => fim(x.data) - fim(y.data))[0];
+  const tot = COMPRAS.reduce((s, c) => s + c.valor, 0);
+  $("h-pautas").innerHTML = [
+   ["apuracao", "Apuração própria", LAVRAS.apuracao.itens[0]?.titulo],
+   ["camara", "Câmara", `${tram} projeto${tram===1?"":"s"} acompanhado${tram===1?"":"s"} ainda sem decisão; veja como cada vereador votou`],
+   ["dinheiro", "Dinheiro", `${reais(tot)} em compras abertas pela Prefeitura desde ${curta(COMPRAS_PERIODO.de)}`],
+   ["demandas", "A cidade cobra", LAVRAS.demandas[0]?.titulo],
+   ["agenda", "Próxima data", prox ? `${prox.rotulo}: ${prox.evento}` : "nenhuma data marcada"]
+  ].filter(x => x[2]).map(([k, n, t]) => `<li><a href="#${k}"><b>${esc(n)}:</b> ${esc(t)}</a></li>`).join("");
+ }
+
+ /* ---------- apuração própria ---------- */
+ const apuraCards = L => L.map(i => `<article class="apura">
+   <span class="selo">Apuração do Observatório</span>
+   <span class="tag">${esc(i.eixo)}</span>
+   <h3>${a(i.url, i.titulo)}</h3>
+   <p>${esc(i.resumo)}</p>
+   <span class="src">${esc(curta(i.data))} · Documento: ${a(i.url, i.doc)}</span>
+   ${(i.docs || []).length ? `<p class="docs">Veja também: ${i.docs.map(d => a(d.url, d.doc)).join(" · ")}</p>` : ""}
+   ${i.porque ? `<p class="ang">Por que importa: ${esc(i.porque)}</p>` : ""}
+  </article>`).join("");
+ function apuracao(){
+  const A = LAVRAS.apuracao;
+  const eixos = A.eixos.filter(e => A.itens.some(i => i.eixo === e));
+  if (eixo !== "Todos" && !eixos.includes(eixo)) eixo = "Todos";
+  $("a-lead").textContent = `${A.itens.length} notícias escritas por nós a partir de documentos oficiais da Câmara, da Prefeitura e dos órgãos de controle, sem copiar texto de jornal.`;
+  $("a-sub").textContent = A.nota;
+  $("a-eixos").innerHTML = ["Todos", ...eixos].map(t => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===eixo}">${esc(t)}</button>`).join("");
+  $("a-list").innerHTML = apuraCards(A.itens.filter(i => eixo === "Todos" || i.eixo === eixo));
+  $("a-semfato").textContent = A.semfato || "";
+  $("m-apuralist").innerHTML = apuraCards(A.itens.filter(i => i.eixo === "Dinheiro público")) || `<p class="src">Nenhuma apuração sobre dinheiro público nesta semana.</p>`;
+ }
+
+ /* ---------- câmara ---------- */
+ const LST = {tram:"Em tramitação", vista:"Pedido de vista", apr:"Aprovado", vetd:"Veto derrubado", arq:"Arquivado"};
+ const VCL = {"Sim":"v-sim", "Não":"v-nao"};
+ function camara(){
+  const L = LAVRAS, P = L.pauta;
+  $("c-lead").textContent = `${VEREADORES.length} vereadores em exercício. Acompanhamos os projetos que mexem com a cidade e mostramos, voto a voto, quem ficou com a Prefeitura e quem votou contra nas decisões divididas.`;
+  $("c-tally").innerHTML = Object.keys(LST).map(k => [k, P.filter(x => x.st === k).length]).filter(x => x[1]).map(([k, v]) => `<span>${v} · ${esc(LST[k].toLowerCase())}</span>`).join("");
+  $("c-quem").textContent = L.quem;
+  $("c-pautatab").innerHTML = `<thead><tr><th>Projeto</th><th>Autor</th><th>O que muda</th><th>Situação</th><th>Fonte</th></tr></thead><tbody>` + P.map(x => `<tr><td><b>${esc(x.projeto)}</b></td><td>${esc(x.autor)}</td><td>${esc(x.oque)}</td><td><span class="st ${x.st}">${esc(LST[x.st])}</span> ${esc(x.situacao)}</td><td>${a(x.url, x.fonte)}<br><span class="src">atualizado em ${esc(curta(x.atualizado))}</span></td></tr>`).join("") + `</tbody>`;
+  $("c-votossub").textContent = `As ${VOTACOES.length} votações nominais de 2026 em que a Câmara se dividiu sobre um veto ou um projeto da prefeita. Em veto, votar “Sim” é manter a decisão da prefeita; para derrubar um veto são precisos 9 votos. O presidente da Câmara normalmente não vota. Fonte: registros de votação do sistema da Câmara (SAPL).`;
+  $("c-votlist").innerHTML = VOTACOES.map(v => {
+   const g = {}; for (const [n, x] of Object.entries(v.votos)) (g[x] ||= []).push(n);
+   const lado = x => x === v.prefeitura ? "com a Prefeitura" : (x === "Sim" || x === "Não") ? "contra a Prefeitura" : "";
+   return `<article class="voto">
+    <span class="tag">${esc(v.tipo)} · ${esc(curta(v.data))}</span>
+    <h3>${a(v.url, v.titulo)}</h3>
+    <p>${esc(v.oque)}</p>
+    <p class="placar"><b>${esc(v.resultado)}</b> · ${esc(v.placar)}</p>
+    ${["Sim","Não","Abstenção","Não votou"].filter(x => g[x]).map(x => `<p class="lado"><span class="${VCL[x]||""}">${esc(x)}</span>${lado(x) ? ` <small>(${lado(x)})</small>` : ""}: ${esc(g[x].join(", "))}</p>`).join("")}
+   </article>`;
+  }).join("");
+  const conta = n => { let c = 0, t = 0; for (const v of VOTACOES) { const x = v.votos[n]; if (x === "Sim" || x === "Não") { t++; if (x === v.prefeitura) c++; } } return [c, t]; };
+  $("c-versub").textContent = `Partido de cada um e quantas vezes ficou com a Prefeitura nas ${VOTACOES.length} votações divididas acima. Votar com a Prefeitura não é bom nem ruim por si: é um retrato de alinhamento. Coronel Claret e Mestre Grilo, eleitos em 2024, estão licenciados do mandato. Fonte: Câmara de Lavras (SAPL).`;
+  $("c-verlist").innerHTML = VEREADORES.map(x => { const [c, t] = conta(x.nome); return `<div class="ver">
+   ${url(x.foto) ? `<img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+   <div><h3>${a(x.url, x.nome)}</h3><p class="src">${esc(x.partido)}${x.obs ? " · " + esc(x.obs) : ""}</p>
+   <p class="al">${t ? `Com a Prefeitura em <b>${c} de ${t}</b> votações` : "Não votou nas votações divididas"}</p>${t ? `<i class="albar"><i style="width:${(c/t*100).toFixed(0)}%"></i></i>` : ""}</div>
+  </div>`; }).join("");
+ }
+
+ /* ---------- prefeitura, demandas, agenda ---------- */
+ const cards = (L, head) => L.map(x => `<div>${head ? `<span class="when">${esc(head(x))}</span>` : ""}<h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>${src(x.fonte, x.url)}</div>`).join("");
+ const agenda = L => [...L].sort((x, y) => {
+   const px = fim(x.data) < hoje, py = fim(y.data) < hoje;
+   return px !== py ? (px ? 1 : -1) : (px ? fim(y.data) - fim(x.data) : fim(x.data) - fim(y.data));
+  }).map(x => `<li class="${fim(x.data) < hoje ? "past" : ""}"><span class="d">${esc(x.rotulo)}${fim(x.data) < hoje ? "<small>já passou</small>" : ""}</span><div><p>${esc(x.evento)}</p>${src(x.fonte, x.url)}</div></li>`).join("");
+ function cidade(){
+  const L = LAVRAS;
+  $("p-lead").textContent = L.prefeitura.nota;
+  $("p-quem").textContent = L.quem;
+  $("p-list").innerHTML = cards([...L.prefeitura.lista].sort((x, y) => dia(y.quando) - dia(x.quando)), x => curta(x.quando));
+  $("d-list").innerHTML = cards([...L.demandas].sort((x, y) => dia(y.quando) - dia(x.quando)), x => `${x.quem} · ${curta(x.quando)}`);
+  $("d-quem").innerHTML = L.demandas.map(x => `<li><b>${esc(x.quem)}:</b> ${esc(x.titulo)}</li>`).join("");
+  const fut = L.agenda.filter(x => fim(x.data) >= hoje);
+  $("g-head").textContent = fut.length ? `${fut.length} data${fut.length===1?"":"s"} marcada${fut.length===1?"":"s"}` : "Nenhuma data marcada";
+  $("g-prox").innerHTML = agenda(fut.slice(0, 3));
+  $("g-list").innerHTML = agenda(L.agenda);
+ }
+
+ /* ---------- dinheiro ---------- */
+ function dinheiro(){
+  const C = [...COMPRAS].sort((x, y) => y.valor - x.valor), tot = C.reduce((s, c) => s + c.valor, 0);
+  const per = `de ${curta(COMPRAS_PERIODO.de)} a ${curta(COMPRAS_PERIODO.ate)}`;
+  const area = {}; for (const c of C) area[c.area] = (area[c.area] || 0) + c.valor;
+  const AR = Object.entries(area).sort((x, y) => y[1] - x[1]), mx = AR[0]?.[1] || 1;
+  const saude = area["Saúde"] || 0;
+  $("m-head").textContent = `${reais(tot)} em compras abertas em ${Math.round((dia(COMPRAS_PERIODO.ate) - dia(COMPRAS_PERIODO.de)) / 864e5 / 7)} semanas`;
+  $("m-lead").textContent = `Licitações e compras diretas que a Prefeitura publicou no Portal Nacional de Contratações Públicas ${per}. ${Math.round(saude / tot * 100)}% do valor é para a Saúde.`;
+  $("m-bars").innerHTML = AR.map(([k, v], n) => `<div class="bar wide"><span>${esc(k)}</span><i class="${n?"":"hi"}" style="width:${(v/mx*100).toFixed(1)}%"></i><span>${reais(v)}</span></div>`).join("");
+  $("m-barsrc").innerHTML = `Valor máximo estimado, por área. Fonte: ${a("https://pncp.gov.br/app/editais?q=&orgaos=18244376000107", "PNCP")}.`;
+  $("m-kpisub").textContent = `Compras publicadas ${per}. Os valores são o máximo previsto em cada edital (estimativa da própria Prefeitura).`;
+  const dir = C.filter(c => /Dispensa|Inexig/.test(c.mod)), big = C[0];
+  $("m-kpilist").innerHTML = [
+   {valor: reais(tot), rotulo: "em compras abertas", detalhe: `${C.length} licitações e contratações publicadas no período.`},
+   {valor: Math.round(saude / tot * 100) + "%", rotulo: "do valor é da Saúde", detalhe: "Remédios, oxigênio, dietas, material hospitalar, ambulâncias e médicos."},
+   {valor: reais(big.valor), rotulo: "maior compra", detalhe: big.oque},
+   {valor: String(dir.length), rotulo: "compras sem disputa", detalhe: `Dispensas e inexigibilidades, quando a lei permite contratar direto, somam ${reais(dir.reduce((s, c) => s + c.valor, 0))}.`}
+  ].map(x => `<div class="kpi"><b>${esc(x.valor)}</b><span>${esc(x.rotulo)}</span><p>${esc(x.detalhe)}</p></div>`).join("");
+  $("m-tab").innerHTML = `<thead><tr><th>O que a Prefeitura compra</th><th>Área</th><th>Modalidade</th><th>Valor máximo</th><th>Publicado</th><th>Edital</th></tr></thead><tbody>` + C.map(c => `<tr><td><b>${esc(c.oque)}</b>${c.obs ? `<br><span class="src">${esc(c.obs)}</span>` : ""}</td><td>${esc(c.area)}</td><td>${esc(c.mod)}</td><td><b>${reais(c.valor)}</b></td><td>${esc(curta(c.data))}</td><td>${a(c.url, "PNCP")}</td></tr>`).join("") + `</tbody>`;
+ }
+
+ /* ---------- vídeos do canal ---------- */
+ const PLAY = `<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#c4302b"/><path d="M27 34V14l18 10z" fill="#fff"/></svg>`;
+ const INLINE = /github\.io$/.test(location.hostname);
+ function videos(){
+  if (!VIDEOS.length) return;
+  const sec = document.createElement("section");
+  sec.className = "s band vids"; sec.id = "h-videos";
+  sec.innerHTML = `<div class="wrap"><h2 class="sec">No canal André Pádua</h2><p class="sub">Vídeo-ensaios do canal que ajudam a entender o que acontece em Lavras.</p><div class="vgrid">` + VIDEOS.map(v => `<a class="vcard" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-v="${esc(v.id)}"><div class="vthumb" style="background:#1d4f4f"><span class="ph">Canal André Pádua · YouTube</span><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" onerror="this.remove()">${PLAY}</div><div class="vbody"><p class="vt">${esc(v.titulo)}</p><p class="vwhy">${esc(v.porque)}</p><span class="vgo">${INLINE ? "Assistir aqui" : "Assistir no YouTube"}</span></div></a>`).join("") + `</div><p class="vmore"><a href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Ver todos os vídeos do canal</a></p></div>`;
+  $("h-noticias").after(sec);
+  if (INLINE) document.addEventListener("click", ev => {
+   const c = ev.target.closest(".vcard"); if (!c || ev.ctrlKey || ev.metaKey) return;
+   ev.preventDefault();
+   c.querySelector(".vthumb").innerHTML = `<iframe class="vframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.dataset.v)}?autoplay=1" title="Vídeo do canal André Pádua" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  });
+ }
+
+ /* ---------- arquivo ---------- */
+ function arquivo(){
+  $("eds").innerHTML = EDICOES.map((x, n) => `<button type="button" class="chip" data-e="${n}" aria-pressed="${n===ed}">${esc(curta(x.data))}</button>`).join("");
+  $("foot").textContent = "Observatório da Política em Lavras · atualizado diariamente · última edição: " + longa(EDICOES[0].data) + ".";
+ }
+ function busca(){
+  const q = $("q").value.trim().toLowerCase();
+  if (!q) { $("res").innerHTML = ""; return; }
+  const vistos = new Set();
+  const r = [...EDICOES.flatMap(E => E.itens), ...LAVRAS.apuracao.itens.map(i => ({...i, tag: "Apuração própria", fonte: i.doc}))]
+   .filter(i => !vistos.has(i.url + i.titulo) && vistos.add(i.url + i.titulo))
+   .filter(i => [i.titulo, i.resumo, i.angulo, i.porque, i.fonte, i.tag].join(" ").toLowerCase().includes(q));
+  $("res").innerHTML = `<p class="src">${r.length} resultado${r.length===1?"":"s"}</p>` + r.map(i => `<div class="row">${a(i.url, i.titulo)}<div class="src">${esc(i.tag)} · ${esc(i.fonte)} · ${esc(curta(i.data))}</div></div>`).join("");
+ }
+
+ /* ---------- abas ---------- */
+ function rota(){
+  const h = location.hash.slice(1), k = ABAS.includes(h) ? h : INICIO;
+  for (const x of ABAS) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
+  const t = $("t-"+k), T = t.parentElement; T.scrollLeft = Math.max(0, t.offsetLeft - T.offsetLeft - 8);
+ }
+ addEventListener("hashchange", () => { rota(); scrollTo({top:0}); });
+ $("h-tags").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { tag = b.dataset.t; principais(); } });
+ $("a-eixos").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { eixo = b.dataset.t; apuracao(); } });
+ document.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) $(b.dataset.go)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+ $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; tag = "Todas"; principais(); arquivo(); location.hash = "#hoje"; scrollTo({top:0}); } });
+ $("q").addEventListener("input", busca);
+ addEventListener("load", () => { if (location.hash) scrollTo({top:0}); });
+ rota(); principais(); apuracao(); camara(); cidade(); dinheiro(); videos(); arquivo(); busca();
+}
+</script>
+</body>
+</html>
