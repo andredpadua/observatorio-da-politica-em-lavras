@@ -6,7 +6,7 @@ html.rs:not(#_){
 
  body{padding:0;font-size:29px;line-height:1.5;-webkit-font-smoothing:antialiased}
  b,strong,dt,th,.vt,.partido{font-weight:600}
- .rs-ic{flex:none;width:26px;height:26px;stroke-width:1.5}
+ #menu .rs-ic{margin:0}.rs-ic{flex:none;width:26px;height:26px;stroke-width:1.5}
  .cc-bt svg{width:24px;height:24px;stroke-width:1.6}
 
  /* cabeçalho */
@@ -141,6 +141,16 @@ html.rs:not(#_){
  .cm-lista li{border:0;border-radius:18px;background:var(--alt)}
  .band>.wrap:has(>#cm-todos){padding:12px 20px 20px;background:var(--card);border-radius:14px;box-shadow:var(--sombra)}
 
+ /* lupa */
+ #lp-form input{background:var(--alt);color:var(--ink);color-scheme:inherit;border-radius:26px;min-height:52px}
+ #lp-form input::placeholder{color:var(--soft)}
+ #lp-form label{font-size:24px;font-weight:600}
+ #lp-form button{min-height:52px;border-radius:26px;background:var(--azul);color:var(--card);font-size:24px;font-weight:600}
+ .lp-h{font-size:29px;font-weight:600}
+ .lp-item{border:0;border-radius:16px;box-shadow:var(--sombra);padding:20px 24px}
+ .lp-item h3{font-size:29px;font-weight:600}.lp-item .lp-dia{font-size:26px;font-weight:600}
+ .lp-mais,#lp-comp,#lp-denovo{border:0;background:var(--card);box-shadow:var(--sombra);color:var(--azul);font-size:24px;font-weight:600}
+
  /* vídeos, redes, rodapé */
  .s.vids{background:none;color:var(--ink)}
  .vids .wrap{padding:12px 20px 20px;border-radius:14px;background:var(--card);box-shadow:var(--sombra)}
@@ -166,6 +176,7 @@ html.rs:not(#_){
   .hero .wrap,article,.items>div{padding-inline:18px}
   .rank article>.foto{margin-inline:-18px}
   #hoje .fig{margin-inline:-18px}#hoje .fig h2{padding-inline:18px}#hoje .fig .pautas{padding-inline:18px;scroll-padding:18px}
+  #lupa .band:not(.hero)>.wrap{padding-inline:16px}
   .rs-nome{padding-inline:16px}.rs-nome img{width:88px;height:88px;margin-top:-30px}.rs-nome b{font-size:26px}
   #rs-escreva,#rs-previa{padding-inline:16px}
   .secnav .wrap{padding-inline:16px!important}

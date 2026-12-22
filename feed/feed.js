@@ -7,7 +7,7 @@
  const novo = (t, id, h) => { const e = document.createElement(t); if (id) e.id = id; e.innerHTML = h; return e; };
  const D = {
   hoje: "M3 11 12 3.5 21 11M5.5 9.5V20h13V9.5M10 20v-6h4v6",
-  apuracao: "M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.5 15.5 21 21",
+  apuracao: "M6 3.5h8.5L19 8v12.5H6ZM14 3.5V8.5h5M9 12.5h7M9 16h7",
   camara: "M3 9.5 12 4l9 5.5ZM5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3 20.5h18",
   vereadores: "M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM2.5 20c0-3.8 2.8-6 6.5-6s6.5 2.2 6.5 6M16 5a3.2 3.2 0 0 1 0 6.2M18 14.5c2.2.8 3.5 2.7 3.5 5.5",
   prefeitura: "M4 20.5V8l8-4.5L20 8v12.5M2.5 20.5h19M8 11h2M14 11h2M8 15h2M14 15h2M11 20.5v-3h2v3",
@@ -25,12 +25,12 @@
  /* ---------- cabeçalho ---------- */
  const ATALHOS = [["hoje", "Início"], ["camara", "Câmara"], ["prefeitura", "Prefeitura"], ["agenda", "Agenda"], ["comentarios", "Comentar"]];
  const topo = novo("header", "rs-topo", `<a class="rs-marca" href="#hoje"><img src="icon-192.png" alt="" width="44" height="44"><b>Observatório da Política em Lavras</b></a>
-  <button type="button" id="rs-busca" aria-label="Buscar no arquivo">${ic("busca")}<span>Buscar no arquivo</span></button>
+  <button type="button" id="rs-busca" aria-label="Pesquisar no site">${ic("busca")}<span>Pesquisar</span></button>
   <nav class="rs-atalhos" aria-label="Atalhos">${ATALHOS.map(([k, n]) => `<a href="#${k}" data-k="${k}">${ic(k)}<span>${n}</span></a>`).join("")}</nav>`);
  document.body.prepend(topo);
  topo.querySelector(".rs-marca").after($("menu-btn"));
- $("rs-busca").addEventListener("click", () => { $("arquivo").scrollIntoView({block: "start"}); $("q").focus({preventScroll: true}); });
- for (const a of document.querySelectorAll("#menu a")) a.insertAdjacentHTML("afterbegin", ic(a.hash.slice(1)));
+ $("rs-busca").addEventListener("click", () => { location.hash = "#lupa"; setTimeout(() => document.querySelector("#lp-form input")?.focus(), 60); });
+ for (const a of document.querySelectorAll("#menu a")) a.querySelector("svg")?.remove(), a.insertAdjacentHTML("afterbegin", ic(a.hash.slice(1)));
  const marca = () => { const k = document.querySelector("#menu [aria-current=page]")?.hash.slice(1); for (const a of topo.querySelectorAll("[data-k]")) a.dataset.k === k ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); };
  addEventListener("hashchange", marca); marca();
 
