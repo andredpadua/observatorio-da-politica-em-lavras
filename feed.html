@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Prévia do visual de rede social (pedida pelo André em 2026-12-22). Não tem conteúdo próprio: abre o index.html do dia
+     e aplica por cima a pasta feed/ (feed.css e feed.js). Assim as duas versões mostram sempre a mesma edição. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Observatório da Política em Lavras</title>
+</head>
+<body>
+<p id="espera">Abrindo…</p>
+<script>
+(async () => {
+ try {
+  const r = await fetch("./", {cache: "no-cache"}); if (!r.ok) throw 0;
+  let h = await r.text(); const fim = h.lastIndexOf("</body>"); if (fim < 0) throw 0;
+  h = h.slice(0, fim) + '<script src="feed/feed.js" data-previa defer><\/script>' + h.slice(fim);
+  h = h.replace(/<html\b/, '<html class="rs"').replace("</head>", '<meta name="robots" content="noindex"><link rel="stylesheet" href="feed/feed.css"></head>');
+  document.open(); document.write(h); document.close();
+ } catch { document.getElementById("espera").innerHTML = 'A prévia não abriu agora. <a href="./">Ir para o site</a>'; }
+})();
+</script>
+</body>
+</html>
