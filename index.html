@@ -328,6 +328,7 @@ button.chip{flex:0 1 auto;max-width:100%;padding-block:6px;text-align:left}
   <a href="#agenda" id="t-agenda">Agenda</a>
   <a href="#tempo" id="t-tempo">Previsão do tempo</a>
   <a href="#comentarios" id="t-comentarios">Comentários</a>
+  <a href="#instalar" id="t-instalar">Instale no celular</a>
  </nav>
 </div>
 <div id="menu-fundo" hidden></div>
@@ -539,6 +540,12 @@ matchMedia("(min-width:1000px)").addEventListener("change",()=>abre(false));})()
 <link rel="stylesheet" href="comentarios/comentarios.css">
 <div id="comentarios" class="div" hidden></div>
 <!-- /comentarios -->
+
+<!-- instalar: aba Instale no celular, tutorial para pôr o site como aplicativo no iPhone e no Android (pedida pelo André em 2026-12-22); código na pasta instalar/; não remover -->
+<link rel="stylesheet" href="instalar/instalar.css">
+<div id="instalar" class="div" data-site="lavras" hidden></div>
+<script src="instalar/instalar.js" defer></script>
+<!-- /instalar -->
 
 <!-- ============ AGENDA ============ -->
 <div id="agenda" class="div" hidden>
@@ -771,7 +778,7 @@ const VIDEOS = [
  const hoje = new Date(); hoje.setHours(0,0,0,0);
  const fim = s => { const p = String(s).split("-").map(Number); return p.length===3 ? new Date(p[0],p[1]-1,p[2]) : p.length===2 ? new Date(p[0],p[1],0) : new Date(p[0],11,31); };
  const foto = i => url(i.img) ? `<figure class="foto"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="const a=this.closest('article');a&&a.classList.remove('com-foto');this.parentNode.remove()"><figcaption>Foto: ${esc(i.credito || "reprodução de " + i.fonte)}</figcaption></figure>` : "";
- const ABAS = ["hoje","apuracao","camara","vereadores","prefeitura","dinheiro","demandas","agenda","tempo","comentarios"];
+ const ABAS = ["hoje","apuracao","camara","vereadores","prefeitura","dinheiro","demandas","agenda","tempo","comentarios","instalar"];
  const INICIO = "hoje"; /* aba que abre quando o link não tem # */
  let ed = 0, tag = "Todas", eixo = "Todos";
 
