@@ -40,7 +40,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#17110d);--ink:light-dark(#1d1510,#f3e9de);--soft:light-dark(#6b5a4c,#bfae9c);--rust:light-dark(#a8401f,#e8845a);--teal:light-dark(#0d6b73,#5cc3c9);--navy:light-dark(#173b5c,#8fb8dd);--card:light-dark(#fff,#221912);--line:light-dark(#e6d9c9,#3a2b20);--alt:light-dark(#f2e6d6,#1f1610);--ok:light-dark(#2f7a3a,#7fcf8a);--warn:light-dark(#9a6a00,#e8b84a);--bad:light-dark(#a8401f,#e8845a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
+html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -48,20 +48,33 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .scroll{overflow-x:auto}
 /* masthead */
-.mast{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
-.mast .wrap{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-block:8px}
-.mast strong{font-size:17px;font-weight:800;margin-right:auto}
-.mast .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
-.mast .tabs a{flex:none;white-space:nowrap}
-.mast .tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;text-decoration:none;font-weight:600;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent)}
+/* menu à esquerda, um tópico abaixo do outro (pedido do André em 2026-12-22): fixo no computador, gaveta no celular */
+.mast{position:sticky;top:0;z-index:6;background:var(--ink);color:var(--bg)}
+.mast .topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.mast strong{font-size:17px;line-height:1.25;font-weight:800}
+#menu-btn{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);background:none;color:inherit;font:600 16px "Libre Franklin",sans-serif;cursor:pointer}
+#menu-btn i{width:18px;height:12px;border-block:2px solid;position:relative}#menu-btn i::after{content:"";position:absolute;inset:3px 0 auto;border-top:2px solid}
+.mast .tabs{display:flex;flex-direction:column;gap:4px;overflow-y:auto;overscroll-behavior:contain;padding:12px}
+.mast .tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:8px;text-decoration:none;font-weight:600;line-height:1.25}
+.mast .tabs a:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
 .mast .tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
-.tabbar{position:relative;max-width:100%;min-width:0}
-.tabbar .seta{position:absolute;top:0;bottom:0;width:52px;display:flex;align-items:center;border:0;padding:0;cursor:pointer;color:var(--bg);font:700 26px/1 sans-serif;z-index:1}
-.tabbar .seta span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--ink);border:1px solid color-mix(in srgb,var(--bg) 45%,transparent)}
-.tabbar .seta:hover span{background:var(--bg);color:var(--ink)}
-.tabbar .esq{left:0;justify-content:flex-start;background:linear-gradient(90deg,var(--ink) 55%,transparent)}
-.tabbar .dir{right:0;justify-content:flex-end;background:linear-gradient(270deg,var(--ink) 55%,transparent)}
-.tabbar .seta[hidden]{display:none}
+.mast .tabs a:focus-visible{outline-color:currentColor;outline-offset:-4px}
+#menu-fundo{position:fixed;inset:0;z-index:5;background:rgb(0 0 0/.5)}
+@media(max-width:999px){
+ .mast .tabs{position:fixed;top:0;bottom:0;left:0;width:min(300px,82vw);background:var(--ink);padding-top:16px;padding-left:max(12px,env(safe-area-inset-left,0px));box-shadow:4px 0 24px rgb(0 0 0/.4);transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s}
+ .mast.aberto .tabs{transform:none;visibility:visible}
+}
+@media(min-width:1000px){
+ html{scroll-padding-top:20px}
+ body{padding-left:248px}
+ .mast{position:fixed;left:0;top:0;bottom:0;width:248px;display:flex;flex-direction:column}
+ .mast .topo{padding:20px 26px 8px}
+ .mast .tabs{margin-block:auto}
+ #menu-btn,#menu-fundo{display:none}
+ .band{padding-left:max(32px,calc((100vw - 248px)*.04));padding-right:max(32px,calc((100vw - 248px)*.04))}
+}
+@media(prefers-reduced-motion:reduce){.mast .tabs{transition:none}}
+@media print{body{padding-left:0}.mast{display:none}}
 .secnav{background:var(--alt);border-bottom:1px solid var(--line)}
 .secnav .wrap{display:flex;gap:4px;padding-block:6px}
 .secnav button{flex:none;font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent}
@@ -291,15 +304,28 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 </style>
 </head>
 <body>
-<div class="mast"><div class="wrap band" style="padding-block:8px">
- <strong>Observatório da Política em Lavras</strong>
- <div class="tabbar"><button type="button" class="seta esq" aria-label="Ver abas à esquerda" hidden><span aria-hidden="true">‹</span></button><nav class="tabs" aria-label="Seções"><a href="#hoje" id="t-hoje">Principais do dia</a><a href="#apuracao" id="t-apuracao">Apuração própria</a><a href="#camara" id="t-camara">Câmara</a><a href="#vereadores" id="t-vereadores">Vereadores</a><a href="#prefeitura" id="t-prefeitura">Prefeitura</a><a href="#dinheiro" id="t-dinheiro">Para onde vai o dinheiro</a><a href="#demandas" id="t-demandas">O que a cidade cobra</a><a href="#agenda" id="t-agenda">Agenda</a></nav><button type="button" class="seta dir" aria-label="Ver abas à direita" hidden><span aria-hidden="true">›</span></button></div>
-</div></div>
-<script>/* setas da barra de abas */(()=>{const B=document.querySelector(".tabbar"),T=B.querySelector(".tabs"),E=B.querySelector(".esq"),D=B.querySelector(".dir");
-const up=()=>{const m=T.scrollWidth-T.clientWidth;E.hidden=T.scrollLeft<=4;D.hidden=T.scrollLeft>=m-4};
-const go=d=>T.scrollBy({left:d*Math.max(160,T.clientWidth*.7),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-E.addEventListener("click",()=>go(-1));D.addEventListener("click",()=>go(1));
-T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);addEventListener("load",up);new ResizeObserver(up).observe(T);up();})();</script>
+<!-- menu: tópicos à esquerda, um abaixo do outro (pedido do André em 2026-12-22); não remover -->
+<div class="mast">
+ <div class="topo"><strong>Observatório da Política em Lavras</strong><button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Tópicos</button></div>
+ <nav class="tabs" id="menu" aria-label="Seções">
+  <a href="#hoje" id="t-hoje">Principais do dia</a>
+  <a href="#apuracao" id="t-apuracao">Apuração própria</a>
+  <a href="#camara" id="t-camara">Câmara</a>
+  <a href="#vereadores" id="t-vereadores">Vereadores</a>
+  <a href="#prefeitura" id="t-prefeitura">Prefeitura</a>
+  <a href="#dinheiro" id="t-dinheiro">Para onde vai o dinheiro</a>
+  <a href="#demandas" id="t-demandas">O que a cidade cobra</a>
+  <a href="#agenda" id="t-agenda">Agenda</a>
+ </nav>
+</div>
+<div id="menu-fundo" hidden></div>
+<script>/* menu de tópicos no celular */(()=>{const M=document.querySelector(".mast"),B=document.getElementById("menu-btn"),F=document.getElementById("menu-fundo"),N=document.getElementById("menu");
+const abre=v=>{M.classList.toggle("aberto",v);F.hidden=!v;B.setAttribute("aria-expanded",v);document.documentElement.style.overflow=v?"hidden":"";if(v)N.querySelector("[aria-current=page]")?.focus()};
+B.addEventListener("click",()=>abre(!M.classList.contains("aberto")));F.addEventListener("click",()=>abre(false));
+N.addEventListener("click",e=>{if(e.target.closest("a"))abre(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&M.classList.contains("aberto")){abre(false);B.focus()}});
+matchMedia("(min-width:1000px)").addEventListener("change",()=>abre(false));})();</script>
+<!-- /menu -->
 
 <!-- ============ ABERTURA: CANAL ============ -->
 <aside class="canal band" style="padding-block:18px" aria-label="Canal no YouTube"><div class="wrap">
@@ -952,7 +978,7 @@ const VIDEOS = [
  function rota(){
   const h = location.hash.slice(1), k = ABAS.includes(h) ? h : INICIO;
   for (const x of ABAS) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
-  const t = $("t-"+k), T = t.parentElement; T.scrollLeft = Math.max(0, t.offsetLeft - T.offsetLeft - 8);
+  const t = $("t-"+k), T = t.parentElement; T.scrollTop = Math.max(0, t.offsetTop - T.clientHeight / 2);
  }
  addEventListener("hashchange", () => { rota(); scrollTo({top:0}); });
  $("h-tags").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { tag = b.dataset.t; principais(); } });
