@@ -263,19 +263,37 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 .votos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px}
 .voto .placar{font-size:15px;border-top:1px solid var(--line);padding-top:8px}
 .voto .lado{font-size:15px}.voto .lado small{color:var(--soft)}
-.vers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
-.ver{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
-.ver img{width:64px;height:80px;object-fit:cover;border-radius:4px;background:var(--alt)}
-.ver h3{font-size:18px;margin:0}.ver h3 a{text-decoration:none}.ver h3 a:hover{text-decoration:underline}
-.ver p{margin:2px 0}.ver .al{font-size:15px;margin-top:6px}
 .albar{display:block;height:8px;background:var(--alt);border-radius:4px;overflow:hidden;margin-top:4px}.albar i{display:block;height:100%;background:#4b2c6b}
 @media (prefers-color-scheme:dark){.albar i{background:#c7a6ec}}
+/* vereadores */
+#vereadores .hero{background:#14452f}
+.irpara{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.perfis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px;align-items:start}
+.perfil{gap:14px}
+.perfil .topo{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}
+.perfil .topo img,.perfil .semfoto{width:112px;height:140px;object-fit:cover;object-position:top;border-radius:6px;background:var(--alt)}
+.perfil h3{font-size:22px}.perfil .src{margin:2px 0 0}
+.perfil .partido{font-weight:700;margin:4px 0 0}
+.perfil .selos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.perfil .st{white-space:normal}
+.perfil .st.mesa{color:var(--navy)}
+.perfil h4{font-size:15px;margin:0 0 4px}
+.perfil .func ul{margin:0;padding-left:1.1em;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;border-block:1px solid var(--line);padding-block:12px}
+.nums div{display:flex;flex-direction:column}.nums dd{order:-1;margin:0;font-size:28px;font-weight:800;line-height:1.1}.nums dt{font-size:14px;color:var(--soft);line-height:1.3}
+.perfil details{border-top:1px solid var(--line);padding-top:4px}
+.perfil summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.perfil summary::-webkit-details-marker{display:none}
+.perfil summary::before{content:"+";font-weight:800;font-size:20px;width:1em;color:var(--teal)}.perfil details[open]>summary::before{content:"−"}
+.lst{list-style:none;margin:0 0 12px;padding:0;font-size:15px}
+.lst li{padding:8px 0;border-top:1px solid var(--line)}.lst small{display:block;color:var(--soft);font-size:13.5px}
+.perfil details h4{margin:10px 0 6px}
 </style>
 </head>
 <body>
 <div class="mast"><div class="wrap band" style="padding-block:8px">
  <strong>Observatório da Política em Lavras</strong>
- <div class="tabbar"><button type="button" class="seta esq" aria-label="Ver abas à esquerda" hidden><span aria-hidden="true">‹</span></button><nav class="tabs" aria-label="Seções"><a href="#hoje" id="t-hoje">Principais do dia</a><a href="#apuracao" id="t-apuracao">Apuração própria</a><a href="#camara" id="t-camara">Câmara</a><a href="#prefeitura" id="t-prefeitura">Prefeitura</a><a href="#dinheiro" id="t-dinheiro">Para onde vai o dinheiro</a><a href="#demandas" id="t-demandas">O que a cidade cobra</a><a href="#agenda" id="t-agenda">Agenda</a></nav><button type="button" class="seta dir" aria-label="Ver abas à direita" hidden><span aria-hidden="true">›</span></button></div>
+ <div class="tabbar"><button type="button" class="seta esq" aria-label="Ver abas à esquerda" hidden><span aria-hidden="true">‹</span></button><nav class="tabs" aria-label="Seções"><a href="#hoje" id="t-hoje">Principais do dia</a><a href="#apuracao" id="t-apuracao">Apuração própria</a><a href="#camara" id="t-camara">Câmara</a><a href="#vereadores" id="t-vereadores">Vereadores</a><a href="#prefeitura" id="t-prefeitura">Prefeitura</a><a href="#dinheiro" id="t-dinheiro">Para onde vai o dinheiro</a><a href="#demandas" id="t-demandas">O que a cidade cobra</a><a href="#agenda" id="t-agenda">Agenda</a></nav><button type="button" class="seta dir" aria-label="Ver abas à direita" hidden><span aria-hidden="true">›</span></button></div>
 </div></div>
 <script>/* setas da barra de abas */(()=>{const B=document.querySelector(".tabbar"),T=B.querySelector(".tabs"),E=B.querySelector(".esq"),D=B.querySelector(".dir");
 const up=()=>{const m=T.scrollWidth-T.clientWidth;E.hidden=T.scrollLeft<=4;D.hidden=T.scrollLeft>=m-4};
@@ -355,7 +373,7 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
   <div class="fig"><h2>Projetos que acompanhamos</h2><div class="tally" id="c-tally"></div><p class="src" style="margin:12px 0 0" id="c-quem"></p></div>
  </div></header>
  <nav class="secnav" aria-label="Seções da Câmara"><div class="wrap band scroll" style="padding-block:6px">
-  <button type="button" data-go="c-pauta">Projetos em pauta</button><button type="button" data-go="c-votos">Como votaram</button><button type="button" data-go="c-vereadores">Os vereadores</button>
+  <button type="button" data-go="c-pauta">Projetos em pauta</button><button type="button" data-go="c-votos">Como votaram</button><button type="button" data-aba="vereadores">Os vereadores</button>
  </div></nav>
  <main>
   <section class="s band" id="c-pauta"><div class="wrap">
@@ -369,9 +387,33 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
    <div class="votos" id="c-votlist"></div>
   </div></section>
   <section class="s band" id="c-vereadores"><div class="wrap">
-   <h2 class="sec">Os vereadores</h2>
-   <p class="sub" id="c-versub"></p>
-   <div class="vers" id="c-verlist"></div>
+   <h2 class="sec">Os vereadores e as vereadoras</h2>
+   <p class="sub">Partido, função na Câmara, projetos de autoria própria e votos de cada um têm uma aba só para eles.</p>
+   <p style="margin:0"><a class="irpara" href="#vereadores">Ver os perfis</a></p>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ VEREADORES (aba própria pedida pelo André em 2026-12-22; dados em vereadores.js, gerado por vereadores/gerar.py) ============ -->
+<div id="vereadores" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick">Câmara Municipal de Lavras</p>
+   <h1>Quem são os vereadores e as vereadoras</h1>
+   <p class="lead" id="v-lead"></p>
+  </div>
+  <div class="fig"><h2>Cadeiras por partido</h2><div class="bars" id="v-bancadas"></div></div>
+ </div></header>
+ <main>
+  <section class="s band" id="v-perfis"><div class="wrap">
+   <h2 class="sec">Perfil de cada um</h2>
+   <p class="sub" id="v-sub"></p>
+   <div class="chips" id="v-filtros" role="group" aria-label="Filtrar vereadores"></div>
+   <div class="perfis" id="v-list"></div>
+  </div></section>
+  <section class="s band" id="v-notas"><div class="wrap">
+   <h2 class="sec">Como ler estes dados</h2>
+   <div class="cols" id="v-notaslist"></div>
   </div></section>
  </main>
 </div>
@@ -499,6 +541,7 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
 </ul></div></section>
 <footer class="band"><div class="wrap"><p id="foot">Observatório da Política em Lavras · atualizado diariamente.</p><p style="margin-top:8px">Veja também o <a href="https://andredpadua.github.io/observatorio-de-minas-gerais/">Observatório da Política Mineira</a>.</p><p id="contador" style="margin-top:8px"><img src="https://hits.sh/andredpadua.github.io/observatorio-da-politica-em-lavras.svg?view=today-total&amp;label=visitas%20hoje%20%2F%20total&amp;color=1d4f4f&amp;labelColor=1f1a17" alt="Contador de visitas" height="20" loading="eager" onerror="this.parentNode.remove()"></p><!-- goatcounter --><script data-goatcounter="https://politicamineira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /goatcounter --></div></footer>
 
+<script src="vereadores.js"></script>
 <script>
 /* =====================================================================
    DADOS. A tarefa diária mexe só nestes objetos.
@@ -507,7 +550,7 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
    LAVRAS: apuracao, quem, pauta, demandas, prefeitura, agenda (mesmo formato da aba Lavras em Foco do Observatório da Política Mineira).
    VOTACOES: votações nominais da Câmara em que houve divergência, mais recente primeiro. votos: {nome curto: "Sim"|"Não"|"Abstenção"|"Não votou"} (o presidente fica de fora: só vota em empate).
              prefeitura: o voto que ficava com a Prefeitura ("Sim" em veto = manter o veto da prefeita).
-   VEREADORES: legislatura 2025-2028, só os que estão no exercício do mandato. COMPRAS: licitações e compras da Prefeitura no PNCP no período COMPRAS_PERIODO.
+   PERFIS (aba Vereadores): fica em vereadores.js, gerado por vereadores/gerar.py; os nomes curtos estão em vereadores/curadoria.json. COMPRAS: licitações e compras da Prefeitura no PNCP no período COMPRAS_PERIODO.
    Datas sempre "AAAA-MM-DD".
    ===================================================================== */
 const EDICOES = [
@@ -599,26 +642,6 @@ const VOTACOES = [
   {"data": "2026-06-29", "tipo": "Projeto da Prefeitura", "titulo": "Venda ou troca do prédio da Prefeitura para uma nova sede", "oque": "Autoriza a Prefeitura a vender ou, se não conseguir, trocar o imóvel da sede atual para construir uma nova sede administrativa.", "resultado": "Aprovado", "placar": "11 a 4", "prefeitura": "Sim", "url": "https://sapl.lavras.mg.leg.br/materia/535", "votos": {"Alisson Mattioli": "Sim", "Tide": "Não", "Zeca do Salão": "Sim", "Mestre Grilo": "Sim", "Gil do Itirapuan": "Sim", "Jaqueline Fráguas": "Não", "João da Saúde": "Sim", "João Paulo Felizardo": "Sim", "Zé Cherem": "Não", "Vani Mezenga": "Sim", "Jussânia Silva": "Sim", "Caçapa": "Sim", "Mayron Cardoso": "Sim", "Rose Oliveira": "Não", "Vânia Sales": "Sim"}}
  ];
 
-const VEREADORES = [
-  {"nome": "Alisson Mattioli", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/28/alisson_mattioli.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/28", "obs": ""},
-  {"nome": "Bira Rocha", "partido": "DC", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/18/foto_bira.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/18", "obs": "Presidente da Câmara em 2026"},
-  {"nome": "Caçapa", "partido": "DC", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/38/cacapa_foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/38", "obs": ""},
-  {"nome": "Delegada Ana Paula", "partido": "MDB", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/20/ana_paula.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/20", "obs": ""},
-  {"nome": "Gil do Itirapuan", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/29/gil_foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/29", "obs": "Presidente da Câmara a partir de 2/1/2027"},
-  {"nome": "Jaqueline Fráguas", "partido": "Republicanos", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/8/foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/8", "obs": ""},
-  {"nome": "João Paulo Felizardo", "partido": "Republicanos", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/1/joao_paulo.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/1", "obs": ""},
-  {"nome": "João da Saúde", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/35/foto_joao_da_saude.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/35", "obs": ""},
-  {"nome": "Jussânia Silva", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/41/jussania_foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/41", "obs": ""},
-  {"nome": "Mayron Cardoso", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/37/foto_mayron.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/37", "obs": ""},
-  {"nome": "Rose Oliveira", "partido": "PT", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/21/foto_rose.jpeg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/21", "obs": ""},
-  {"nome": "Sebastião da Copasa", "partido": "PSD", "foto": "", "url": "https://sapl.lavras.mg.leg.br/parlamentar/42", "obs": "Suplente em exercício"},
-  {"nome": "Tide", "partido": "PT", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/36/foto_aristides.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/36", "obs": ""},
-  {"nome": "Vani Mezenga", "partido": "PL", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/39/foto_vanil.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/39", "obs": ""},
-  {"nome": "Vânia Sales", "partido": "DC", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/40/vania_foto.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/40", "obs": ""},
-  {"nome": "Zeca do Salão", "partido": "PSD", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/25/zeca_do_salao.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/25", "obs": "Suplente em exercício"},
-  {"nome": "Zé Cherem", "partido": "PSB", "foto": "https://sapl.lavras.mg.leg.br/media/sapl/public/parlamentar/34/foto_ze_cherem.jpg", "url": "https://sapl.lavras.mg.leg.br/parlamentar/34", "obs": ""}
- ];
-
 const COMPRAS_PERIODO = {de: "2026-11-02", ate: "2026-12-22"};
 const COMPRAS = [
   {"oque":"Dietas enterais, fórmulas infantis e suplementos","area":"Saúde","mod":"Pregão eletrônico","valor":7305384,"data":"2026-12-17","url":"https://pncp.gov.br/app/editais/18244376000107/2026/242","obs":"Propostas até 11/01/2027."},
@@ -691,7 +714,7 @@ const VIDEOS = [
  const hoje = new Date(); hoje.setHours(0,0,0,0);
  const fim = s => { const p = String(s).split("-").map(Number); return p.length===3 ? new Date(p[0],p[1]-1,p[2]) : p.length===2 ? new Date(p[0],p[1],0) : new Date(p[0],11,31); };
  const foto = i => url(i.img) ? `<figure class="foto"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="const a=this.closest('article');a&&a.classList.remove('com-foto');this.parentNode.remove()"><figcaption>Foto: ${esc(i.credito || "reprodução de " + i.fonte)}</figcaption></figure>` : "";
- const ABAS = ["hoje","apuracao","camara","prefeitura","dinheiro","demandas","agenda"];
+ const ABAS = ["hoje","apuracao","camara","vereadores","prefeitura","dinheiro","demandas","agenda"];
  const INICIO = "hoje"; /* aba que abre quando o link não tem # */
  let ed = 0, tag = "Todas", eixo = "Todos";
 
@@ -753,7 +776,7 @@ const VIDEOS = [
  const VCL = {"Sim":"v-sim", "Não":"v-nao"};
  function camara(){
   const L = LAVRAS, P = L.pauta;
-  $("c-lead").textContent = `${VEREADORES.length} vereadores em exercício. Acompanhamos os projetos que mexem com a cidade e mostramos, voto a voto, quem ficou com a Prefeitura e quem votou contra nas decisões divididas.`;
+  $("c-lead").textContent = `Acompanhamos os projetos que mexem com a cidade e mostramos, voto a voto, quem ficou com a Prefeitura e quem votou contra nas decisões divididas.`;
   $("c-tally").innerHTML = Object.keys(LST).map(k => [k, P.filter(x => x.st === k).length]).filter(x => x[1]).map(([k, v]) => `<span>${v} · ${esc(LST[k].toLowerCase())}</span>`).join("");
   $("c-quem").textContent = L.quem;
   $("c-pautatab").innerHTML = `<thead><tr><th>Projeto</th><th>Autor</th><th>O que muda</th><th>Situação</th><th>Fonte</th></tr></thead><tbody>` + P.map(x => `<tr><td><b>${esc(x.projeto)}</b></td><td>${esc(x.autor)}</td><td>${esc(x.oque)}</td><td><span class="st ${x.st}">${esc(LST[x.st])}</span> ${esc(x.situacao)}</td><td>${a(x.url, x.fonte)}<br><span class="src">atualizado em ${esc(curta(x.atualizado))}</span></td></tr>`).join("") + `</tbody>`;
@@ -769,13 +792,69 @@ const VIDEOS = [
     ${["Sim","Não","Abstenção","Não votou"].filter(x => g[x]).map(x => `<p class="lado"><span class="${VCL[x]||""}">${esc(x)}</span>${lado(x) ? ` <small>(${lado(x)})</small>` : ""}: ${esc(g[x].join(", "))}</p>`).join("")}
    </article>`;
   }).join("");
-  const conta = n => { let c = 0, t = 0; for (const v of VOTACOES) { const x = v.votos[n]; if (x === "Sim" || x === "Não") { t++; if (x === v.prefeitura) c++; } } return [c, t]; };
-  $("c-versub").textContent = `Partido de cada um e quantas vezes ficou com a Prefeitura nas ${VOTACOES.length} votações divididas acima. Votar com a Prefeitura não é bom nem ruim por si: é um retrato de alinhamento. Coronel Claret e Mestre Grilo, eleitos em 2024, estão licenciados do mandato. Fonte: Câmara de Lavras (SAPL).`;
-  $("c-verlist").innerHTML = VEREADORES.map(x => { const [c, t] = conta(x.nome); return `<div class="ver">
-   ${url(x.foto) ? `<img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-   <div><h3>${a(x.url, x.nome)}</h3><p class="src">${esc(x.partido)}${x.obs ? " · " + esc(x.obs) : ""}</p>
-   <p class="al">${t ? `Com a Prefeitura em <b>${c} de ${t}</b> votações` : "Não votou nas votações divididas"}</p>${t ? `<i class="albar"><i style="width:${(c/t*100).toFixed(0)}%"></i></i>` : ""}</div>
-  </div>`; }).join("");
+ }
+
+ /* ---------- vereadores ---------- */
+ let filtroVer = "Todos";
+ const conta = n => { let c = 0, t = 0; for (const v of VOTACOES) { const x = v.votos[n]; if (x === "Sim" || x === "Não") { t++; if (x === v.prefeitura) c++; } } return [c, t]; };
+ const pl = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
+ const SIT = {lei: "apr", and: "tram", fora: "ini"};
+ const dobra = (t, corpo) => corpo ? `<details><summary>${esc(t)}</summary>${corpo}</details>` : "";
+ const linhaVoto = v => `<li>${a("https://sapl.lavras.mg.leg.br/materia/" + v.id, v.t)}<small>${esc(v.r)} · ${esc(curta(v.d))} · ${esc(v.res)}, ${esc(v.pl)}</small></li>`;
+ const grupos = L => L.filter(g => g[1].length).map(([t, x, c]) => `<h4${c ? ` class="${c}"` : ""}>${esc(t)} (${x.length})</h4><ul class="lst">${x.map(linhaVoto).join("")}</ul>`).join("");
+ function perfil(p){
+  const voto = (x, veto) => PERFIS.votacoes.filter(v => v.veto === veto && v.v[p.id] === x);
+  const S = voto("S", false), N = voto("N", false), A = voto("A", false), X = voto("X", false);
+  const VS = voto("S", true), VN = voto("N", true), VA = voto("A", true), VX = voto("X", true);
+  const meus = p.autor.map(i => ({...PERFIS.projetos[i], id: i})), leis = meus.filter(x => x.s === "lei").length;
+  const [c, t] = conta(p.nome), o = p.outras;
+  const func = [p.mesa && `<b>${esc(p.mesa)}</b> da Câmara${p.ativo ? "" : ", segundo a lista oficial"}`, p.mesaNova && `A partir de ${esc(curta(PERFIS.mesaNova))}: <b>${esc(p.mesaNova)}</b> da Câmara`, ...p.comissoes.map(([k, n]) => `${esc(k)}: ${esc(n)}`)].filter(Boolean);
+  const outras = [o.eme && pl(o.eme, "emenda", "emendas"), o.ind && pl(o.ind, "indicação", "indicações"), o.moc && pl(o.moc, "moção", "moções")].filter(Boolean);
+  const vazio = !meus.length && !S.length && !N.length;
+  return `<article class="perfil" id="ver-${p.id}">
+   <div class="topo">
+    ${p.foto ? `<img src="${esc(p.foto)}" alt="Foto de ${esc(p.nome)}" width="112" height="140" loading="lazy">` : `<span class="semfoto"></span>`}
+    <div><h3>${a(p.url, p.nome)}</h3>${p.completo !== p.nome ? `<p class="src">${esc(p.completo)}</p>` : ""}
+     <p class="partido">${esc(p.partido)}${p.partidoNome.toLowerCase() !== p.partido.toLowerCase() ? ` <span class="src">${esc(p.partidoNome)}</span>` : ""}</p>
+     <div class="selos">${p.mesa && p.ativo ? `<span class="st mesa">${esc(p.mesa)}</span>` : ""}${p.suplente ? `<span class="st ini">Suplente em exercício desde ${esc(curta(p.desde))}</span>` : ""}${p.estado ? `<span class="st pend">${esc(p.estado)}</span>` : ""}</div>
+    </div>
+   </div>
+   ${p.bio ? `<p>${esc(p.bio)}</p>` : ""}
+   <div class="func"><h4>Função na Câmara</h4>${func.length ? `<ul>${func.map(x => `<li>${x}</li>`).join("")}</ul>` : `<p class="src">Sem cargo na Mesa Diretora nem em comissão.</p>`}</div>
+   ${vazio ? `<p class="src">Sem projetos nem votos registrados neste mandato.</p>` : `<dl class="nums">
+    <div><dt>${S.length === 1 ? "voto" : "votos"} a favor de projetos</dt><dd class="v-sim">${S.length}</dd></div>
+    <div><dt>${N.length === 1 ? "voto" : "votos"} contra projetos</dt><dd class="v-nao">${N.length}</dd></div>
+    <div><dt>${meus.length === 1 ? "projeto próprio" : "projetos próprios"}${meus.length ? `, ${leis === 1 ? "1 virou lei" : leis + " viraram lei"}` : ""}</dt><dd>${meus.length}</dd></div>
+   </dl>`}
+   ${t ? `<div><p class="src" style="margin:0">Com a Prefeitura em <b>${c} de ${t}</b> votações divididas</p><i class="albar"><i style="width:${(c/t*100).toFixed(0)}%"></i></i></div>` : ""}
+   <div>
+   ${dobra(`Projetos de lei de autoria própria (${meus.length})`, meus.length && `<ul class="lst">${meus.map(x => `<li>${a("https://sapl.lavras.mg.leg.br/materia/" + x.id, x.t)}<small>${esc(x.r)} · ${esc(curta(x.d))}${x.n > 1 ? ` · com mais ${pl(x.n - 1, "vereador", "vereadores")}` : ""}</small><span class="st ${SIT[x.s]}">${x.lei ? a(x.lei, x.st) : esc(x.st)}</span></li>`).join("")}</ul>${outras.length ? `<p class="src">Também apresentou, só ou em conjunto: ${esc(outras.join(", "))}.</p>` : ""}`)}
+   ${dobra(`Como votou nos projetos de lei (${S.length + N.length + A.length})`, grupos([["Votou contra", N, "v-nao"], ["Absteve-se", A], ["Votou a favor", S, "v-sim"], ["Não votou", X]]))}
+   ${dobra(`Como votou nos vetos da prefeita (${VS.length + VN.length + VA.length})`, grupos([["Votou para derrubar o veto", VN], ["Votou para manter o veto", VS], ["Absteve-se", VA], ["Não votou", VX]]))}
+   </div>
+  </article>`;
+ }
+ function vereadores(){
+  if (typeof PERFIS === "undefined") { $("v-lead").textContent = "Os perfis não carregaram. Atualize a página para tentar de novo."; $("v-notas").hidden = true; return; }
+  const T = PERFIS.perfis, E = T.filter(p => p.ativo), q = {};
+  for (const p of E) q[p.partido] = (q[p.partido] || 0) + 1;
+  const B = Object.entries(q).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+  const nomes = L => L.length > 1 ? L.slice(0, -1).join(", ") + " e " + L.at(-1) : L[0] || "";
+  const fora = T.filter(p => !p.ativo), M = E.filter(p => p.sexo === "F").length, proj = PERFIS.votacoes.filter(v => !v.veto).length;
+  $("v-lead").textContent = `São ${E.length} no exercício do mandato, ${M} mulheres e ${E.length - M} homens. Veja o partido, a função na Câmara, os projetos de lei que cada um propôs e como votou.`;
+  $("v-bancadas").innerHTML = B.map(([k, n], i) => `<div class="bar wide"><span>${esc(k)}</span><i class="${i ? "" : "hi"}" style="width:${(n / B[0][1] * 100).toFixed(0)}%"></i><span>${n}</span></div>`).join("");
+  $("v-sub").textContent = `Toque nos títulos com + para abrir a lista de projetos e de votos.${fora.length ? ` ${nomes(fora.map(p => p.nome))}, eleitos em 2024, estão fora do exercício e aparecem no fim.` : ""} Mandato de 2025 a 2028. Dados de ${longa(PERFIS.atualizado)}.`;
+  const FL = ["Todos", "Mesa Diretora", ...B.map(x => x[0])]; if (!FL.includes(filtroVer)) filtroVer = "Todos";
+  $("v-filtros").innerHTML = FL.map(f => `<button type="button" class="chip" data-f="${esc(f)}" aria-pressed="${f === filtroVer}">${esc(f)}</button>`).join("");
+  $("v-list").innerHTML = [...E, ...fora].filter(p => filtroVer === "Todos" || (filtroVer === "Mesa Diretora" ? p.mesa : p.partido === filtroVer)).map(perfil).join("");
+  $("v-notaslist").innerHTML = [
+   ["Quais votos entram", `As ${proj} votações de projetos de lei e as ${PERFIS.votacoes.length - proj} de vetos em que o sistema da Câmara publica o voto de cada um, desde 2025. Quando houve dois turnos, vale o último com voto individual.`],
+   ["O que fica de fora", `Outros ${PERFIS.semNome} projetos e vetos foram votados sem registro de voto individual, só com o placar. Por isso eles não aparecem nos perfis. Votações de emendas, moções e títulos também não entram.`],
+   ["Quem não votou", `O presidente da Câmara normalmente não vota. Quem estava ausente ou ainda não tinha assumido fica sem registro naquela votação, e isso não conta como voto contra.`],
+   ["Autoria própria", `Entram projetos de lei, de lei complementar e de emenda à Lei Orgânica assinados pelo vereador, sozinho ou com outros. Projeto refeito depois de arquivado conta de novo.`],
+   ["Votações divididas", `“Com a Prefeitura” compara o voto de cada um com a posição da prefeita nas votações da <a href="#camara">aba Câmara</a> em que houve divergência. Não é nota: é um retrato de alinhamento.`],
+   ["Fontes", `${a("https://sapl.lavras.mg.leg.br/", "Sistema da Câmara (SAPL)")}, de onde vêm partidos, cargos, votos, projetos e biografias. Fotos: Câmara Municipal de Lavras.${PERFIS.mesaNovaFonte ? ` Mesa Diretora de ${PERFIS.mesaNova.slice(0, 4)}: ${a(PERFIS.mesaNovaFonte, "notícia da Câmara")}.` : ""}`]
+  ].map(([t, x]) => `<div><h3>${t}</h3><p>${x}</p></div>`).join("");
  }
 
  /* ---------- prefeitura, demandas, agenda ---------- */
@@ -877,12 +956,14 @@ const VIDEOS = [
  }
  addEventListener("hashchange", () => { rota(); scrollTo({top:0}); });
  $("h-tags").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { tag = b.dataset.t; principais(); } });
+ $("v-filtros").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { filtroVer = b.dataset.f; vereadores(); $("v-filtros").querySelector("[aria-pressed=true]").focus(); } });
+ document.addEventListener("click", ev => { const b = ev.target.closest("[data-aba]"); if (b) location.hash = "#" + b.dataset.aba; });
  $("a-eixos").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { eixo = b.dataset.t; apuracao(); } });
  document.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) $(b.dataset.go)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
  $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; tag = "Todas"; principais(); arquivo(); location.hash = "#hoje"; scrollTo({top:0}); } });
  $("q").addEventListener("input", busca);
  addEventListener("load", () => { if (location.hash) scrollTo({top:0}); });
- rota(); principais(); apuracao(); camara(); cidade(); secretarias(); dinheiro(); videos(); arquivo(); busca();
+ rota(); principais(); apuracao(); camara(); vereadores(); cidade(); secretarias(); dinheiro(); videos(); arquivo(); busca();
 }
 </script>
 <!-- voltar-topo: seta fixa no meio da borda direita que volta ao topo da página (pedido do André, 2026-12-21); não remover -->
