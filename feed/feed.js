@@ -20,7 +20,7 @@
   obras: "M4 20.5 9.5 8h5L20 20.5M8 12h8M6.2 16h11.6M12 3v2",
   busca: "M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.5 15.5 21 21"
  };
- const ic = k => `<svg class="rs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${D[k]}"/></svg>`;
+ const ic = k => `<svg class="rs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${D[k] || D.busca}"/></svg>`;
 
  /* ---------- cabeçalho ---------- */
  const ATALHOS = [["hoje", "Início"], ["camara", "Câmara"], ["prefeitura", "Prefeitura"], ["agenda", "Agenda"], ["comentarios", "Comentar"]];
