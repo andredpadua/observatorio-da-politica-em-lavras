@@ -252,6 +252,10 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 
 <style>
 /* Lavras */
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.secr{scroll-margin-top:130px}.secr .secc a{font-weight:700;color:var(--teal)}
+.secn{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:10px;font-size:15px}.secn .when{font-size:13px;font-weight:600;color:var(--soft)}
+#p-secnav .chip{min-height:38px;font-size:14px}
 #hoje .hero{background:#7a1f2b}#apuracao .hero{background:#1d4f4f}#camara .hero{background:#4b2c6b}#prefeitura .hero{background:#173b5c}#dinheiro .hero{background:#3c4a1e}#demandas .hero{background:#74440c}#agenda .hero{background:#2b3a47}
 .div article .tag{color:var(--teal)}
 .fig .pautas li{border-top:1px solid rgba(255,255,255,.18);padding-top:6px}
@@ -382,8 +386,17 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
   </div>
   <div class="fig"><h2>Quem manda</h2><p id="p-quem" style="margin:0"></p></div>
  </div></header>
+ <nav class="secnav" aria-label="Seções da Prefeitura"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="p-secs">As secretarias</button><button type="button" data-go="p-atos">Atos e anúncios</button>
+ </div></nav>
  <main>
-  <section class="s band"><div class="wrap">
+  <section class="s band" id="p-secs"><div class="wrap">
+   <h2 class="sec">As secretarias</h2>
+   <p class="sub" id="p-secsub"></p>
+   <div class="chips" id="p-secnav" role="group" aria-label="Ir para a secretaria"></div>
+   <div class="secs" id="p-seclist"></div>
+  </div></section>
+  <section class="s band" id="p-atos"><div class="wrap">
    <h2 class="sec">Atos e anúncios</h2>
    <p class="sub">Do mais recente para o mais antigo. Cada um com a fonte.</p>
    <div class="items" id="p-list"></div>
@@ -626,6 +639,25 @@ const COMPRAS = [
   {"oque": "Mesa de pingue-pongue e de totó para o Ceacad", "area": "Educação", "mod": "Dispensa", "valor": 3551.9, "data": "2026-11-12", "url": "https://pncp.gov.br/app/editais/18244376000107/2026/216", "obs": ""}
  ];
 
+/* SECRETARIAS: as 12 secretarias da Prefeitura (Lei Complementar 440/2022, alterada pela LC 488/2025), pedidas pelo André em 22/12/2026.
+   k: chave fixa; titular: nome do(a) secretário(a) só quando confirmado em ato oficial ou fonte confiável ("" se não confirmado);
+   areas: áreas de COMPRAS ligadas a ela; notas: fatos recentes da secretaria, mais recente primeiro, até 4 [{titulo, texto, quando, fonte, url}]. */
+const SECRETARIAS_FONTE = {doc: "Lei Complementar 440/2022, com as mudanças da LC 488/2025", url: "https://sapl.lavras.mg.leg.br/media/sapl/public/normajuridica/2025/8779/lc_488.pdf"};
+const SECRETARIAS = [
+ {"k": "administracao", "nome": "Administração e Recursos Humanos", "oque": "Cuida dos servidores (concursos, contratações, folha) e das compras, licitações e patrimônio da Prefeitura.", "titular": "", "areas": [], "notas": []},
+ {"k": "agronegocio", "nome": "Agronegócio", "oque": "Política agropecuária: agricultura familiar, estradas e infraestrutura rural e apoio ao produtor.", "titular": "", "areas": ["Agricultura"], "notas": []},
+ {"k": "desenvolvimento", "nome": "Desenvolvimento Econômico, Urbanismo e Inovação", "oque": "Atrair investimentos, apoiar pequenas empresas, MEIs e comércio, e planejar e regular o crescimento da cidade.", "titular": "", "areas": [], "notas": [{"titulo": "Programa Lavras de Oportunidades", "texto": "Anunciado em audiência sobre a crise do comércio do centro, com um centro de compras para ambulantes previsto para 2027. Nova audiência marcada para 26/1.", "quando": "2026-12-15", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-comercio-relata-queda-de-vendas.html"}]},
+ {"k": "social", "nome": "Desenvolvimento Social e Cidadania", "oque": "Assistência social (Cras, Creas, CadÚnico), direitos humanos e proteção social.", "titular": "", "areas": [], "notas": [{"titulo": "Fundo de Habitação de Interesse Social", "texto": "Projeto da Prefeitura (PL 34/2026) que cria um fundo para financiar moradia popular aguardava parecer das comissões da Câmara na última reunião de 2026.", "quando": "2026-12-14", "fonte": "Câmara de Lavras (SAPL)", "url": "https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3382/pauta/informativo_42a_reuniao_ordinaria_14_12_2026.pdf"}]},
+ {"k": "educacao", "nome": "Educação", "oque": "Rede municipal de ensino: creches, educação infantil e ensino fundamental, merenda e transporte escolar.", "titular": "", "areas": ["Educação"], "notas": []},
+ {"k": "esporte", "nome": "Esporte, Lazer e Turismo", "oque": "Esporte e atividade física como inclusão social, lazer e promoção turística da cidade.", "titular": "", "areas": [], "notas": []},
+ {"k": "fazenda", "nome": "Fazenda e Planejamento", "oque": "Orçamento, impostos municipais (IPTU, ISS), contabilidade e as contas da Prefeitura.", "titular": "", "areas": [], "notas": [{"titulo": "Empréstimo de R$ 55 milhões (Finisa)", "texto": "A Prefeitura pediu autorização para tomar até R$ 55 milhões da Caixa para drenagem e pavimentação. A Comissão de Justiça da Câmara mandou 36 perguntas e espera a resposta desde 17/12.", "quando": "2026-12-17", "fonte": "Câmara de Lavras (SAPL)", "url": "https://sapl.lavras.mg.leg.br/materia/981"}, {"titulo": "Nova base de cálculo do IPTU ficou para 2027", "texto": "A nova Planta Genérica de Valores (PL 33/2026) saiu da pauta após emenda da CCJ e aguarda a Comissão de Finanças.", "quando": "2026-12-19", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html"}]},
+ {"k": "governo", "nome": "Governo e Relações Institucionais", "oque": "Assessora a prefeita, coordena as ações de governo e cuida de concessões e parcerias público-privadas (PPPs).", "titular": "", "areas": [], "notas": [{"titulo": "Saneamento: saída da Copasa", "texto": "O Consórcio Lavras Saneamento, único concorrente, foi aprovado para assumir água e esgoto. A Prefeitura contesta a indenização de R$ 150 milhões pedida pela Copasa.", "quando": "2026-12-16", "fonte": "O Corvo-Veloz", "url": "https://www.ocorvoveloz.com.br/2026/12/lavras-prefeitura-contesta-indenizacao.html"}]},
+ {"k": "meioambiente", "nome": "Meio Ambiente", "oque": "Políticas ambientais, licenciamento ambiental municipal e gestão dos recursos hídricos.", "titular": "", "areas": [], "notas": []},
+ {"k": "obras", "nome": "Obras e Serviços", "oque": "Obras públicas, ruas e infraestrutura, iluminação pública, coleta de lixo, limpeza urbana e o aeroporto.", "titular": "", "areas": ["Obras"], "notas": [{"titulo": "Cratera na Rua Benedito Valadares", "texto": "O asfalto cedeu perto da Rua Saturnino de Pádua; a suspeita é de vazamento de esgoto. A reportagem não traz resposta da Prefeitura ou da Copasa.", "quando": "2026-12-15", "fonte": "Jornal de Lavras", "url": "https://www.jornaldelavras.com.br/index.php?p=10&tc=4&c=39926&catn=1"}]},
+ {"k": "saude", "nome": "Saúde", "oque": "Postos de saúde, UPA, remédios, vigilância sanitária e epidemiológica (como o combate à dengue) e transporte de pacientes.", "titular": "", "areas": ["Saúde"], "notas": []},
+ {"k": "seguranca", "nome": "Segurança Pública, Trânsito e Mobilidade Urbana", "oque": "Guarda e vigilância patrimonial, trânsito e transporte coletivo. Criada em junho de 2025.", "titular": "", "areas": ["Trânsito e transporte"], "notas": [{"titulo": "Passagem integrada no ônibus foi vetada", "texto": "A Câmara não teve os 9 votos para derrubar o veto da prefeita ao projeto que permitiria trocar de linha pagando uma só passagem. A tarifa segue em R$ 5,00.", "quando": "2026-11-24", "fonte": "Câmara de Lavras", "url": "https://www.lavras.mg.leg.br/institucional/noticias/mesmo-com-maioria-dos-vereadores-contra-veto-da-prefeita-prevalece-e-derruba-projeto-de-integracao-no-transporte-coletivo"}]}
+];
+
 /* VIDEOS: vídeos do canal @andredpadua ligados a Lavras (id do YouTube conferido no canal, título exato e por que se liga). */
 const VIDEOS = [
   {"id": "NGfdTNyapaI", "titulo": "A desindustrialização de Minas Gerais", "porque": "O comércio de Lavras sente a perda de empregos e de renda que o vídeo explica no estado."},
@@ -752,6 +784,25 @@ const VIDEOS = [
   $("g-list").innerHTML = agenda(L.agenda);
  }
 
+ /* ---------- secretarias ---------- */
+ function secretarias(){
+  const F = SECRETARIAS_FONTE;
+  $("p-secsub").innerHTML = `As ${SECRETARIAS.length} secretarias da Prefeitura, o que cada uma faz e o que está acontecendo nela. Estrutura definida pela ${a(F.url, F.doc)}. Também respondem direto à prefeita a Procuradoria-Geral, as coordenadorias de Transparência e Combate à Corrupção, de Comunicação e de Cultura e Patrimônio Histórico, e a Defesa Civil.`;
+  $("p-secnav").innerHTML = SECRETARIAS.map(x => `<button type="button" class="chip" data-go="sec-${esc(x.k)}">${esc(x.nome)}</button>`).join("");
+  $("p-seclist").innerHTML = SECRETARIAS.map(x => {
+   const C = COMPRAS.filter(c => (x.areas || []).includes(c.area)), v = C.reduce((t, c) => t + c.valor, 0);
+   const N = [...(x.notas || [])].sort((p, q) => dia(q.quando) - dia(p.quando));
+   return `<article class="secr" id="sec-${esc(x.k)}">
+    <span class="tag">Secretaria Municipal</span>
+    <h3>${esc(x.nome)}</h3>
+    <p>${esc(x.oque)}</p>
+    ${x.titular ? `<p class="src">Titular: <b>${esc(x.titular)}</b></p>` : ""}
+    ${C.length ? `<p class="secc"><a href="#dinheiro">${C.length} compra${C.length===1?"":"s"} da área (${esc(x.areas.join(", ").toLowerCase())}) desde ${esc(curta(COMPRAS_PERIODO.de))}, até ${reais(v)} →</a></p>` : ""}
+    ${N.length ? `<ul class="secn">${N.map(n => `<li><span class="when">${esc(curta(n.quando))}</span> <b>${a(n.url, n.titulo)}</b><br>${esc(n.texto)} ${src(n.fonte, n.url)}</li>`).join("")}</ul>` : `<p class="src secv">Nenhum fato recente acompanhado por aqui. Sabe de algo? Mande para o @andredpadua.</p>`}
+   </article>`;
+  }).join("");
+ }
+
  /* ---------- dinheiro ---------- */
  function dinheiro(){
   const C = [...COMPRAS].sort((x, y) => y.valor - x.valor), tot = C.reduce((s, c) => s + c.valor, 0);
@@ -818,7 +869,7 @@ const VIDEOS = [
  $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; tag = "Todas"; principais(); arquivo(); location.hash = "#hoje"; scrollTo({top:0}); } });
  $("q").addEventListener("input", busca);
  addEventListener("load", () => { if (location.hash) scrollTo({top:0}); });
- rota(); principais(); apuracao(); camara(); cidade(); dinheiro(); videos(); arquivo(); busca();
+ rota(); principais(); apuracao(); camara(); cidade(); secretarias(); dinheiro(); videos(); arquivo(); busca();
 }
 </script>
 </body>
