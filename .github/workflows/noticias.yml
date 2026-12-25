@@ -3,7 +3,7 @@ name: Páginas das notícias
 on:
   push:
     branches: [main]
-    paths: [index.html, vereadores.js, og-image.jpg, noticias/gerar.py, noticias/paginas.json, .github/workflows/noticias.yml]
+    paths: [index.html, vereadores.js, og-image.jpg, noticias/gerar.py, noticias/site.json, noticias/paginas.json, .github/workflows/noticias.yml]
   workflow_dispatch:
 permissions:
   contents: write

@@ -2,24 +2,28 @@
 """Cria uma página própria para cada notícia do site: noticias/<endereço>/index.html e a imagem de prévia (previa.jpg).
 
 Uso: python3 noticias/gerar.py     (de qualquer pasta; precisa do node, para ler os dados, e do Pillow, para a imagem)
+O mesmo arquivo serve a todos os observatórios; o que muda de um para outro está em site.json.
 Quem roda é o GitHub Actions (.github/workflows/noticias.yml), a cada mudança no index.html. Não editar as páginas à mão.
 
-Lê EDICOES e LAVRAS (index.html) e PERFIS (vereadores.js) e grava também:
+Lê do index.html as edições (EDICOES) e, nas cidades, as apurações, projetos e agenda (LAVRAS, FORMIGA ou CIDADE), e PERFIS do vereadores.js, e grava também:
   paginas.json     a memória do programa: guarda cada notícia, para a página continuar no ar quando ela sair do index.html
   enderecos.json   título -> endereço, usado pelo botão Compartilhar (compartilhar/compartilhar.js)
   sitemap.xml      lista das páginas para os buscadores
 
 Só junta fatos com ligação segura: mesmo endereço de fonte, mesmo projeto ou mesma compra (número no sistema da Câmara ou no PNCP).
-Para tirar uma página do ar, ponha "retirada": true na notícia, em paginas.json.
+Notícia apagada de uma edição que continua no site sai do ar, se "retirar" for true em site.json (em Minas não: a edição troca notícias ao longo do dia).
+Para tirar uma página do ar à mão, ponha "retirada": true na notícia, em paginas.json.
+Se a fonte de uma notícia for só um exemplo (um projeto entre vários), "sem_ligacao": true, no mesmo lugar, deixa a página sem votos nem linha do tempo.
 """
-import html, json, pathlib, re, subprocess, unicodedata
+import datetime, html, json, pathlib, re, subprocess, unicodedata
 from urllib.parse import quote
 from PIL import Image, ImageDraw, ImageFont
 
 AQUI = pathlib.Path(__file__).resolve().parent
 RAIZ = AQUI.parent
-SITE = "https://andredpadua.github.io/observatorio-da-politica-em-lavras/"
-NOME = "Observatório da Política em Lavras"
+C = json.loads((AQUI / "site.json").read_text(encoding="utf-8"))
+SITE, NOME = C["url"], C["nome"]
+DIAS_PREVIA = 120                # depois disso a página usa a imagem do site: a pasta não cresce sem fim
 VISUAL = 1                       # aumentar para refazer todas as imagens de prévia
 MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 esc = lambda s: html.escape(str(s or ""), quote=True)
@@ -28,16 +32,23 @@ limpo = lambda s: re.sub(r"\s+", " ", str(s or "")).strip()
 # ---------- dados do site ----------
 LER = r"""
 const fs = require("fs"), vm = require("vm"), h = fs.readFileSync("index.html", "utf8");
-const i = h.indexOf("const EDICOES ="), f = h.indexOf("const VOTACOES =");
-if (i < 0 || f < i) throw new Error("não achei EDICOES e LAVRAS no index.html");
-const c = h.slice(i, f) + "\n" + fs.readFileSync("vereadores.js", "utf8") + "\n;JSON.stringify({EDICOES, LAVRAS, PERFIS})";
+const bloco = (nome, fim) => { const i = h.indexOf(`\nconst ${nome} = `), f = h.indexOf(`\n${fim};`, i); if (i < 0 || f < 0) throw new Error("não achei " + nome + " no index.html"); return h.slice(i, f + 3); };
+const local = process.argv[1], p = local && fs.existsSync("vereadores.js") ? fs.readFileSync("vereadores.js", "utf8") : "const PERFIS = {};";
+const c = bloco("EDICOES", "]") + (local ? bloco(local, "}") : "\nconst local = {};") + "\n" + p + `\n;JSON.stringify({EDICOES, LOCAL: ${local || "local"}, PERFIS})`;
 process.stdout.write(vm.runInNewContext(c, {}, {timeout: 10000}));
 """
 def ler_dados():
-    r = subprocess.run(["node", "-e", LER], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run(["node", "-e", LER, C["dados"]], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         raise SystemExit("Os dados do index.html não puderam ser lidos:\n" + r.stderr)
-    return json.loads(r.stdout)
+    D = json.loads(r.stdout)
+    L, P = D["LOCAL"], D["PERFIS"]
+    D["LOCAL"] = {"apuracao": (L.get("apuracao") or {}).get("itens") or [], "pauta": L.get("pauta") or [], "agenda": L.get("agenda") or [], "prefeitura": (L.get("prefeitura") or {}).get("lista") or []}
+    D["PERFIS"] = {"perfis": P.get("perfis") or [], "projetos": P.get("projetos") or {}, "votacoes": P.get("votacoes") or []}
+    # cidades: {itens}. Minas: um bloco por aba, sem as cidades, que têm as páginas delas; "destaques" só aponta para as outras abas
+    for E in D["EDICOES"]:
+        E["itens"] = E.get("itens") or [i for k, v in E.items() if isinstance(v, dict) and k not in ("destaques", "lavras", "formiga") for i in v.get("itens") or []]
+    return D
 
 def resumo_js(s):
     """Mesmo cálculo da função resumo() do compartilhar.js."""
@@ -68,11 +79,13 @@ def chaves(*urls):
     """O que identifica o assunto de um endereço: projeto, lei, compra ou a própria página. Pauta de reunião trata de vários assuntos e não vale."""
     K = set()
     for u in filter(url_ok, urls):
-        if m := re.search(r"sapl\.lavras\.mg\.leg\.br/(materia|norma)/(\d+)", u):
+        if m := re.search(r"//sapl\.[^/]+/(materia|norma)/(\d+)", u):
             K.add(f"{m[1]}/{m[2]}")
+        elif m := re.search(r"//sapl\.[^/]+/media/sapl/public/materialegislativa/\d+/(\d+)/", u):
+            K.add(f"materia/{m[1]}")
         elif m := re.search(r"pncp\.gov\.br/app/editais/(\d+)/(\d+)/(\d+)", u) or re.search(r"pncp\.gov\.br/pncp-api/v1/orgaos/(\d+)/compras/(\d+)/(\d+)/", u):
             K.add("pncp/" + "/".join(m.groups()))
-        elif "/sessaoplenaria/" not in u and re.match(r"https?://[^/]+/.+", u):
+        elif "/sessaoplenaria/" not in u and re.match(r"https?://[^/]+/.{25,}", u) and not re.search(r"[?&]q=", u):
             K.add(u)
     return K
 
@@ -85,7 +98,7 @@ def familias(perfis):
             F[k] = f"materia/{i}"
     for v in perfis["votacoes"]:
         if v["veto"]:
-            alvo = v["r"].replace("Veto ao ", "")
+            alvo = re.sub(r"^Veto.*? ao ", "", v["r"])
             iguais = [i for i, p in proj.items() if p["r"] == alvo and p["t"] == v["t"]]
             if len(iguais) == 1:
                 F[f"materia/{v['id']}"] = f"materia/{iguais[0]}"
@@ -107,7 +120,7 @@ def endereco(titulo, data, usados):
 
 def atualizar(paginas, D):
     """Põe em paginas.json as notícias do index.html. Uma notícia da edição e uma apuração com a mesma fonte e a mesma data são a mesma página."""
-    vivos = [("edicao", E["data"], i) for E in D["EDICOES"] for i in E["itens"]] + [("apuracao", None, i) for i in D["LAVRAS"]["apuracao"]["itens"]]
+    vivos = [("edicao", E["data"], i) for E in D["EDICOES"] for i in E["itens"]] + [("apuracao", None, i) for i in D["LOCAL"]["apuracao"]]
     vivos = [(t, e, i) for t, e, i in vivos if limpo(i.get("titulo")) and limpo(i.get("resumo")) and data_ok(i.get("data"))]
     titulos = {(t, limpo(i["titulo"])) for t, _, i in vivos}
     vistos = set()
@@ -141,7 +154,7 @@ def atualizar(paginas, D):
             p["publicada"] = min(p["publicada"], ed) if tipo != "edicao" or "edicao" in p else ed
     # notícia apagada de uma edição que continua no site: foi retirada de propósito
     for p in paginas:
-        if "edicao" in p and (p["endereco"], "edicao") not in vistos and p.get("edicao_de") in edicoes:
+        if C["retirar"] and "edicao" in p and (p["endereco"], "edicao") not in vistos and p.get("edicao_de") in edicoes:
             if "apuracao" in p:
                 del p["edicao"], p["edicao_de"]
             else:
@@ -151,14 +164,19 @@ def atualizar(paginas, D):
 
 # ---------- o que se junta a cada notícia ----------
 def completar(paginas, D):
-    P, L = D["PERFIS"], D["LAVRAS"]
+    P, L = D["PERFIS"], D["LOCAL"]
     nomes = {str(x["id"]): x["nome"] for x in P["perfis"]}
     F = familias(P)
     fam = lambda K: {F.get(k, k) for k in K}
     ativas = [p for p in paginas if not p.get("retirada")]
     for p in ativas:
+        # vale a fonte principal; os outros documentos, só se ela não disser o projeto e eles apontarem um projeto só
         I = [p[t] for t in ("edicao", "apuracao") if t in p]
-        p["_k"] = fam(chaves(*(u for i in I for u in [i["url"], *(d.get("url") for d in i.get("docs") or [])])))
+        K, R = chaves(*(i["url"] for i in I)), chaves(*(d.get("url") for i in I for d in i.get("docs") or []))
+        if not any(re.match(r"(materia|norma|pncp)/", k) for k in K):
+            M, N = [{k for k in R if k.startswith(x)} for x in ("materia/", "norma/")]
+            K |= M | N if len(M) == 1 and len(N) <= 1 else set()
+        p["_k"] = set() if p.get("sem_ligacao") else fam(K)
     for p in ativas:
         K = p["_k"]
         # votação com o voto de cada um: a mais recente do projeto
@@ -174,9 +192,9 @@ def completar(paginas, D):
         if len(S) == 1:
             p["situacao"] = {"projeto": S[0]["projeto"], "texto": S[0]["situacao"], "data": S[0]["atualizado"]}
         # outros fatos do mesmo assunto; os que saem do site ficam guardados, menos data futura que foi desmarcada
-        novos = [{"tipo": "projeto", "data": x["d"], "texto": "O projeto é apresentado na Câmara.", "url": f"https://sapl.lavras.mg.leg.br/materia/{i}"} for i, x in P["projetos"].items() if f"materia/{i}" in K]
+        novos = [{"tipo": "projeto", "data": x["d"], "texto": "O projeto é apresentado na Câmara.", "url": f"{C['materia']}{i}"} for i, x in P["projetos"].items() if f"materia/{i}" in K]
         novos += [{"tipo": "agenda", "data": x["data"], "texto": x["evento"], "url": x["url"]} for x in L["agenda"] if fam(chaves(x["url"])) & K]
-        novos += [{"tipo": "prefeitura", "data": x["quando"], "texto": x["titulo"], "url": x["url"]} for x in L["prefeitura"]["lista"] if fam(chaves(x["url"])) & K]
+        novos += [{"tipo": "prefeitura", "data": x["quando"], "texto": x["titulo"], "url": x["url"]} for x in L["prefeitura"] if fam(chaves(x["url"])) & K]
         novos = [f for f in novos if data_ok(f["data"])]
         hoje, vivos = D["EDICOES"][0]["data"], {(f["tipo"], f["url"]) for f in novos}
         p["fatos"] = novos + [f for f in p.get("fatos", []) if (f["tipo"], f["url"]) not in vivos and not (f["tipo"] == "agenda" and f["data"] > hoje)]
@@ -193,8 +211,8 @@ def frase_voto(v):
     abst = f", com {n['A']} {'abstenção' if n['A'] == 1 else 'abstenções'}" if n["A"] else ""
     if v["veto"]:
         if "derrubado" in v["resultado"].lower():
-            return f"{c} a {s}", f"pela derrubada do veto da prefeita, em {quando}{abst}", f"A Câmara derruba o veto da prefeita por {c} a {s}."
-        return "Veto mantido", f"{c} {'voto' if c == 1 else 'votos'} para derrubar e {s} para manter, em {quando}{abst}", "A Câmara mantém o veto da prefeita."
+            return f"{c} a {s}", f"pela derrubada do veto {C['veto']}, em {quando}{abst}", f"A Câmara derruba o veto {C['veto']} por {c} a {s}."
+        return "Veto mantido", f"{c} {'voto' if c == 1 else 'votos'} para derrubar e {s} para manter, em {quando}{abst}", f"A Câmara mantém o veto {C['veto']}."
     if "aprovad" in v["resultado"].lower():
         return f"{s} a {c}", f"pela aprovação do projeto, em {quando}{abst}", f"A Câmara aprova o projeto por {s} a {c}."
     return v["resultado"], f"{s} a favor e {c} contra, em {quando}{abst}", f"A Câmara vota o projeto: {v['resultado'].lower()}."
@@ -231,11 +249,12 @@ def corta(t, n):
 def link(u, t):
     return f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>' if url_ok(u) else esc(t)
 
-def pagina(p, ativas, medicao):
+def pagina(p, ativas, medicao, recente=True):
     titulo, texto, data, tag = principal(p)
     end = f"{SITE}noticias/{p['endereco']}/"
     e, a = p.get("edicao"), p.get("apuracao")
     F = frases(texto)
+    img = f"{end}previa.jpg" if recente else f"{SITE}og-image.jpg"
     desc = corta(texto, 160)
     if a and limpo(a.get("porque")):
         nota = f'<div class="nota"><p><b>Por que importa:</b> {esc(limpo(a["porque"]))}</p></div>'
@@ -255,11 +274,11 @@ def pagina(p, ativas, medicao):
         placar, resto, _ = frase_voto(v)
         nomes = {"N": "Pela derrubada do veto", "S": "Pela manutenção do veto"} if v["veto"] else {"S": "A favor", "N": "Contra"}
         nomes |= {"A": "Abstenção", "X": "Não votou"}
-        corpo += f'\n<h2>Como votou cada vereador</h2>\n<p class="placar"><strong>{esc(placar)}</strong> <span>{esc(resto)}</span></p>'
+        corpo += f'\n<h2>Como votou cada vereador</h2>\n<p><b>{esc(v["titulo"])}</b></p>\n<p class="placar"><strong>{esc(placar)}</strong> <span>{esc(resto)}</span></p>'
         for x, n in nomes.items():
             if v["votos"].get(x):
                 corpo += f'\n<h3>{n}</h3>\n<ul class="nomes">{"".join(f"<li>{esc(q)}</li>" for q in v["votos"][x])}</ul>'
-        if (u := f"https://sapl.lavras.mg.leg.br/materia/{v['id']}") not in [x[0] for x in fontes]:
+        if (u := f"{C['materia']}{v['id']}") not in [x[0] for x in fontes]:
             fontes.append((u, "votação no sistema da Câmara"))
     T = linha_do_tempo(p, ativas)
     if T:
@@ -267,7 +286,7 @@ def pagina(p, ativas, medicao):
     zap = "https://wa.me/?text=" + quote(f"{titulo}\n{end}", safe="")
     atual = max([p["publicada"], data] + [x["data"] for x in (a, p.get("situacao")) if x])
     ld = json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": titulo, "description": desc, "datePublished": p["publicada"], "dateModified": atual, "inLanguage": "pt-BR",
-                     "image": [end + "previa.jpg"], "mainEntityOfPage": end, "author": {"@type": "Organization", "name": NOME, "url": SITE}, "publisher": {"@type": "Organization", "name": NOME, "url": SITE}}, ensure_ascii=False).replace("<", "\\u003c")
+                     "image": [img], "mainEntityOfPage": end, "author": {"@type": "Organization", "name": NOME, "url": SITE}, "publisher": {"@type": "Organization", "name": NOME, "url": SITE}}, ensure_ascii=False).replace("<", "\\u003c")
     p["_atual"] = atual
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -283,10 +302,10 @@ def pagina(p, ativas, medicao):
 <meta property="og:url" content="{end}">
 <meta property="og:title" content="{esc(titulo)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{end}previa.jpg">
+<meta property="og:image" content="{img}">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="{C['largura'] if recente else 1200}">
+<meta property="og:image:height" content="{C['largura'] * 21 // 40 if recente else 630}">
 <meta property="og:image:alt" content="{esc(titulo)}">
 <meta property="article:published_time" content="{p['publicada']}">
 <meta name="twitter:card" content="summary_large_image">
@@ -302,9 +321,9 @@ def pagina(p, ativas, medicao):
 <main>
 <p class="meta"><b>{esc(tag)}</b> · {longa(data)}</p>
 <h1>{esc(titulo)}</h1>
-<img class="faixa" src="../faixa.jpg" alt="Ilustração de Lavras, com igreja, palmeiras, morros e cafezal" width="532" height="279">
+<img class="faixa" src="../faixa.jpg" alt="{esc(C['ilustracao'])}" width="532" height="279">
 {corpo}
-<div class="acoes"><a href="../../">Ver todas as notícias de Lavras</a><a href="{esc(zap)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
+<div class="acoes"><a href="../../">Ver todas as notícias {C['de']}</a><a href="{esc(zap)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
 <p class="fontes">{"Fontes" if len(fontes) > 1 else "Fonte"}: {"; ".join(link(u, t) for u, t in fontes)}.</p>
 </main>
 <footer><div><p>{NOME} · atualizado diariamente.</p><p>Por @andredpadua.</p>{medicao}</div></footer>
@@ -335,7 +354,8 @@ def previa(titulo, destino):
     """Capa do site à direita e o título à esquerda, na maior letra que couber."""
     im = Image.open(RAIZ / "og-image.jpg").convert("RGB").resize((1200, 630))
     m = Image.new("L", (1200, 1), 0)
-    m.putdata([255 if x < 696 else max(0, round(255 * (912 - x) / 216)) for x in range(1200)])
+    a, b = C["escuro"]              # até a, tudo preto; de a até b, a arte vai aparecendo
+    m.putdata([255 if x < a else max(0, round(255 * (b - x) / (b - a))) for x in range(1200)])
     im.paste((0, 0, 0), (0, 0), m.resize((1200, 630)))
     d = ImageDraw.Draw(im)
     for tam in range(66, 27, -2):
@@ -346,6 +366,8 @@ def previa(titulo, destino):
     for n, x in enumerate(L):
         d.text((52, 64 + n * tam * 1.1), x, font=f, fill="#E6FF00")
     d.text((52, 552), NOME, font=fonte(28, 600), fill="#fff")
+    if C["largura"] != 1200:
+        im = im.resize((C["largura"], C["largura"] * 21 // 40), Image.LANCZOS)
     im.save(destino, quality=64, optimize=True, progressive=True)
 
 # ---------- gravação ----------
@@ -365,13 +387,19 @@ def main():
     if not m:
         raise SystemExit("Não achei no index.html o bloco do contador e do Google Analytics.")
     ativas = [p for p in paginas if not p.get("retirada")]
+    velha = (datetime.date(*partes(D["EDICOES"][0]["data"])) - datetime.timedelta(DIAS_PREVIA)).isoformat()
     for p in paginas:
         pasta = AQUI / p["endereco"]
         if p.get("retirada"):
             gravar(pasta / "index.html", RETIRADA)
             (pasta / "previa.jpg").unlink(missing_ok=True)
             continue
-        gravar(pasta / "index.html", pagina(p, ativas, m[0]))
+        recente = p["publicada"] > velha
+        gravar(pasta / "index.html", pagina(p, ativas, m[0], recente))
+        if not recente:
+            (pasta / "previa.jpg").unlink(missing_ok=True)
+            p.pop("previa", None)
+            continue
         marca = f"{VISUAL}-{resumo_js(principal(p)[0])}"
         if p.get("previa") != marca or not (pasta / "previa.jpg").exists():
             previa(principal(p)[0], pasta / "previa.jpg")
