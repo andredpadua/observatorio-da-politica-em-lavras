@@ -753,6 +753,8 @@ if (location.hostname === "andredpadua.github.io") {
              prefeitura: o voto que ficava com a Prefeitura ("Sim" em veto = manter o veto da prefeita).
    PERFIS (aba Vereadores): fica em vereadores.js, gerado por vereadores/gerar.py; os nomes curtos estão em vereadores/curadoria.json. COMPRAS: licitações e compras da Prefeitura no PNCP no período COMPRAS_PERIODO.
    Datas sempre "AAAA-MM-DD".
+   Cada notícia de EDICOES e de LAVRAS.apuracao ganha sozinha uma página em noticias/ (não editar essa pasta à mão). Votos, situação do projeto e linha do tempo entram
+   quando a url aponta para o mesmo projeto, lei ou compra: prefira sapl.lavras.mg.leg.br/materia/ID, /norma/ID e pncp.gov.br/app/editais/... em url ou docs.
    ===================================================================== */
 const EDICOES = [
  {"data":"2026-12-24","manchete":"UFLA abre compra de até R$ 7,56 milhões em alimentos e contrata lanche para crianças de 3 a 5 anos","resumo":"Os editais saíram nesta quinta, e as propostas podem ser enviadas até 11 de janeiro. A cidade segue no aviso de tempestade e granizo do Inmet até as 23h59, um dia depois de a chuva derrubar uma árvore sobre um carro na Avenida Perimetral. A assinatura dos contratos das 250 casas do Parque das Oliveiras está marcada para terça-feira, 29 de dezembro.","itens":[{"tag":"Serviços e obras","titulo":"UFLA vai contratar 37,6 mil kits de alimentação para crianças de 3 a 5 anos","resumo":"Os kits prontos para consumo são para os alunos da Educação Infantil do Colégio de Aplicação da universidade. O valor estimado é de R$ 676,8 mil, ou R$ 18 por kit. As propostas podem ser enviadas até as 8h de 11 de janeiro.","angulo":"O contrato é de serviço contínuo; o menor preço precisa caber na qualidade da comida servida às crianças, ponto que cabe à universidade fiscalizar.","fonte":"Apuração do Observatório (PNCP)","url":"https://pncp.gov.br/app/editais/22078679000174/2026/59","data":"2026-12-24"},{"tag":"Serviços e obras","titulo":"Universidade abre pregão de até R$ 7,56 milhões para comprar alimentos","resumo":"São 102 itens. Os maiores são 80 mil caixas de leite (R$ 584 mil), paçoca (R$ 409,9 mil), arroz branco (R$ 357,2 mil) e manteiga em porções (R$ 326,5 mil). As propostas vão até 11 de janeiro. Outro pregão, de até R$ 295,8 mil, compra e recarrega extintores, com prazo até 1º de fevereiro.","angulo":"É registro de preços: o valor é o teto, e a universidade compra conforme a necessidade e o dinheiro disponível. Verduras e legumes na lista abrem espaço para fornecedores da região.","fonte":"Apuração do Observatório (PNCP)","url":"https://pncp.gov.br/app/editais/22078679000174/2027/17","data":"2026-12-24"}]},
@@ -1215,7 +1217,8 @@ const VIDEOS = [
 </script>
 <!-- compartilhar: botão de compartilhar em cada notícia e informação (pedido do André, 2026-12-22); não remover -->
 <link rel="stylesheet" href="compartilhar/compartilhar.css">
-<script src="compartilhar/compartilhar.js" data-site="https://andredpadua.github.io/observatorio-da-politica-em-lavras/" defer></script>
+<!-- data-paginas: cada notícia tem página própria na pasta noticias/, criada pelo GitHub Actions (pedido do André em 2026-12-25); não remover -->
+<script src="compartilhar/compartilhar.js" data-site="https://andredpadua.github.io/observatorio-da-politica-em-lavras/" data-paginas="noticias/enderecos.json" defer></script>
 <script src="comentarios/comentarios.js" data-site="lavras" data-url="https://andredpadua.github.io/observatorio-da-politica-em-lavras/" defer></script>
 <link rel="stylesheet" href="curtidas/curtidas.css">
 <script src="curtidas/curtidas.js" data-site="lavras" defer></script>
