@@ -1,0 +1,15 @@
+{
+ "nome": "Observatório da Política em Lavras",
+ "url": "https://andredpadua.github.io/observatorio-da-politica-em-lavras/",
+ "de": "de Lavras",
+ "dados": "LAVRAS",
+ "materia": "https://sapl.lavras.mg.leg.br/materia/",
+ "veto": "da prefeita",
+ "retirar": true,
+ "ilustracao": "Ilustração de Lavras, com igreja, palmeiras, morros e cafezal",
+ "escuro": [
+  696,
+  912
+ ],
+ "largura": 1200
+}
