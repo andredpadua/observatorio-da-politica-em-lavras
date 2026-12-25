@@ -1,6 +1,6 @@
 /* Gerado por vereadores/gerar.py com dados do SAPL da Câmara de Lavras. Não edite à mão. */
 const PERFIS = {
-"atualizado":"2026-12-24",
+"atualizado":"2026-12-25",
 "mesaNova":"2027-01-02",
 "mesaNovaFonte":"https://www.lavras.mg.leg.br/institucional/noticias/camara-elege-nova-mesa-diretora-para-2027-vereador-gil-do-itirapuan-assume-presidencia",
 "semNome":75,
