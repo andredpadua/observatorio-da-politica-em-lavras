@@ -736,5 +736,101 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-oi5th3"
+ },
+ {
+  "endereco": "onibus-pontos-e-predios-publicos-de-lavras-tem-ate-6-de-fevereiro",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Ônibus, pontos e prédios públicos de Lavras têm até 6 de fevereiro para tirar propaganda de bets",
+   "resumo": "A Lei 5.018, de 8 de dezembro, proíbe anúncio de casas de apostas em bens públicos e nos serviços concedidos pelo Município, como transporte coletivo, coleta de lixo, estacionamento rotativo e iluminação. As empresas têm 60 dias para retirar as peças, prazo que termina em 6 de fevereiro (cálculo do Observatório). A multa é de 500 Unidades Fiscais do Município. Campanhas sobre os riscos do jogo continuam permitidas.",
+   "angulo": "A regra, proposta por José Cherem, limita uma fonte de receita publicitária das concessionárias para reduzir a exposição da população às apostas.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9402",
+   "data": "2026-12-08"
+  },
+  "edicao_de": "2026-12-26",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Concessionárias têm até 6 de fevereiro para tirar propaganda de bets em Lavras",
+   "resumo": "A Lei 5.018, de 8 de dezembro, proíbe anúncio de casas de apostas em bens públicos e nos serviços concedidos pelo Município, como transporte coletivo, coleta de lixo, estacionamento rotativo e iluminação. As empresas têm 60 dias para retirar as peças, prazo que termina em 6 de fevereiro (cálculo do Observatório). A multa é de 500 Unidades Fiscais do Município. Campanhas sobre os riscos do jogo continuam permitidas.",
+   "porque": "Atinge ônibus, pontos, painéis e prédios públicos usados todos os dias pela população, inclusive por crianças e adolescentes.",
+   "doc": "Lei 5.018/2026",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9402",
+   "data": "2026-12-08"
+  },
+  "voto": {
+   "id": 952,
+   "titulo": "Proibição de propaganda de bets em bens públicos",
+   "data": "2026-11-30",
+   "veto": true,
+   "resultado": "Veto derrubado",
+   "votos": {
+    "N": [
+     "Alisson Mattioli",
+     "Caçapa",
+     "Delegada Ana Paula",
+     "Gil do Itirapuan",
+     "Jaqueline Fráguas",
+     "João da Saúde",
+     "Jussânia Silva",
+     "Rose Oliveira",
+     "Tide",
+     "Vani Mezenga",
+     "Vânia Sales",
+     "Zeca do Salão",
+     "Zé Cherem"
+    ],
+    "X": [
+     "Bira Rocha"
+    ],
+    "S": [
+     "Mayron Cardoso"
+    ],
+    "A": [
+     "Sebastião da Copasa"
+    ]
+   }
+  },
+  "fatos": [
+   {
+    "tipo": "projeto",
+    "data": "2026-07-09",
+    "texto": "O projeto é apresentado na Câmara.",
+    "url": "https://sapl.lavras.mg.leg.br/materia/778"
+   },
+   {
+    "tipo": "agenda",
+    "data": "2027-02-06",
+    "texto": "Fim do prazo de 60 dias para concessionárias retirarem propaganda de bets de ônibus, pontos e prédios públicos (cálculo do Observatório).",
+    "url": "https://sapl.lavras.mg.leg.br/norma/9402"
+   }
+  ],
+  "previa": "1-1feiop1"
+ },
+ {
+  "endereco": "lei-permite-a-prefeitura-de-lavras-pagar-por-ate-dois-anos",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Prefeitura",
+   "titulo": "Lei permite à Prefeitura de Lavras pagar por até dois anos o aluguel de box para ambulantes",
+   "resumo": "O programa Lavras de Oportunidades, criado pela Lei 5.015, de 1º de dezembro, começa com 50 vagas e pode chegar a 60. O ambulante precisa morar em Lavras há pelo menos um ano, estar no CadÚnico, formalizar-se e fazer cursos de gestão, e deixa de vender na rua. O aluguel é pago direto ao dono do imóvel. A seleção depende de edital para credenciar os espaços, e a lei não informa o custo total.",
+   "angulo": "O programa tenta conciliar a cobrança do comércio fixo por ordem nas calçadas com a renda de quem vive da venda na rua.",
+   "fonte": "Apuração do Observatório (Prefeitura de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9398",
+   "data": "2026-12-01"
+  },
+  "edicao_de": "2026-12-26",
+  "apuracao": {
+   "eixo": "Prefeitura",
+   "titulo": "Lei permite à Prefeitura de Lavras pagar por até dois anos o aluguel de box para ambulantes",
+   "resumo": "O programa Lavras de Oportunidades, criado pela Lei 5.015, de 1º de dezembro, começa com 50 vagas e pode chegar a 60. O ambulante precisa morar em Lavras há pelo menos um ano, estar no CadÚnico, formalizar-se e fazer cursos de gestão, e deixa de vender na rua. O aluguel é pago direto ao dono do imóvel. A seleção depende de edital para credenciar os espaços, e a lei não informa o custo total.",
+   "porque": "Oferece um ponto fixo a quem vende na rua, com dinheiro público e contrapartidas que o ambulante precisa cumprir.",
+   "doc": "Lei 5.015/2026",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9398",
+   "data": "2026-12-01"
+  },
+  "fatos": [],
+  "previa": "1-1l17ylk"
  }
 ]
