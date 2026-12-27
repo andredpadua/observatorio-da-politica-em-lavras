@@ -354,8 +354,8 @@
   "edicao_de": "2026-12-20",
   "situacao": {
    "projeto": "Planta Genérica de Valores (PL 33/2026)",
-   "texto": "Saiu da pauta em 14/12, após emenda da CCJ; desde 15/12, aguarda a tramitação dessa emenda",
-   "data": "2026-12-19"
+   "texto": "Saiu da pauta em 14/12, após emenda da CCJ que limita a cobrança do ITBI acima do valor declarado; desde 15/12, aguarda a tramitação dessa emenda",
+   "data": "2026-12-27"
   },
   "fatos": [],
   "previa": "1-auttib"
@@ -914,5 +914,143 @@
   "edicao_de": "2026-12-26",
   "fatos": [],
   "previa": "1-1nmasel"
+ },
+ {
+  "endereco": "emenda-ao-projeto-do-iptu-impede-cobranca-automatica-de-itbi",
+  "publicada": "2026-12-27",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Emenda ao projeto do IPTU impede cobrança automática de ITBI acima do preço declarado",
+   "resumo": "A emenda da Comissão de Constituição e Justiça, de 14 de dezembro, altera o PL 33/2026, da nova Planta Genérica de Valores. No ITBI, o imposto da compra de imóvel, a estimativa da Prefeitura deixa de funcionar como valor mínimo: para cobrar acima do preço declarado, será preciso abrir processo e ouvir o comprador. Erro de cadastro poderá ser corrigido sem laudo técnico, e a atualização do cadastro não dependerá de quitar dívidas. O projeto espera a votação da emenda.",
+   "angulo": "A Prefeitura busca atualizar valores defasados, e a comissão quer limites para a cobrança; o debate volta com a nova Mesa Diretora, que assume em 2 de janeiro.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/materia/1003",
+   "data": "2026-12-14"
+  },
+  "edicao_de": "2026-12-27",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Emenda ao projeto do IPTU impede cobrança automática de ITBI acima do preço declarado",
+   "resumo": "A emenda da Comissão de Constituição e Justiça, de 14 de dezembro, altera o PL 33/2026, da nova Planta Genérica de Valores. No ITBI, o imposto da compra de imóvel, a estimativa da Prefeitura deixa de funcionar como valor mínimo: para cobrar acima do preço declarado, será preciso abrir processo e ouvir o comprador. Erro de cadastro poderá ser corrigido sem laudo técnico, e a atualização do cadastro não dependerá de quitar dívidas. O projeto espera a votação da emenda.",
+   "porque": "Define quanto a Prefeitura pode cobrar na compra de um imóvel e como o morador contesta o valor.",
+   "doc": "Emenda 27 ao PL 33/2026",
+   "url": "https://sapl.lavras.mg.leg.br/materia/1003",
+   "docs": [
+    {
+     "doc": "Tramitação do PL 33/2026",
+     "url": "https://sapl.lavras.mg.leg.br/materia/976/tramitacao"
+    }
+   ],
+   "data": "2026-12-14"
+  },
+  "fatos": [],
+  "previa": "1-1b2ajw7"
+ },
+ {
+  "endereco": "obra-da-upa-norte-volta-em-janeiro-e-tapa-buracos-fica",
+  "publicada": "2026-12-27",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Obra da UPA Norte volta em janeiro, e tapa-buracos fica para depois das chuvas",
+   "resumo": "Em vídeo de fim de ano, a prefeita Jussara Menicucci mostrou a UPA Norte, parada no recesso, e dois CEMEIs em construção, no Dona Clara e no Santana. A unidade do Dona Clara vai substituir o Arco-Íris, do Novo Horizonte, com mais vagas. A grande operação tapa-buracos foi prometida para 2027, sem data. Os valores e o prazo de entrega não foram informados.",
+   "angulo": "A Prefeitura fecha o ano mostrando obras; sem datas, fica difícil para o morador cobrar a conclusão.",
+   "fonte": "O Corvo-Veloz",
+   "url": "https://www.ocorvoveloz.com.br/2026/12/jussara-faz-giro-de-obras-em-lavras-e.html",
+   "data": "2026-12-23"
+  },
+  "edicao_de": "2026-12-27",
+  "fatos": [
+   {
+    "tipo": "prefeitura",
+    "data": "2026-12-23",
+    "texto": "UPA Norte volta a ter obras em janeiro",
+    "url": "https://www.ocorvoveloz.com.br/2026/12/jussara-faz-giro-de-obras-em-lavras-e.html"
+   }
+  ],
+  "previa": "1-1uikcok"
+ },
+ {
+  "endereco": "prefeitura-de-lavras-tera-de-enviar-contas-a-camara-sete-dias",
+  "publicada": "2026-12-27",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Prefeitura de Lavras terá de enviar contas à Câmara sete dias úteis antes da audiência",
+   "resumo": "A Lei 5.017, de 8 de dezembro, obriga a Prefeitura a mandar os demonstrativos das metas fiscais pelo menos sete dias úteis antes da audiência pública de cada quadrimestre. O texto nasceu de projeto da vereadora Jussânia Aparecida Santos Silva e foi promulgado pelo presidente da Câmara. Atraso será registrado e pode virar cobrança dos vereadores; a lei não prevê multa.",
+   "angulo": "Dá mais tempo de análise aos vereadores; o Executivo passa a ter mais um prazo a cumprir.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9401",
+   "data": "2026-12-08"
+  },
+  "edicao_de": "2026-12-27",
+  "apuracao": {
+   "eixo": "Fiscalização",
+   "titulo": "Prefeitura de Lavras terá de enviar contas à Câmara sete dias úteis antes da audiência",
+   "resumo": "A Lei 5.017, de 8 de dezembro, obriga a Prefeitura a mandar os demonstrativos das metas fiscais pelo menos sete dias úteis antes da audiência pública de cada quadrimestre. O texto nasceu de projeto da vereadora Jussânia Aparecida Santos Silva e foi promulgado pelo presidente da Câmara. Atraso será registrado e pode virar cobrança dos vereadores; a lei não prevê multa.",
+   "porque": "Com os números em mãos antes, vereadores e moradores podem fazer perguntas melhores na audiência.",
+   "doc": "Lei 5.017/2026",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9401",
+   "data": "2026-12-08"
+  },
+  "voto": {
+   "id": 951,
+   "titulo": "Envio antecipado da prestação de contas da Prefeitura à Câmara",
+   "data": "2026-11-30",
+   "veto": true,
+   "resultado": "Veto derrubado",
+   "votos": {
+    "N": [
+     "Alisson Mattioli",
+     "Bira Rocha",
+     "Caçapa",
+     "Delegada Ana Paula",
+     "Gil do Itirapuan",
+     "Jaqueline Fráguas",
+     "João da Saúde",
+     "Jussânia Silva",
+     "Mayron Cardoso",
+     "Rose Oliveira",
+     "Sebastião da Copasa",
+     "Tide",
+     "Vani Mezenga",
+     "Vânia Sales",
+     "Zeca do Salão",
+     "Zé Cherem"
+    ]
+   }
+  },
+  "fatos": [
+   {
+    "tipo": "projeto",
+    "data": "2026-05-21",
+    "texto": "O projeto é apresentado na Câmara.",
+    "url": "https://sapl.lavras.mg.leg.br/materia/660"
+   }
+  ],
+  "previa": "1-67n3dj"
+ },
+ {
+  "endereco": "tribuna-livre-da-camara-passa-a-ter-um-cidadao-por-reuniao",
+  "publicada": "2026-12-27",
+  "edicao": {
+   "tag": "Demandas da população",
+   "titulo": "Tribuna Livre da Câmara passa a ter um cidadão por reunião, com até 10 minutos",
+   "resumo": "A Resolução 91, de 4 de dezembro, limita a Tribuna Livre a uma pessoa por reunião ordinária, com até 10 minutos para falar. O período fica reservado ao cidadão inscrito, e os vereadores só se manifestam nos momentos deles. A proposta é da vereadora Ana Paula Santana de Rezende Arruda, com emenda de três vereadores.",
+   "angulo": "A regra protege o tempo de quem fala, mas reduz a uma as vozes da população em cada reunião.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9400",
+   "data": "2026-12-04"
+  },
+  "edicao_de": "2026-12-27",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Tribuna Livre da Câmara passa a ter um cidadão por reunião, com até 10 minutos",
+   "resumo": "A Resolução 91, de 4 de dezembro, limita a Tribuna Livre a uma pessoa por reunião ordinária, com até 10 minutos para falar. O período fica reservado ao cidadão inscrito, e os vereadores só se manifestam nos momentos deles. A proposta é da vereadora Ana Paula Santana de Rezende Arruda, com emenda de três vereadores.",
+   "porque": "É o espaço em que o morador fala direto aos vereadores durante a reunião.",
+   "doc": "Resolução 91/2026",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9400",
+   "data": "2026-12-04"
+  },
+  "fatos": [],
+  "previa": "1-9vfhgz"
  }
 ]
