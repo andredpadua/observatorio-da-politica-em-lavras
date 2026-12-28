@@ -1236,6 +1236,143 @@
   },
   "edicao_de": "2026-12-28",
   "fatos": [],
-  "previa": "1-19upa97"
+  "previa": "1-19upa97",
+  "retirada": "auto"
+ },
+ {
+  "endereco": "nova-ponte-do-nova-era-deve-ser-concluida-ate-o-fim-de-janeiro",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Nova ponte do Nova Era deve ser concluída até o fim de janeiro",
+   "resumo": "São quatro vigas metálicas de cerca de 35 metros sobre o Ribeirão Vermelho. Depois delas vêm a laje, o asfalto e as calçadas. A obra começou em março, com prazo de seis meses. A nova previsão foi dada pelo secretário de Obras, Robert Vilas Boas, em 23 de dezembro, à Rádio Cultura.",
+   "angulo": "Moradores do Nova Era II e III esperam há quase dois anos, e o prazo inicial já venceu; chuva pode mexer de novo no cronograma.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/novas-imagens-mostram-a-instalacao-da-ponte-do-bairro-nova-era-em-lavras/",
+   "img": "https://lavras24horas.com.br/media/uploads/noticias/2026/12/9e91f798-ff34-483e-8731-96bd03737ad7-share-4x5.jpg",
+   "credito": "Edilson Reis",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [
+   {
+    "tipo": "prefeitura",
+    "data": "2026-12-28",
+    "texto": "Ponte do Nova Era tem nova previsão: fim de janeiro",
+    "url": "https://lavras24horas.com.br/portal/novas-imagens-mostram-a-instalacao-da-ponte-do-bairro-nova-era-em-lavras/"
+   }
+  ],
+  "previa": "1-1mxjabo"
+ },
+ {
+  "endereco": "emenda-permite-blusa-de-uniforme-branca-ou-azul-marinho-e-evita",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Emenda permite blusa de uniforme branca ou azul-marinho e evita troca obrigatória",
+   "resumo": "A emenda de João Paulo Felizardo ao PL 51/2026 deixa claro que a blusa pode ter como base o branco ou o azul-marinho e só levar o nome da escola. As peças que a família já tem podem ser usadas até o fim da vida útil. A Prefeitura definiria os critérios. O prazo da comissão para o parecer ia até 24 de dezembro, e a proposta ainda precisa ser votada.",
+   "angulo": "O projeto dá mais opção às famílias; a emenda atende a apontamentos da comissão de Justiça e à lei federal, que exige cinco anos entre mudanças de modelo.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/materia/1002",
+   "data": "2026-12-09"
+  },
+  "edicao_de": "2026-12-28",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Emenda permite blusa de uniforme branca ou azul-marinho e evita troca obrigatória",
+   "resumo": "A emenda de João Paulo Felizardo ao PL 51/2026 deixa claro que a blusa pode ter como base o branco ou o azul-marinho e só levar o nome da escola. As peças que a família já tem podem ser usadas até o fim da vida útil. A Prefeitura definiria os critérios. O prazo da comissão para o parecer ia até 24 de dezembro, e a proposta ainda precisa ser votada.",
+   "porque": "Define se as famílias terão de comprar uniforme novo na rede municipal.",
+   "doc": "Emenda 24 ao PL 51/2026",
+   "url": "https://sapl.lavras.mg.leg.br/materia/1002",
+   "docs": [
+    {
+     "doc": "Tramitação da emenda",
+     "url": "https://sapl.lavras.mg.leg.br/materia/1002/tramitacao"
+    },
+    {
+     "doc": "PL 51/2026",
+     "url": "https://sapl.lavras.mg.leg.br/materia/955"
+    }
+   ],
+   "data": "2026-12-09"
+  },
+  "fatos": [],
+  "previa": "1-14xwgdq"
+ },
+ {
+  "endereco": "mulheres-em-risco-teriam-um-sinal-unico-para-pedir-ajuda-em-bares",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Mulheres em risco teriam um sinal único para pedir ajuda em bares e repartições de Lavras",
+   "resumo": "A emenda da vereadora Ana Paula Santana de Rezende Arruda ao PL 48/2026 manda a Prefeitura definir um padrão único para a cidade: palavra, frase, gesto ou sinal. Ele valeria em repartições municipais, bares, restaurantes e locais parecidos, para casos de violência, assédio ou risco. O prazo da comissão para o parecer ia até 21 de dezembro, e a proposta ainda precisa ser votada.",
+   "angulo": "Um código igual em toda a cidade facilita o reconhecimento; o efeito depende de a Prefeitura regulamentar e de os funcionários serem orientados.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/materia/999",
+   "data": "2026-12-04"
+  },
+  "edicao_de": "2026-12-28",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Mulheres em risco teriam um sinal único para pedir ajuda em bares e repartições",
+   "resumo": "A emenda da vereadora Ana Paula Santana de Rezende Arruda ao PL 48/2026 manda a Prefeitura definir um padrão único para a cidade: palavra, frase, gesto ou sinal. Ele valeria em repartições municipais, bares, restaurantes e locais parecidos, para casos de violência, assédio ou risco. O prazo da comissão para o parecer ia até 21 de dezembro, e a proposta ainda precisa ser votada.",
+   "porque": "Um código conhecido por todos ajuda a vítima a pedir socorro sem chamar a atenção do agressor.",
+   "doc": "Emenda 23 ao PL 48/2026",
+   "url": "https://sapl.lavras.mg.leg.br/materia/999",
+   "docs": [
+    {
+     "doc": "Tramitação da emenda",
+     "url": "https://sapl.lavras.mg.leg.br/materia/999/tramitacao"
+    },
+    {
+     "doc": "PL 48/2026",
+     "url": "https://sapl.lavras.mg.leg.br/materia/940"
+    }
+   ],
+   "data": "2026-12-04"
+  },
+  "fatos": [],
+  "previa": "1-1ndb1k8"
+ },
+ {
+  "endereco": "ufla-oferece-2-444-vagas-no-sisu-2027-inscricao-vai",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "UFLA oferece 2.444 vagas no Sisu 2027; inscrição vai de 19 a 23 de janeiro",
+   "resumo": "São 51 cursos, com 2.318 vagas em Lavras e 126 em São Sebastião do Paraíso. Agronomia tem a maior oferta em Lavras, 140. Vale a nota do Enem de 2024, 2025 ou 2026, com redação acima de zero. A inscrição é gratuita, pela internet, e o resultado sai em 29 de janeiro.",
+   "angulo": "A seleção traz estudantes de todo o país e movimenta aluguel e comércio na cidade.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/ufla-oferece-2-444-vagas-no-sisu-2027-com-inscricoes-em-janeiro/",
+   "img": "https://lavras24horas.com.br/media/uploads/noticias/2026/12/46aa2772-43af-46f1-ba47-9fb4a875019b-share-4x5.jpg",
+   "credito": "",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [
+   {
+    "tipo": "agenda",
+    "data": "2027-01-23",
+    "texto": "Inscrições do Sisu, com 2.444 vagas na UFLA.",
+    "url": "https://lavras24horas.com.br/portal/ufla-oferece-2-444-vagas-no-sisu-2027-com-inscricoes-em-janeiro/"
+   }
+  ],
+  "previa": "1-1c8yuro"
+ },
+ {
+  "endereco": "bombeiros-encontram-corpo-de-morador-de-lavras-que-sumiu",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Bombeiros encontram corpo de morador de Lavras que sumiu em cachoeira de Itumirim",
+   "resumo": "O homem de 27 anos estava desaparecido desde a tarde de Natal, quando foi levado pela correnteza na Cachoeira do Rio. O corpo foi achado na manhã desta segunda-feira, no quarto dia de buscas. A perícia da Polícia Civil foi chamada.",
+   "angulo": "Minas teve 23 mortes por afogamento só no feriado de Natal, segundo os Bombeiros.",
+   "fonte": "Lavras 24 Horas, com os Bombeiros",
+   "url": "https://lavras24horas.com.br/portal/corpo-de-jovem-de-lavras-e-encontrado-apos-quatro-dias-de-buscas-em-itumirim/",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-1ar337a"
  }
 ]
