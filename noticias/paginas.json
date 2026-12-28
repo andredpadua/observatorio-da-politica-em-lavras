@@ -1136,5 +1136,106 @@
   },
   "fatos": [],
   "previa": "1-1c96cs4"
+ },
+ {
+  "endereco": "projeto-proibe-colar-cartaz-em-ponto-de-onibus-poste-e-arvore",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Projeto proíbe colar cartaz em ponto de ônibus, poste e árvore de Lavras",
+   "resumo": "O PL 58/2026, do vereador Zeca do Salão, veta anúncios, faixas, placas e adesivos irregulares nesses locais. Quem descumprir pode ser notificado, multado e ter de pagar a remoção; o texto não fixa valor. O nome ou o telefone no cartaz não basta para punir o anunciante. Publicidade nos abrigos só com autorização da Prefeitura. A comissão tem até 16 de fevereiro para dar parecer.",
+   "angulo": "O autor fala em poluição visual; pequenos anunciantes perdem um meio barato de divulgação, e a fiscalização fica com a Prefeitura.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/materia/992",
+   "data": "2026-12-16"
+  },
+  "edicao_de": "2026-12-28",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Projeto proíbe colar cartaz em ponto de ônibus, poste e árvore de Lavras",
+   "resumo": "O PL 58/2026, do vereador Zeca do Salão, veta anúncios, faixas, placas e adesivos irregulares nesses locais. Quem descumprir pode ser notificado, multado e ter de pagar a remoção; o texto não fixa valor. O nome ou o telefone no cartaz não basta para punir o anunciante. Publicidade nos abrigos só com autorização da Prefeitura. A comissão tem até 16 de fevereiro para dar parecer.",
+   "porque": "Muda a regra para quem divulga festas, serviços e comércio nas ruas de Lavras.",
+   "doc": "Projeto de Lei 58/2026",
+   "url": "https://sapl.lavras.mg.leg.br/materia/992",
+   "docs": [
+    {
+     "doc": "Tramitação do PL 58/2026",
+     "url": "https://sapl.lavras.mg.leg.br/materia/992/tramitacao"
+    }
+   ],
+   "data": "2026-12-16"
+  },
+  "fatos": [
+   {
+    "tipo": "projeto",
+    "data": "2026-12-03",
+    "texto": "O projeto é apresentado na Câmara.",
+    "url": "https://sapl.lavras.mg.leg.br/materia/992"
+   }
+  ],
+  "previa": "1-2gakhu"
+ },
+ {
+  "endereco": "emenda-cobra-dados-por-regiao-da-cidade-no-plano-para-criancas",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Emenda cobra dados por região da cidade no plano para crianças de até seis anos",
+   "resumo": "A Comissão de Saúde e Assistência Social quer que o Plano Municipal pela Primeira Infância (PL 31/2026) meça quantas crianças são atendidas, as diferenças entre as regiões da cidade e o atendimento a famílias vulneráveis. Os resultados entrariam nos relatórios anuais. O parecer jurídico foi favorável, e a emenda ainda precisa ser votada.",
+   "angulo": "A comissão quer mais meios de cobrar resultado; a emenda não cria programa nem verba.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/materia/1001",
+   "data": "2026-12-14"
+  },
+  "edicao_de": "2026-12-28",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Emenda cobra dados por região da cidade no plano para crianças de até seis anos",
+   "resumo": "A Comissão de Saúde e Assistência Social quer que o Plano Municipal pela Primeira Infância (PL 31/2026) meça quantas crianças são atendidas, as diferenças entre as regiões da cidade e o atendimento a famílias vulneráveis. Os resultados entrariam nos relatórios anuais. O parecer jurídico foi favorável, e a emenda ainda precisa ser votada.",
+   "porque": "Com dados por região, dá para ver onde falta atendimento.",
+   "doc": "Emenda 26 ao PL 31/2026",
+   "url": "https://sapl.lavras.mg.leg.br/materia/1001",
+   "docs": [
+    {
+     "doc": "Tramitação da emenda",
+     "url": "https://sapl.lavras.mg.leg.br/materia/1001/tramitacao"
+    }
+   ],
+   "data": "2026-12-14"
+  },
+  "fatos": [],
+  "previa": "1-1v3m12n"
+ },
+ {
+  "endereco": "lavras-segue-em-alerta-vermelho-de-calor-ate-terca-e-tem-aviso",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Lavras segue em alerta vermelho de calor até terça e tem aviso de ar seco",
+   "resumo": "O aviso do Inmet vale até as 23h59 do dia 29, com temperatura 5 °C acima da média por mais de cinco dias. Outro alerta, amarelo, vale até as 18h de terça e prevê umidade entre 20% e 30%. Crianças, idosos, gestantes e doentes crônicos correm mais risco. Emergência: 199 (Defesa Civil) e 193 (Bombeiros).",
+   "angulo": "O calor prolongado aumenta a procura por atendimento de saúde e o consumo de água na cidade.",
+   "fonte": "Lavras 24 Horas, com o Inmet",
+   "url": "https://lavras24horas.com.br/portal/inmet-mantem-alerta-vermelho-de-onda-de-calor-em-lavras-ate-terca-feira/",
+   "data": "2026-12-27"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-1dnbnb2"
+ },
+ {
+  "endereco": "bombeiros-procuram-morador-de-lavras-que-desapareceu-em-cachoeira",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Bombeiros procuram morador de Lavras que desapareceu em cachoeira de Itumirim",
+   "resumo": "O homem de 27 anos sumiu na tarde de Natal, na Cachoeira do Rio, depois de ser levado pela correnteza. As buscas pararam na noite de sábado e tinham retomada marcada para domingo. Pedras, redemoinhos e quedas d’água impedem o trabalho submerso. Moradores da região ajudam as equipes.",
+   "angulo": "O caso ocorre em um dezembro de calor forte e de muitos afogamentos em Minas.",
+   "fonte": "Lavras 24 Horas, com os Bombeiros",
+   "url": "https://lavras24horas.com.br/portal/bombeiros-suspendem-buscas-por-jovem-de-lavras-em-itumirim-e-retomam-neste-domingo/",
+   "data": "2026-12-26"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-19upa97"
  }
 ]
