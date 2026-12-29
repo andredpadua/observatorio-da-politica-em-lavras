@@ -1390,17 +1390,24 @@
   "edicao": {
    "tag": "Serviços e obras",
    "titulo": "Lavras entrega as chaves de 250 casas no Parque das Oliveiras",
-   "resumo": "As casas são do Minha Casa, Minha Vida para renda familiar de até R$ 3.200, em lotes de 200 m². Devem abrigar de 900 a 1.000 pessoas. A Prefeitura entrou com o terreno, avaliado em R$ 3,4 milhões, e mais R$ 8,2 milhões. A entrega das chaves está marcada para as 15h, na praça do residencial, no Anel Viário.",
+   "resumo": "A entrega foi nesta terça, 29, com a prefeita Jussara Menicucci. As casas são do Minha Casa, Minha Vida, para renda familiar de até R$ 3.200, em lotes de 200 m². Devem abrigar de 900 a 1.000 pessoas. A Prefeitura entrou com o terreno, avaliado em R$ 3,4 milhões, e mais R$ 8,2 milhões em dinheiro.",
    "angulo": "A moradia sai com dinheiro federal e contrapartida da Prefeitura; com até mil novos moradores, cresce a procura por ônibus, creche e saúde na região.",
-   "fonte": "O Corvo-Veloz",
+   "fonte": "Lavras 24 Horas",
    "url": "https://lavras24horas.com.br/portal/ano-novo-de-casa-nova-lavras-inaugura-parque-das-oliveiras-e-realiza-o-sonho-de-250-familias/",
    "img": "https://lavras24horas.com.br/media/uploads/noticias/2026/12/9e279920-6d7b-4b16-9308-de94442fbc7c-share-4x5.jpg",
    "credito": "Comunicação Prefeitura Municipal de Lavras",
-   "data": "2026-12-28"
+   "data": "2026-12-29"
   },
   "edicao_de": "2026-12-29",
-  "fatos": [],
-  "previa": "1-11p2t62"
+  "fatos": [
+   {
+    "tipo": "prefeitura",
+    "data": "2026-12-29",
+    "texto": "250 casas do Parque das Oliveiras são entregues",
+    "url": "https://lavras24horas.com.br/portal/ano-novo-de-casa-nova-lavras-inaugura-parque-das-oliveiras-e-realiza-o-sonho-de-250-familias/"
+   }
+  ],
+  "previa": "1-ciqr3i"
  },
  {
   "endereco": "quem-regularizar-obra-em-ate-90-dias-pagaria-multa-menor-propoe",
@@ -1585,5 +1592,37 @@
   },
   "fatos": [],
   "previa": "1-ggamyj"
+ },
+ {
+  "endereco": "antigo-presidio-de-lavras-vai-virar-sede-regional-da-seguranca",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Antigo presídio de Lavras vai virar sede regional da segurança pública",
+   "resumo": "O prédio no bairro Santa Efigênia receberá a sede da 6ª Região Integrada de Segurança Pública, segundo a secretaria estadual da área (Sejusp). Os presos começaram a ir para a nova unidade nesta terça, 29. O estado não informou a data da mudança nem quando o prédio ficará vazio.",
+   "angulo": "O bairro deixa de ter presos, mas o prédio segue com o estado; falta saber o custo da adaptação e o prazo.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/predio-do-antigo-presidio-de-lavras-vai-virar-sede-regional-da-seguranca-publica/",
+   "data": "2026-12-29"
+  },
+  "edicao_de": "2026-12-29",
+  "fatos": [],
+  "previa": "1-2syj1f"
+ },
+ {
+  "endereco": "moradores-questionam-corte-de-arvores-na-escola-firmino-costa",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Demandas da população",
+   "titulo": "Moradores questionam corte de árvores na Escola Firmino Costa",
+   "resumo": "A escola estadual diz que as raízes danificam o prédio. O muro da Rua Misseno de Pádua foi retirado para o corte, com autorização do Conselho Municipal de Patrimônio Cultural, e será refeito como era, porque o imóvel é tombado. Moradores perguntam se havia outra solução e pedem os critérios técnicos.",
+   "angulo": "A autorização citada trata do muro; a reportagem não informa se há licença ambiental para o corte nem se haverá replantio.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/retirada-de-arvores-na-escola-firmino-costa-gera-questionamentos-de-moradores-em-lavras/",
+   "data": "2026-12-29"
+  },
+  "edicao_de": "2026-12-29",
+  "fatos": [],
+  "previa": "1-1c25odx"
  }
 ]
