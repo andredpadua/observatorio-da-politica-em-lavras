@@ -1531,5 +1531,59 @@
    }
   ],
   "previa": "1-qo3kar"
+ },
+ {
+  "endereco": "lavras-abre-selecao-para-diretores-e-vice-diretores-das-escolas",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Prefeitura",
+   "titulo": "Lavras abre seleção para diretores e vice-diretores das escolas municipais",
+   "resumo": "As inscrições vão até 24 de janeiro, pelo formulário do Edital 4/2026. Os candidatos passam por análise de títulos, plano de gestão e arguição. Se houver mais de um aprovado para a mesma escola, há eleição com servidores, responsáveis e alunos maiores de 16 anos. O mandato é de quatro anos.",
+   "angulo": "A prova técnica vem antes do voto, o que limita a indicação política; a comunidade só vota onde houver disputa.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/lavras-abre-inscricoes-para-selecao-de-diretores-e-vice-diretores-da-rede-municipal-de-ensino/",
+   "data": "2026-12-29"
+  },
+  "edicao_de": "2026-12-29",
+  "fatos": [
+   {
+    "tipo": "agenda",
+    "data": "2027-01-24",
+    "texto": "Fim das inscrições para diretor e vice-diretor das escolas municipais (Edital 4/2026).",
+    "url": "https://lavras24horas.com.br/portal/lavras-abre-inscricoes-para-selecao-de-diretores-e-vice-diretores-da-rede-municipal-de-ensino/"
+   },
+   {
+    "tipo": "prefeitura",
+    "data": "2026-12-29",
+    "texto": "Seleção de diretores das escolas municipais",
+    "url": "https://lavras24horas.com.br/portal/lavras-abre-inscricoes-para-selecao-de-diretores-e-vice-diretores-da-rede-municipal-de-ensino/"
+   }
+  ],
+  "previa": "1-147rfvj"
+ },
+ {
+  "endereco": "corrigir-erro-no-cadastro-do-iptu-dispensaria-laudo-tecnico",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Corrigir erro no cadastro do IPTU dispensaria laudo técnico, propõe comissão",
+   "resumo": "A emenda da Comissão de Constituição e Justiça ao PL 29/2026 aceita documentos como prova de erro no cadastro do imóvel. Também manda considerar desgaste e mau estado da construção no valor. As mudanças no IPTU valeriam a partir de 1º de janeiro do ano seguinte à publicação da lei. O prazo da vista pedida em 14 de dezembro terminou no dia 21, sem votação registrada.",
+   "angulo": "O laudo é um custo para o morador; a Prefeitura mantém o direito de fazer vistoria. Sem votação em 2026, a regra não alcança o IPTU de 2027.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/materia/998",
+   "data": "2026-12-04"
+  },
+  "edicao_de": "2026-12-29",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Corrigir erro no cadastro do IPTU dispensaria laudo técnico, propõe comissão",
+   "resumo": "A emenda da Comissão de Constituição e Justiça ao PL 29/2026 aceita documentos como prova de erro no cadastro do imóvel. Também manda considerar desgaste e mau estado da construção no valor. As mudanças no IPTU valeriam a partir de 1º de janeiro do ano seguinte à publicação da lei. O prazo da vista pedida em 14 de dezembro terminou no dia 21, sem votação registrada.",
+   "porque": "Muda o que o morador precisa apresentar para contestar o valor usado no IPTU.",
+   "doc": "Emenda 25/2026 ao PL 29/2026",
+   "url": "https://sapl.lavras.mg.leg.br/materia/998",
+   "data": "2026-12-04"
+  },
+  "fatos": [],
+  "previa": "1-ggamyj"
  }
 ]
