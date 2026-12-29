@@ -1408,7 +1408,7 @@
   "edicao": {
    "tag": "Câmara",
    "titulo": "Quem regularizar obra em até 90 dias pagaria multa menor, propõe líder do governo",
-   "resumo": "A subemenda de Mayron Cardoso ao PLC 5/2026 cobra a multa por metro quadrado de área irregular. Para casa pronta e sem projeto, seriam 20 Unidades Fiscais (UFML) por m² em até 90 dias da publicação da lei, 40 até 180 dias e 100 depois disso. Com projeto, 15, 30 e 50. O desconto só vale para construções que já existirem na data da lei. O texto é de 3 de dezembro e ainda precisa ser votado.",
+   "resumo": "A subemenda de Mayron Cardoso ao PLC 5/2026 cobra a multa por metro quadrado de área irregular. Para casa pronta e sem projeto, seriam 20 Unidades Fiscais (UFML) por m² em até 90 dias da publicação da lei, 40 até 180 dias e 100 depois disso. Com projeto, 15, 30 e 50. O desconto só vale para construções que já existirem na data da lei. A Comissão de Justiça deu parecer favorável, com ressalvas, em 11 de dezembro. Falta a votação.",
    "angulo": "O prazo curto estimula a regularização logo no início; quem demorar para juntar documentos paga até cinco vezes mais.",
    "fonte": "Apuração do Observatório (Câmara de Lavras)",
    "url": "https://sapl.lavras.mg.leg.br/materia/994",
@@ -1418,7 +1418,7 @@
   "apuracao": {
    "eixo": "Câmara",
    "titulo": "Quem regularizar obra em até 90 dias pagaria multa menor, propõe líder do governo",
-   "resumo": "A subemenda de Mayron Cardoso ao PLC 5/2026 cobra a multa por metro quadrado de área irregular. Para casa pronta e sem projeto, seriam 20 Unidades Fiscais (UFML) por m² em até 90 dias da publicação da lei, 40 até 180 dias e 100 depois disso. Com projeto, 15, 30 e 50. O desconto só vale para construções que já existirem na data da lei. O texto é de 3 de dezembro e ainda precisa ser votado.",
+   "resumo": "A subemenda de Mayron Cardoso ao PLC 5/2026 cobra a multa por metro quadrado de área irregular. Para casa pronta e sem projeto, seriam 20 Unidades Fiscais (UFML) por m² em até 90 dias da publicação da lei, 40 até 180 dias e 100 depois disso. Com projeto, 15, 30 e 50. O desconto só vale para construções que já existirem na data da lei. A Comissão de Justiça deu parecer favorável, com ressalvas, em 11 de dezembro. Falta a votação.",
    "porque": "Define quanto vai custar acertar a situação de casas e ampliações feitas sem alvará.",
    "doc": "Subemenda 5/2026 ao PLC 5/2026",
    "url": "https://sapl.lavras.mg.leg.br/materia/994",
@@ -1476,5 +1476,60 @@
   },
   "fatos": [],
   "previa": "1-135283d"
+ },
+ {
+  "endereco": "presos-comecam-a-ser-levados-para-o-novo-presidio-de-lavras",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Presos começam a ser levados para o novo presídio de Lavras",
+   "resumo": "A transferência começou nesta terça, 29. A unidade fica na Fazenda Tabatinga, perto do encontro da BR-265 com a Rodovia do Contorno, e tem 628 vagas; a antiga, no Santa Efigênia, tem cerca de 180. A Vale pagou a obra, em acordo de 2020 com o Ministério Público e o estado. O número de presos já transferidos não foi informado.",
+   "angulo": "O presídio sai de um bairro residencial, mas as famílias terão de ir para fora da área urbana; as regras de visita ainda serão definidas.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/detentos-do-presidio-de-lavras-comecam-a-ser-transferidos-para-a-nova-unidade-prisional/",
+   "data": "2026-12-29"
+  },
+  "edicao_de": "2026-12-29",
+  "fatos": [],
+  "previa": "1-g89fev"
+ },
+ {
+  "endereco": "fernao-dias-tem-pico-nesta-quarta-das-6h-as-12h-e-das-15h-as-19h",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Fernão Dias tem pico nesta quarta, das 6h às 12h e das 15h às 19h",
+   "resumo": "A concessionária espera 250.874 veículos na quarta, 30, e 293.300 no domingo, 3 de janeiro, o dia mais cheio, com pico das 8h às 17h. Na segunda, 4, o pico vai das 6h às 17h. Obras que fecham faixas param nesses horários. O socorro atende 24 horas no 0800 283 0381.",
+   "angulo": "Quem sai de Lavras para BH ou São Paulo foge do pior movimento viajando fora desses horários.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/fernao-dias-deve-receber-mais-de-1-5-milhao-de-veiculos-no-ano-novo/",
+   "data": "2026-12-29"
+  },
+  "edicao_de": "2026-12-29",
+  "fatos": [],
+  "previa": "1-l6nntr"
+ },
+ {
+  "endereco": "alistamento-militar-dos-nascidos-em-2009-vai-de-1-de-janeiro",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Alistamento militar dos nascidos em 2009 vai de 1º de janeiro a 30 de junho",
+   "resumo": "É obrigatório para os homens que fazem 18 anos em 2027, mesmo os que nasceram em dezembro. É gratuito e pode ser feito pela internet, com a conta Gov.br, ou na Junta de Serviço Militar, na Rua Misseno de Pádua, 635, Centro. O telefone é (35) 3694-4159. Lavras não está entre as cidades do alistamento voluntário feminino.",
+   "angulo": "Pela internet dá para se alistar já no feriado; na Junta, vale ligar antes para confirmar o horário.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/alistamento-militar-comeca-em-janeiro-para-jovens-de-lavras-e-regiao-nascidos-em-2009/",
+   "data": "2026-12-29"
+  },
+  "edicao_de": "2026-12-29",
+  "fatos": [
+   {
+    "tipo": "agenda",
+    "data": "2027-06-30",
+    "texto": "Alistamento militar obrigatório dos homens nascidos em 2009, pela internet ou na Junta de Serviço Militar.",
+    "url": "https://lavras24horas.com.br/portal/alistamento-militar-comeca-em-janeiro-para-jovens-de-lavras-e-regiao-nascidos-em-2009/"
+   }
+  ],
+  "previa": "1-qo3kar"
  }
 ]
