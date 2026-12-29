@@ -727,15 +727,24 @@
   "edicao": {
    "tag": "Câmara",
    "titulo": "Servidores da Câmara de Lavras têm abono de Natal de R$ 616,44",
-   "resumo": "A Lei 5.019, de 11 de dezembro, prevê o pagamento em parcela única para servidores efetivos e comissionados que estavam em exercício em 30 de novembro. Quem trabalhou só parte do ano recebe o valor proporcional aos meses de serviço.",
-   "angulo": "O abono sai do orçamento da própria Câmara e vale só para 2026.",
-   "fonte": "Câmara Municipal de Lavras, Lei 5.019/2026",
+   "resumo": "A Lei 5.019, de 11 de dezembro, prevê pagamento único em dezembro a efetivos e comissionados em exercício em 30 de novembro. O valor é proporcional aos meses trabalhados em 2026 e não entra no salário. A despesa sai do orçamento da própria Câmara. O projeto é da Mesa Diretora, e a prefeita sancionou.",
+   "angulo": "O abono é igual para todos os cargos, o que pesa mais para quem ganha menos; a lei não informa o custo total.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
    "url": "https://sapl.lavras.mg.leg.br/norma/9403",
    "data": "2026-12-11"
   },
-  "edicao_de": "2026-12-25",
+  "edicao_de": "2026-12-29",
   "fatos": [],
-  "previa": "1-oi5th3"
+  "previa": "1-oi5th3",
+  "apuracao": {
+   "eixo": "Dinheiro público",
+   "titulo": "Servidores da Câmara de Lavras têm abono de Natal de R$ 616,44",
+   "resumo": "A Lei 5.019, de 11 de dezembro, prevê pagamento único em dezembro a efetivos e comissionados em exercício em 30 de novembro. O valor é proporcional aos meses trabalhados em 2026 e não entra no salário. A despesa sai do orçamento da própria Câmara. O projeto é da Mesa Diretora, e a prefeita sancionou.",
+   "porque": "É gasto do Legislativo no mesmo mês em que a Câmara devolveu R$ 3,28 milhões à Prefeitura.",
+   "doc": "Lei 5.019/2026",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9403",
+   "data": "2026-12-11"
+  }
  },
  {
   "endereco": "onibus-pontos-e-predios-publicos-de-lavras-tem-ate-6-de-fevereiro",
@@ -1374,5 +1383,98 @@
   "edicao_de": "2026-12-28",
   "fatos": [],
   "previa": "1-1ar337a"
+ },
+ {
+  "endereco": "parque-das-oliveiras-entrega-250-casas-nesta-terca-contratos-sao",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Parque das Oliveiras entrega 250 casas nesta terça; contratos são assinados pela manhã",
+   "resumo": "As casas são do Minha Casa, Minha Vida para renda familiar de até R$ 3.200, em lotes de 200 m². Devem abrigar de 900 a 1.000 pessoas. A Prefeitura entrou com o terreno, avaliado em R$ 3,4 milhões, e mais R$ 8,2 milhões. A entrega das chaves está marcada para as 15h, na praça do residencial, no Anel Viário.",
+   "angulo": "A moradia sai com dinheiro federal e contrapartida da Prefeitura; com até mil novos moradores, cresce a procura por ônibus, creche e saúde na região.",
+   "fonte": "O Corvo-Veloz",
+   "url": "https://www.ocorvoveloz.com.br/2026/12/familias-do-parque-das-oliveiras.html",
+   "img": "https://lavras24horas.com.br/media/uploads/noticias/2026/12/9e279920-6d7b-4b16-9308-de94442fbc7c-share-4x5.jpg",
+   "credito": "Comunicação Prefeitura Municipal de Lavras",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-29",
+  "fatos": [],
+  "previa": "1-11p2t62"
+ },
+ {
+  "endereco": "quem-regularizar-obra-em-ate-90-dias-pagaria-multa-menor-propoe",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Quem regularizar obra em até 90 dias pagaria multa menor, propõe líder do governo",
+   "resumo": "A subemenda de Mayron Cardoso ao PLC 5/2026 cobra a multa por metro quadrado de área irregular. Para casa pronta e sem projeto, seriam 20 Unidades Fiscais (UFML) por m² em até 90 dias da publicação da lei, 40 até 180 dias e 100 depois disso. Com projeto, 15, 30 e 50. O desconto só vale para construções que já existirem na data da lei. O texto é de 3 de dezembro e ainda precisa ser votado.",
+   "angulo": "O prazo curto estimula a regularização logo no início; quem demorar para juntar documentos paga até cinco vezes mais.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/materia/994",
+   "data": "2026-12-03"
+  },
+  "edicao_de": "2026-12-29",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Quem regularizar obra em até 90 dias pagaria multa menor, propõe líder do governo",
+   "resumo": "A subemenda de Mayron Cardoso ao PLC 5/2026 cobra a multa por metro quadrado de área irregular. Para casa pronta e sem projeto, seriam 20 Unidades Fiscais (UFML) por m² em até 90 dias da publicação da lei, 40 até 180 dias e 100 depois disso. Com projeto, 15, 30 e 50. O desconto só vale para construções que já existirem na data da lei. O texto é de 3 de dezembro e ainda precisa ser votado.",
+   "porque": "Define quanto vai custar acertar a situação de casas e ampliações feitas sem alvará.",
+   "doc": "Subemenda 5/2026 ao PLC 5/2026",
+   "url": "https://sapl.lavras.mg.leg.br/materia/994",
+   "data": "2026-12-03"
+  },
+  "fatos": [],
+  "previa": "1-1h8obos"
+ },
+ {
+  "endereco": "repasse-de-ate-r-1-5-milhao-a-entidades-em-2027-teria-regra-mais",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Repasse de até R$ 1,5 milhão a entidades em 2027 teria regra mais rígida de prestação de contas",
+   "resumo": "A emenda da Comissão de Constituição e Justiça ao PL 32/2026 mantém o teto de R$ 1,5 milhão. Exige conta bancária específica em banco público, plano de trabalho aprovado e devolução do dinheiro usado de forma irregular. Projetos voltados à primeira infância teriam preferência. O texto é de 2 de dezembro e ainda precisa ser votado.",
+   "angulo": "A comissão quer mais controle e adequação à lei federal das parcerias; as entidades terão mais exigências para receber.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/materia/991",
+   "data": "2026-12-02"
+  },
+  "edicao_de": "2026-12-29",
+  "apuracao": {
+   "eixo": "Dinheiro público",
+   "titulo": "Repasse de até R$ 1,5 milhão a entidades em 2027 teria regra mais rígida de prestação de contas",
+   "resumo": "A emenda da Comissão de Constituição e Justiça ao PL 32/2026 mantém o teto de R$ 1,5 milhão. Exige conta bancária específica em banco público, plano de trabalho aprovado e devolução do dinheiro usado de forma irregular. Projetos voltados à primeira infância teriam preferência. O texto é de 2 de dezembro e ainda precisa ser votado.",
+   "porque": "Esse dinheiro ajuda a manter entidades que prestam serviços à população de Lavras.",
+   "doc": "Emenda 23/2026 ao PL 32/2026",
+   "url": "https://sapl.lavras.mg.leg.br/materia/991",
+   "data": "2026-12-02"
+  },
+  "fatos": [],
+  "previa": "1-11ojx2o"
+ },
+ {
+  "endereco": "lavras-cria-fundo-para-obras-em-pracas-calcadas-ciclovias",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Prefeitura",
+   "titulo": "Lavras cria fundo para obras em praças, calçadas, ciclovias e drenagem",
+   "resumo": "A Lei 5.011, de 27 de novembro, cria o Fundo Municipal de Obras e Melhorias Urbanísticas. Ele pode receber verba do orçamento, repasses federais e estaduais, contrapartidas de loteamentos e empreendimentos, acordos judiciais e multas. Um conselho municipal, também criado pela lei, acompanha o plano anual e o relatório de gastos.",
+   "angulo": "A conta exclusiva facilita acompanhar o dinheiro; a gestão fica com o secretário de Desenvolvimento Econômico, e a lei não garante valor mínimo.",
+   "fonte": "Apuração do Observatório (Prefeitura de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9394",
+   "data": "2026-11-27"
+  },
+  "edicao_de": "2026-12-29",
+  "apuracao": {
+   "eixo": "Prefeitura",
+   "titulo": "Lavras cria fundo para obras em praças, calçadas, ciclovias e drenagem",
+   "resumo": "A Lei 5.011, de 27 de novembro, cria o Fundo Municipal de Obras e Melhorias Urbanísticas. Ele pode receber verba do orçamento, repasses federais e estaduais, contrapartidas de loteamentos e empreendimentos, acordos judiciais e multas. Um conselho municipal, também criado pela lei, acompanha o plano anual e o relatório de gastos.",
+   "porque": "Dá destino definido às contrapartidas pagas por loteamentos e grandes empreendimentos.",
+   "doc": "Lei 5.011/2026",
+   "url": "https://sapl.lavras.mg.leg.br/norma/9394",
+   "data": "2026-11-27"
+  },
+  "fatos": [],
+  "previa": "1-135283d"
  }
 ]
