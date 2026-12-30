@@ -1624,5 +1624,40 @@
   "edicao_de": "2026-12-29",
   "fatos": [],
   "previa": "1-1c25odx"
+ },
+ {
+  "endereco": "fogos-com-estampido-sao-proibidos-em-lavras-ate-em-casa",
+  "publicada": "2026-12-29",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Fogos com estampido são proibidos em Lavras, até em casa",
+   "resumo": "A Lei 4.496/2019 vale em todo o município, em local aberto ou fechado, público ou privado. Só são permitidos os fogos de vista, que têm efeito visual e não fazem estampido. A multa é de 1.000 Unidades Fiscais do Município e dobra na reincidência.",
+   "angulo": "Ao decidir, em 2023, que o município pode proibir fogos com estampido, o STF citou a proteção de pessoas autistas, crianças, idosos, pessoas com deficiência e animais.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://sapl.lavras.mg.leg.br/norma/7319",
+   "data": "2026-12-29"
+  },
+  "edicao_de": "2026-12-29",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Fogos com estampido são proibidos em Lavras, até em casa",
+   "resumo": "A Lei 4.496, de 22 de maio de 2019, proíbe manusear, queimar e soltar fogos que causem poluição sonora, como estouros e estampidos. A regra vale em todo o município, em local aberto ou fechado, público ou privado. Só são permitidos os fogos de vista, que têm efeito visual e não fazem estampido. A multa é de 1.000 Unidades Fiscais do Município e dobra na reincidência. A lei deu 90 dias para a Prefeitura regulamentar a aplicação. O texto não traz regra separada para cães, idosos ou pessoas com deficiência: a proibição é geral. Em 2023, o Supremo Tribunal Federal decidiu que os municípios podem proibir fogos com estampido. O relator, ministro Luiz Fux, citou a proteção de pessoas autistas, crianças, idosos, pessoas com deficiência e animais. Para os animais, o Conselho Federal de Medicina Veterinária recomenda que os tutores fiquem por perto durante a queima de fogos.",
+   "porque": "O barulho pode causar crises e ansiedade em pessoas autistas e idosos, e levar cães a fugir e se machucar.",
+   "doc": "Lei 4.496/2019",
+   "url": "https://sapl.lavras.mg.leg.br/norma/7319",
+   "docs": [
+    {
+     "doc": "Decisão do STF sobre leis municipais de fogos (Lex)",
+     "url": "https://www.lex.com.br/municipio-pode-proibir-fogos-de-artificio-barulhentos-decide-stf/"
+    },
+    {
+     "doc": "Riscos dos fogos com estampido (Jornal do Brasil, com Agência Brasil)",
+     "url": "https://www.jb.com.br/bem-viver/2025/12/1058134-fogos-de-artificios-com-estampido-sao-risco-para-animais-e-pessoas.html"
+    }
+   ],
+   "data": "2026-12-29"
+  },
+  "fatos": [],
+  "previa": "1-lbcbjx"
  }
 ]
