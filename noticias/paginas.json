@@ -1915,5 +1915,46 @@
   "edicao_de": "2026-12-31",
   "fatos": [],
   "previa": "1-y358gt"
+ },
+ {
+  "endereco": "saude-de-lavras-recebe-cinco-veiculos-para-levar-pacientes",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Saúde de Lavras recebe cinco veículos para levar pacientes",
+   "resumo": "São três carros, uma ambulância e uma van adaptada para pessoas com deficiência ou mobilidade reduzida. A compra foi paga com recursos de programas do governo de Minas, segundo publicação do vereador João da Saúde (PSD). O valor e a data de início do uso não foram informados.",
+   "angulo": "O transporte é essencial para quem se trata fora do bairro ou da cidade. Falta saber quantos pacientes a mais serão atendidos.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/lavras-recebe-cinco-novos-veiculos-para-transporte-de-pacientes-da-rede-municipal/",
+   "img": "https://lavras24horas.com.br/media/uploads/noticias/2026/12/1627b672-1f07-4aec-b244-4efc284423f5.webp",
+   "credito": "Secretaria Municipal de Saúde de Lavras",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [
+   {
+    "tipo": "prefeitura",
+    "data": "2026-12-31",
+    "texto": "Cinco veículos novos para transporte de pacientes",
+    "url": "https://lavras24horas.com.br/portal/lavras-recebe-cinco-novos-veiculos-para-transporte-de-pacientes-da-rede-municipal/"
+   }
+  ],
+  "previa": "1-mnpmx0"
+ },
+ {
+  "endereco": "excursao-de-reveillon-sai-de-lavras-com-so-dois-dos-oito-onibus",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Demandas da população",
+   "titulo": "Excursão de Réveillon sai de Lavras com só dois dos oito ônibus, e passageiros chamam a PM",
+   "resumo": "Quem pagou para ir ao Rio na noite de quarta, 30, ficou sem embarcar. A organizadora disse que não conseguiu pagar as empresas por causa do limite do Pix e prometeu devolver o dinheiro. O caso foi registrado como desacordo comercial, sem número de passageiros nem valor total.",
+   "angulo": "O registro não aponta crime. Quem não receber de volta pode procurar o Procon ou o Juizado Especial, com comprovante de pagamento e mensagens.",
+   "fonte": "Lavras 24 Horas, com o 8º Batalhão da PM",
+   "url": "https://lavras24horas.com.br/portal/passageiros-ficam-sem-viagem-de-reveillon-para-o-rio-de-janeiro-e-acionam-pm-em-lavras/",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-zuf00a"
  }
 ]
