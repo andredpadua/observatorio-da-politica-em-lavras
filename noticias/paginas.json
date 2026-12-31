@@ -354,8 +354,8 @@
   "edicao_de": "2026-12-20",
   "situacao": {
    "projeto": "Planta Genérica de Valores (PL 33/2026)",
-   "texto": "Saiu da pauta em 14/12, após emenda da CCJ que limita a cobrança do ITBI acima do valor declarado; desde 15/12, aguarda a tramitação dessa emenda",
-   "data": "2026-12-27"
+   "texto": "Saiu da pauta em 14/12, após emenda da CCJ que limita a cobrança do ITBI acima do valor declarado; desde 15/12, aguarda a tramitação dessa emenda. Sem a aprovação, o IPTU de 2027 terá só correção de 4,30%",
+   "data": "2026-12-30"
   },
   "fatos": [],
   "previa": "1-auttib"
@@ -1813,5 +1813,107 @@
   "edicao_de": "2026-12-30",
   "fatos": [],
   "previa": "1-a7nc0j"
+ },
+ {
+  "endereco": "lavras-contrata-por-emergencia-o-servico-de-255-impressoras",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Prefeitura",
+   "titulo": "Lavras contrata por emergência o serviço de 255 impressoras da Prefeitura",
+   "resumo": "O contrato é de até R$ 292.650 por seis meses, pago conforme o uso: R$ 0,08 por cópia em preto e branco e R$ 0,90 por colorida. A escolhida é a Copyuai, que já presta o serviço desde 2021 e manteve os preços. O contrato atual termina em 31 de dezembro e não pode mais ser prorrogado.",
+   "angulo": "A Prefeitura diz que a licitação atrasou por causa de ataques aos sistemas, da troca da rede e da redução da equipe técnica, e que a pesquisa de preços apontou a empresa como a mais barata. O edital definitivo é esperado até fevereiro.",
+   "fonte": "Apuração do Observatório (PNCP)",
+   "url": "https://pncp.gov.br/app/editais/18244376000107/2026/247",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-31",
+  "apuracao": {
+   "eixo": "Dinheiro público",
+   "titulo": "Lavras contrata por emergência o serviço de 255 impressoras da Prefeitura",
+   "resumo": "O contrato é de até R$ 292.650 por seis meses, pago conforme o uso: R$ 0,08 por cópia em preto e branco e R$ 0,90 por colorida. A escolhida é a Copyuai, que já presta o serviço desde 2021 e manteve os preços. O contrato atual termina em 31 de dezembro e não pode mais ser prorrogado.",
+   "porque": "O serviço atende a saúde (132 máquinas) e a educação (50), e a licitação definitiva só deve terminar em maio de 2027.",
+   "doc": "Dispensa 53/2026 no PNCP",
+   "url": "https://pncp.gov.br/app/editais/18244376000107/2026/247",
+   "data": "2026-12-30"
+  },
+  "fatos": [
+   {
+    "tipo": "prefeitura",
+    "data": "2026-12-30",
+    "texto": "Impressoras, site e e-mails terão contratos de emergência",
+    "url": "https://pncp.gov.br/app/editais/18244376000107/2026/247"
+   }
+  ],
+  "previa": "1-vpb5mh"
+ },
+ {
+  "endereco": "iptu-de-lavras-tera-correcao-de-4-30-em-2027-com-desconto",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Prefeitura",
+   "titulo": "IPTU de Lavras terá correção de 4,30% em 2027, com desconto de até 10% à vista",
+   "resumo": "Um imposto de R$ 1.000 passa a R$ 1.043 antes dos descontos. Quem paga à vista até 10 de março tem 5%, mais 5% se terminou 2026 sem dívida com o município. O parcelamento vai até dez vezes, de março a dezembro, com parcela mínima de R$ 30.",
+   "angulo": "A correção vale porque a Câmara não votou a nova Planta de Valores, que mudaria o preço dos imóveis usado no cálculo. As alíquotas continuam as mesmas.",
+   "fonte": "Lavras 24 Horas, com o Decreto 19.496",
+   "url": "https://lavras24horas.com.br/portal/sem-aprovacao-da-nova-planta-de-valores-lavras-tera-correcao-de-4-30-na-base-de-calculo-do-iptu-em-2027/",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [
+   {
+    "tipo": "agenda",
+    "data": "2027-03-10",
+    "texto": "Vence o IPTU à vista, com até 10% de desconto, ou a primeira de até dez parcelas.",
+    "url": "https://lavras24horas.com.br/portal/sem-aprovacao-da-nova-planta-de-valores-lavras-tera-correcao-de-4-30-na-base-de-calculo-do-iptu-em-2027/"
+   },
+   {
+    "tipo": "prefeitura",
+    "data": "2026-12-28",
+    "texto": "IPTU de 2027 tem só a correção de 4,30%",
+    "url": "https://lavras24horas.com.br/portal/sem-aprovacao-da-nova-planta-de-valores-lavras-tera-correcao-de-4-30-na-base-de-calculo-do-iptu-em-2027/"
+   }
+  ],
+  "previa": "1-151rr1l"
+ },
+ {
+  "endereco": "site-e-e-mails-da-prefeitura-de-lavras-terao-contrato",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Prefeitura",
+   "titulo": "Site e e-mails da Prefeitura de Lavras terão contrato de emergência",
+   "resumo": "A hospedagem custará até R$ 5.119,26 por seis meses, ou R$ 853,21 por mês. O serviço inclui cerca de mil contas de e-mail, o Diário Oficial e o Portal da Transparência. Em abril, um ataque comprometeu mais de 30 contas de e-mail do município.",
+   "angulo": "O valor é baixo, mas a interrupção tiraria do ar informações que a lei manda publicar. A Prefeitura prevê a licitação definitiva para o primeiro semestre de 2027.",
+   "fonte": "Apuração do Observatório (PNCP)",
+   "url": "https://pncp.gov.br/app/editais/18244376000107/2026/248",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-31",
+  "apuracao": {
+   "eixo": "Dinheiro público",
+   "titulo": "Site e e-mails da Prefeitura de Lavras terão contrato de emergência",
+   "resumo": "A hospedagem custará até R$ 5.119,26 por seis meses, ou R$ 853,21 por mês. O serviço inclui cerca de mil contas de e-mail, o Diário Oficial e o Portal da Transparência. Em abril, um ataque comprometeu mais de 30 contas de e-mail do município.",
+   "porque": "Sem hospedagem, sairiam do ar o Diário Oficial e o Portal da Transparência.",
+   "doc": "Dispensa 54/2026 no PNCP",
+   "url": "https://pncp.gov.br/app/editais/18244376000107/2026/248",
+   "data": "2026-12-30"
+  },
+  "fatos": [],
+  "previa": "1-nmc3tc"
+ },
+ {
+  "endereco": "sul-de-minas-deve-virar-o-ano-sem-chuva-pancadas-podem-vir",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Sul de Minas deve virar o ano sem chuva; pancadas podem vir na sexta à tarde",
+   "resumo": "A previsão da Climatempo é de tempo firme na noite de 31 de dezembro. Uma frente fria chega à região em 1º de janeiro, com possibilidade de chuva à tarde e à noite.",
+   "angulo": "Quem volta de viagem na sexta pode pegar pista molhada depois de dias de tempo seco.",
+   "fonte": "Onda Sul",
+   "url": "https://www.portalondasul.com.br/calor-intenso-marca-reveillon-e-sul-de-minas-entra-em-alerta-para-possibilidade-de-chuva/",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-y358gt"
  }
 ]
