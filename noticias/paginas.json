@@ -1956,5 +1956,135 @@
   "edicao_de": "2026-12-31",
   "fatos": [],
   "previa": "1-zuf00a"
+ },
+ {
+  "endereco": "gil-do-itirapuan-assume-a-presidencia-da-camara-de-lavras-neste",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Câmara",
+   "titulo": "Gil do Itirapuan assume a presidência da Câmara de Lavras neste sábado",
+   "resumo": "Gil do Itirapuan (PSD) assume a presidência em 2 de janeiro, no lugar de Bira Rocha (DC), que passa a 1º secretário. João da Saúde é o vice. Completam a Mesa Rose Oliveira, Zeca do Salão e Vânia Sales. O mandato vai até 31 de dezembro de 2027.",
+   "angulo": "Quem preside define a pauta de votações. Projetos que tiveram pedido de vista na última reunião de 2026 ficaram para a nova direção.",
+   "fonte": "Apuração do Observatório (Câmara de Lavras)",
+   "url": "https://www.lavras.mg.leg.br/institucional/noticias/camara-elege-nova-mesa-diretora-para-2027-vereador-gil-do-itirapuan-assume-presidencia",
+   "img": "https://www.lavras.mg.leg.br/institucional/noticias/camara-elege-nova-mesa-diretora-para-2027-vereador-gil-do-itirapuan-assume-presidencia/@@images/2f0de7eb-1cff-484b-81bc-530e06cb3420.jpeg",
+   "credito": "Câmara de Lavras",
+   "data": "2026-12-01"
+  },
+  "edicao_de": "2027-01-01",
+  "apuracao": {
+   "eixo": "Câmara",
+   "titulo": "Gil do Itirapuan assume a presidência da Câmara de Lavras neste sábado",
+   "resumo": "Gil do Itirapuan (PSD) assume a presidência em 2 de janeiro, no lugar de Bira Rocha (DC), que passa a 1º secretário. João da Saúde é o vice. Completam a Mesa Rose Oliveira, Zeca do Salão e Vânia Sales. O mandato vai até 31 de dezembro de 2027.",
+   "porque": "A Mesa Diretora organiza a pauta de votações e administra o orçamento da Câmara.",
+   "doc": "Notícia oficial da Câmara sobre a eleição da Mesa Diretora de 2027",
+   "url": "https://www.lavras.mg.leg.br/institucional/noticias/camara-elege-nova-mesa-diretora-para-2027-vereador-gil-do-itirapuan-assume-presidencia",
+   "data": "2026-12-01"
+  },
+  "fatos": [
+   {
+    "tipo": "agenda",
+    "data": "2027-01-02",
+    "texto": "Posse da nova Mesa Diretora da Câmara, presidida por Gil do Itirapuan (PSD).",
+    "url": "https://www.lavras.mg.leg.br/institucional/noticias/camara-elege-nova-mesa-diretora-para-2027-vereador-gil-do-itirapuan-assume-presidencia"
+   }
+  ],
+  "previa": "1-laybu8"
+ },
+ {
+  "endereco": "trem-entre-lavras-e-varginha-pode-levar-ate-2034-ou-mais",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Trem entre Lavras e Varginha pode levar até 2034 ou mais para voltar",
+   "resumo": "O trecho, de cerca de 130 km, está parado desde 2011. O contrato da concessão deve ser assinado entre fevereiro e março. Depois, são até dois anos para o projeto e até cinco para reativar a linha, contados da aprovação. O consórcio ofereceu R$ 300 mil por um lote de 625,8 km, com concessão de 99 anos.",
+   "angulo": "O plano é de carga, como café, aço e minério. A agência federal não fala em trem de passageiros.",
+   "fonte": "Lavras 24 Horas, com a ANTT",
+   "url": "https://lavras24horas.com.br/portal/trem-parado-desde-2011-entre-lavras-e-varginha-pode-voltar-veja-o-que-falta/",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-11163l4"
+ },
+ {
+  "endereco": "organizadora-de-excursao-cancelada-em-lavras-promete-devolver",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Demandas da população",
+   "titulo": "Organizadora de excursão cancelada em Lavras promete devolver o dinheiro",
+   "resumo": "Só dois dos oito ônibus chegaram ao Rio. Em vídeo, a responsável disse que o limite de transferência do banco travou o pagamento de parte da frota e que dois ônibus pagos estavam com o para-brisa quebrado. A viagem custava R$ 250 por pessoa.",
+   "angulo": "O número de prejudicados e a devolução ainda não foram confirmados. Ela diz que recebeu ameaças e registrou ocorrência.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/alessandra-se-pronuncia-apos-cancelamento-de-excursao-em-lavras-e-afirma-que-devolvera-o-dinheiro/",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-1h4c5gk"
+ },
+ {
+  "endereco": "incendios-atingem-a-vila-alzira-e-a-beira-da-estrada-lavrasijaci",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Incêndios atingem a Vila Alzira e a beira da estrada Lavras–Ijaci",
+   "resumo": "No fim da tarde, o fogo atingiu a Vila Alzira e mobilizou os bombeiros, que controlaram as chamas. Por volta do meio-dia, a fumaça de um incêndio em vegetação atrapalhou a visão de motoristas na estrada para Ijaci. As causas e os danos não foram informados.",
+   "angulo": "O calor e o tempo seco facilitam a queima do mato. Para avisar de fogo, ligue 193.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/os-cornos-atacam-novamente-forte-incendio-e-registrado-na-vila-alzira-em-lavras/",
+   "img": "https://lavras24horas.com.br/media/uploads/noticias/2026/12/342a8ee8-b25d-4bad-a4c4-bd82e4f2bb19-share-4x5.jpg",
+   "credito": "Enviada à redação do Lavras 24 Horas",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-ts2c3z"
+ },
+ {
+  "endereco": "sul-de-minas-pode-ter-pancadas-de-chuva-com-trovoadas-nesta-sexta",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Sul de Minas pode ter pancadas de chuva com trovoadas nesta sexta",
+   "resumo": "A chuva deve ser isolada, com céu entre claro e parcialmente nublado. O calor continua em todo o estado.",
+   "angulo": "Para quem volta de viagem, o risco é a pista molhada depois de dias secos.",
+   "fonte": "Itatiaia, com o Inmet",
+   "url": "https://www.itatiaia.com.br/brasil/sudeste/mg/calor-continua-em-mg-veja-previsao-do-tempo-para-esta-sexta-1-dia-do-ano/",
+   "img": "https://admin.itatiaia.com.br/wp-content/uploads/sites/27/2026/12/IMAGENS-PORTAL-ITATIAIA-2026-12-30T000959.468.jpg?resize=1280%2C720&w=1280&h=720&quality=75&crop=1",
+   "credito": "Talyssa Lima/Itatiaia",
+   "data": "2027-01-01"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-1scxikq"
+ },
+ {
+  "endereco": "consorcio-com-sede-em-lavras-abre-licitacao-de-r-108-5-milhoes",
+  "publicada": "2026-12-31",
+  "apuracao": {
+   "eixo": "Dinheiro público",
+   "titulo": "Consórcio com sede em Lavras abre licitação de R$ 108,5 milhões para tratar esgoto em 41 cidades",
+   "resumo": "O pregão prevê até 2.213 sistemas, entre biodigestores, pequenas estações e fossas-filtro, para lugares sem rede de esgoto. O valor é estimado e serve de teto: as 41 cidades do Consane, com sede em Lavras, compram só o que precisarem. As propostas vão até 8h de 15 de janeiro.",
+   "porque": "O edital não diz quantas unidades são para Lavras, que também está trocando a Copasa por um consórcio de saneamento.",
+   "doc": "Pregão 10/2026 do Consane no PNCP",
+   "url": "https://pncp.gov.br/app/editais/24990099000184/2026/10",
+   "docs": [
+    {
+     "doc": "Demanda com quantidades e preços",
+     "url": "https://pncp.gov.br/pncp-api/v1/orgaos/24990099000184/compras/2026/10/arquivos/5"
+    }
+   ],
+   "data": "2026-12-31"
+  },
+  "fatos": [
+   {
+    "tipo": "agenda",
+    "data": "2027-01-15",
+    "texto": "Fim das propostas, às 8h, para a licitação de sistemas de tratamento de esgoto do Consane, com sede em Lavras.",
+    "url": "https://pncp.gov.br/app/editais/24990099000184/2026/10"
+   }
+  ],
+  "previa": "1-1xkmw23"
  }
 ]
