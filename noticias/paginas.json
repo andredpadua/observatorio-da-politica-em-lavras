@@ -1964,7 +1964,7 @@
    "tag": "Câmara",
    "titulo": "Gil do Itirapuan assume a presidência da Câmara de Lavras neste sábado",
    "resumo": "Gil do Itirapuan (PSD) assume a presidência em 2 de janeiro, no lugar de Bira Rocha (DC), que passa a 1º secretário. João da Saúde é o vice. Completam a Mesa Rose Oliveira, Zeca do Salão e Vânia Sales. O mandato vai até 31 de dezembro de 2027.",
-   "angulo": "Quem preside define a pauta de votações. Projetos que tiveram pedido de vista na última reunião de 2026 ficaram para a nova direção.",
+   "angulo": "Quem preside define a pauta de votações. Ficaram para a nova direção a atualização dos valores dos imóveis para o IPTU e o Regulariza Lavras, sobre construções irregulares.",
    "fonte": "Apuração do Observatório (Câmara de Lavras)",
    "url": "https://www.lavras.mg.leg.br/institucional/noticias/camara-elege-nova-mesa-diretora-para-2027-vereador-gil-do-itirapuan-assume-presidencia",
    "img": "https://www.lavras.mg.leg.br/institucional/noticias/camara-elege-nova-mesa-diretora-para-2027-vereador-gil-do-itirapuan-assume-presidencia/@@images/2f0de7eb-1cff-484b-81bc-530e06cb3420.jpeg",
@@ -2086,5 +2086,64 @@
    }
   ],
   "previa": "1-1xkmw23"
+ },
+ {
+  "endereco": "pas-da-ufla-recebe-inscricoes-ate-12-de-janeiro-com-990-vagas",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "PAS da UFLA recebe inscrições até 12 de janeiro, com 990 vagas",
+   "resumo": "A inscrição na 3ª etapa é gratuita e só pela internet, no site do PAS. Vale para quem fez as duas primeiras etapas do triênio 2025-2027 e o Enem 2026. As vagas são em 49 cursos presenciais de Lavras e São Sebastião do Paraíso. O resultado final sai em 29 de janeiro.",
+   "angulo": "Ter feito o Enem não basta: quem perder o prazo fica fora da seleção.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/pas-ufla-inscricao-gratis-da-etapa-final-vai-ate-12-1-com-990-vagas/",
+   "img": "https://lavras24horas.com.br/media/uploads/noticias/2026/12/46aa2772-43af-46f1-ba47-9fb4a875019b-share-4x5.jpg",
+   "credito": "Divulgação",
+   "data": "2027-01-01"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [
+   {
+    "tipo": "agenda",
+    "data": "2027-01-12",
+    "texto": "Inscrições na 3ª etapa do PAS da UFLA, com 990 vagas.",
+    "url": "https://lavras24horas.com.br/portal/pas-ufla-inscricao-gratis-da-etapa-final-vai-ate-12-1-com-990-vagas/"
+   }
+  ],
+  "previa": "1-1mef7oh"
+ },
+ {
+  "endereco": "calor-continua-em-lavras-no-fim-de-semana-com-mais-chance",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Calor continua em Lavras no fim de semana, com mais chance de chuva no domingo",
+   "resumo": "No sábado, a máxima fica entre 31 °C e 33 °C, com pancadas isoladas. No domingo, entre 30 °C e 32 °C, com chance maior de chuva e trovoadas. O alerta vermelho de calor do Inmet vale até as 23h59 de sábado, 2 de janeiro.",
+   "angulo": "A chuva de domingo coincide com a volta do feriado nas estradas.",
+   "fonte": "Lavras 24 Horas, com o Inmet",
+   "url": "https://lavras24horas.com.br/portal/lavras-abre-2027-com-calor-de-ate-33-c-e-chance-de-chuva/",
+   "data": "2027-01-01"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-x3gdw4"
+ },
+ {
+  "endereco": "fogo-atinge-mata-na-vila-mariana-na-virada-do-ano",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Serviços e obras",
+   "titulo": "Fogo atinge mata na Vila Mariana na virada do ano",
+   "resumo": "O incêndio foi no alto do bairro, perto do Caminho das Águas, segundo relatos de moradores. A origem do fogo não foi confirmada, e não há informação sobre feridos.",
+   "angulo": "É o terceiro incêndio em mato noticiado na cidade desde quinta-feira. Para avisar de fogo, ligue 193.",
+   "fonte": "Lavras 24 Horas",
+   "url": "https://lavras24horas.com.br/portal/os-cornos-atacam-novamente-2027-comeca-com-fogo-na-vila-mariana-em-lavras/",
+   "img": "https://lavras24horas.com.br/media/uploads/noticias/2027/01/26f1e29d-787d-47a5-8bae-3ce33d4b34f8-share-4x5.jpg",
+   "credito": "Edilson Reis",
+   "data": "2027-01-01"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-1s3bfvi"
  }
 ]
